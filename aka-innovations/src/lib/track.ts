@@ -15,6 +15,17 @@ export interface TrackPayload {
 export function track(payload: TrackPayload): void {
   if (typeof window === "undefined") return;
 
+  const currentPath = window.location.pathname;
+
+  // 1. Strict Exclusion: Never track admin portal or internal API calls
+  if (currentPath.startsWith("/admin") || currentPath.startsWith("/api")) {
+    return;
+  }
+
+  if (payload.path && (payload.path.startsWith("/admin") || payload.path.startsWith("/api"))) {
+    return;
+  }
+
   const params = new URLSearchParams(window.location.search);
   const body = JSON.stringify({
     referrer: document.referrer || undefined,

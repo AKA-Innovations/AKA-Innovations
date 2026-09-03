@@ -5,31 +5,60 @@ import { usePathname } from "next/navigation";
 
 import { track } from "@/lib/track";
 
+const DEBOUNCE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes deduplication window
+
 /**
  * Client analytics collector for AKA Innovations:
- * - page_view on every route change
- * - product_view / service_view / blog_view for content pages
- * - cta_click for [data-track="cta"] elements
- * - external_link for outbound links
+ * - Excludes all /admin and /api routes completely.
+ * - Deduplicates page refreshes and reloads so refreshing doesn't inflate counters.
+ * - Tracks unique page views, content views, CTAs, and external links for public visitors only.
  */
 export function AnalyticsTracker() {
   const pathname = usePathname();
   const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
+    // 1. Never track admin or API routes
+    if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/api")) {
+      return;
+    }
+
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
 
-    track({ type: "page_view", path: pathname });
+    // 2. Prevent page refresh / reload from incrementing the counter
+    const pvStorageKey = `aka:pv:${pathname}`;
+    let isDuplicateRefresh = false;
 
-    const detail = matchDetail(pathname);
-    if (detail) {
-      track({ type: detail.type, path: pathname, metadata: { slug: detail.slug } });
+    try {
+      const lastRecordedTime = Number(sessionStorage.getItem(pvStorageKey) || 0);
+      const now = Date.now();
+      if (now - lastRecordedTime < DEBOUNCE_WINDOW_MS) {
+        isDuplicateRefresh = true;
+      } else {
+        sessionStorage.setItem(pvStorageKey, String(now));
+      }
+    } catch {
+      // Storage unavailable fallback
+    }
+
+    if (!isDuplicateRefresh) {
+      track({ type: "page_view", path: pathname });
+
+      const detail = matchDetail(pathname);
+      if (detail) {
+        track({ type: detail.type, path: pathname, metadata: { slug: detail.slug } });
+      }
     }
   }, [pathname]);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
+      // Never track clicks while inside admin portal
+      if (typeof window !== "undefined" && window.location.pathname.startsWith("/admin")) {
+        return;
+      }
+
       const el = (e.target as HTMLElement | null)?.closest("a, button, [data-track]");
       if (!el) return;
 

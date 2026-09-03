@@ -2,24 +2,33 @@
 
 import React, { useState, useEffect } from "react";
 import { Users, Eye } from "lucide-react";
-import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 export function FooterMetrics() {
+    const pathname = usePathname();
     const [liveUsers, setLiveUsers] = useState<number | null>(null);
     const [totalVisits, setTotalVisits] = useState<number | null>(null);
 
     useEffect(() => {
-        // 1. Get or create a session ID for this browser tab
-        let sessionId = sessionStorage.getItem("aka_session_id");
-        if (!sessionId) {
-            sessionId = Math.random().toString(36).substring(2) + Date.now().toString(36);
-            sessionStorage.setItem("aka_session_id", sessionId);
+        // Never track or fetch footer metrics on admin routes
+        if (!pathname || pathname.startsWith("/admin") || pathname.startsWith("/api")) {
+            return;
+        }
+
+        // Persistent visitor identifier (prevents page refreshes from generating new sessions)
+        let sessionId: string | null = null;
+        try {
+            sessionId = localStorage.getItem("aka_visitor_id");
+            if (!sessionId) {
+                sessionId = "v_" + Math.random().toString(36).substring(2) + Date.now().toString(36);
+                localStorage.setItem("aka_visitor_id", sessionId);
+            }
+        } catch {
+            sessionId = "v_fallback";
         }
 
         const fetchMetrics = async () => {
             try {
-                // We use POST to send a "heartbeat" which updates our 'last seen' timestamp
-                // and returns the fresh counts.
                 const res = await fetch("/api/metrics", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -38,13 +47,17 @@ export function FooterMetrics() {
         // Initial fetch
         fetchMetrics();
 
-        // Poll every 10 seconds to keep "Live" count updated and send heartbeat
-        const interval = setInterval(fetchMetrics, 10000);
+        // Heartbeat poll every 15s to keep live concurrent user count updated
+        const interval = setInterval(fetchMetrics, 15000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [pathname]);
 
-    // Show loading state or defaults until data loads
+    // Do not show footer metrics in admin
+    if (pathname?.startsWith("/admin")) {
+        return null;
+    }
+
     if (totalVisits === null) {
         return null;
     }
@@ -64,7 +77,7 @@ export function FooterMetrics() {
                 </div>
             </div>
 
-            {/* Vertical Divider (Hidden on small screens) */}
+            {/* Vertical Divider */}
             <div className="hidden md:block h-4 w-px bg-gray-300 dark:bg-gray-700"></div>
 
             {/* Total Visits Metric */}
