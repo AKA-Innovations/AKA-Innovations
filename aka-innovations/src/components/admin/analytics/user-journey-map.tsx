@@ -173,28 +173,30 @@ export function UserJourneyMap({ data }: { data: UserJourneyData }) {
           style={{ minHeight: "560px" }}
         >
           <defs>
-            {/* Arrowhead Markers */}
+            {/* Arrowhead Markers - userSpaceOnUse prevents giant scaling with stroke width */}
             <marker
               id="arrow-default"
               viewBox="0 0 10 10"
-              refX="16"
+              refX="27"
               refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" opacity="0.6" />
-            </marker>
-            <marker
-              id="arrow-active"
-              viewBox="0 0 10 10"
-              refX="16"
-              refY="5"
+              markerUnits="userSpaceOnUse"
               markerWidth="7"
               markerHeight="7"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" opacity="0.9" />
+              <path d="M 1 2 L 8 5 L 1 8 z" fill="#3b82f6" opacity="0.8" />
+            </marker>
+            <marker
+              id="arrow-active"
+              viewBox="0 0 10 10"
+              refX="27"
+              refY="5"
+              markerUnits="userSpaceOnUse"
+              markerWidth="8"
+              markerHeight="8"
+              orient="auto-start-reverse"
+            >
+              <path d="M 1 2 L 9 5 L 1 8 z" fill="#60a5fa" opacity="1" />
             </marker>
 
             {/* Gradient Paths */}
@@ -245,7 +247,7 @@ export function UserJourneyMap({ data }: { data: UserJourneyData }) {
             ))}
           </g>
 
-          {/* 1. Curved Bézier Navigation Links */}
+          {/* 1. Curved Bézier Navigation Links - Sleek, thin hairlines that scale gently */}
           <g>
             {visibleLinks.map((link) => {
               const s = ALL_NODE_COORDINATES[link.source];
@@ -264,38 +266,44 @@ export function UserJourneyMap({ data }: { data: UserJourneyData }) {
 
               const dx = (t.x - s.x) * 0.5;
               const pathD = `M ${s.x} ${s.y} C ${s.x + dx} ${s.y}, ${t.x - dx} ${t.y}, ${t.x} ${t.y}`;
-              const baseWidth = Math.max(2, Math.min(20, (link.weight / maxWeight) * 16 + 2));
+
+              // Thin hairline (1.2px) that increases subtly with relative volume (up to 3.5px)
+              const relativeFlowRatio = maxWeight > 1 ? (link.weight - 1) / (maxWeight - 1) : 0;
+              const baseWidth = 1.2 + relativeFlowRatio * 2.3;
 
               return (
                 <g key={`${link.source}->${link.target}`}>
+                  {/* Invisible wide hover area for effortless targeting */}
                   <path
                     d={pathD}
                     fill="none"
                     stroke="transparent"
-                    strokeWidth={Math.max(baseWidth + 14, 20)}
+                    strokeWidth={18}
                     className="cursor-pointer"
                     onMouseEnter={() => setHoveredLink(link)}
                     onMouseLeave={() => setHoveredLink(null)}
                   />
 
+                  {/* Sleek flow line */}
                   <path
                     d={pathD}
                     fill="none"
                     stroke={`url(#grad-${link.source}-${link.target})`}
-                    strokeWidth={isLinkActive ? baseWidth + 2 : baseWidth}
-                    opacity={isDimmed ? 0.12 : isLinkActive ? 0.95 : 0.45}
+                    strokeWidth={isLinkActive ? baseWidth + 0.8 : baseWidth}
+                    opacity={isDimmed ? 0.15 : isLinkActive ? 1 : 0.65}
                     markerEnd={isLinkActive ? "url(#arrow-active)" : "url(#arrow-default)"}
                     className="transition-all duration-200 pointer-events-none"
                   />
 
-                  {link.weight >= 20 && !isDimmed && (
+                  {/* Subtle directional pulse for active/higher-traffic flows */}
+                  {(isLinkActive || link.weight >= 5) && !isDimmed && (
                     <path
                       d={pathD}
                       fill="none"
                       stroke="#ffffff"
-                      strokeWidth={Math.min(baseWidth * 0.4, 3.5)}
-                      strokeDasharray="6 14"
-                      opacity={isLinkActive ? 0.9 : 0.35}
+                      strokeWidth={1}
+                      strokeDasharray="4 12"
+                      opacity={isLinkActive ? 0.85 : 0.4}
                       className="pointer-events-none animate-flow"
                     />
                   )}

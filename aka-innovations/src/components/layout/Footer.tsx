@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import Image from "next/image";
 import { FooterMetrics } from "./FooterMetrics";
+import { GooglePreferredSourceButton } from "@/components/ui/GooglePreferredSourceButton";
 
 export function Footer() {
   return (
@@ -57,6 +58,14 @@ export function Footer() {
               >
                 <Linkedin className="w-4 h-4" />
               </a>
+            </div>
+
+            {/* Google Search Preferred Source CTA */}
+            <div className="pt-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5 font-mono">
+                Google Search
+              </span>
+              <GooglePreferredSourceButton variant="button" />
             </div>
           </div>
 

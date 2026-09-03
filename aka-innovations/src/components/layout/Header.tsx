@@ -8,6 +8,7 @@ import { useTheme } from "next-themes";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { GooglePreferredSourceButton } from "@/components/ui/GooglePreferredSourceButton";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -306,7 +307,9 @@ export function Header() {
         </nav>
 
         {/* Right Side Action */}
-        <div className="flex items-center gap-4 z-20">
+        <div className="flex items-center gap-3 z-20">
+          <GooglePreferredSourceButton variant="badge" className="hidden sm:inline-flex" />
+
           {mounted && (
             <button
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}

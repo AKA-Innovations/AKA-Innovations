@@ -8,6 +8,7 @@ import { getPosts } from "@/lib/sanity";
 import { BookOpen, Mail, ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
+import { GooglePreferredSourceButton } from "@/components/ui/GooglePreferredSourceButton";
 
 export default function BlogLandingPage() {
   const [posts, setPosts] = React.useState<any[]>([]);
@@ -108,6 +109,11 @@ export default function BlogLandingPage() {
           ) : (
             <BlogList posts={posts} />
           )}
+        </div>
+
+        {/* Google Search Preferred Source Card */}
+        <div className="container mx-auto px-6 max-w-4xl mt-16">
+          <GooglePreferredSourceButton variant="card" />
         </div>
       </section>
 

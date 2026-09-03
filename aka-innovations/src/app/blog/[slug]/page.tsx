@@ -10,6 +10,7 @@ import { getPostBySlug, getRelatedPosts, urlFor, Post } from "@/lib/sanity";
 import { PortableText } from "@portabletext/react";
 import { renderMarkdown } from "@/lib/blog/render";
 import { Calendar, Clock, ArrowLeft, Share2, Linkedin, Twitter, MessageSquare, ChevronRight, MapPin, Sparkles } from "lucide-react";
+import { GooglePreferredSourceButton } from "@/components/ui/GooglePreferredSourceButton";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -415,8 +416,13 @@ export default async function BlogPostDetailsPage({ params }: PageProps) {
                 </div>
               )}
 
+              {/* Google Preferred Source High-Visibility Card */}
+              <div className="mt-14">
+                <GooglePreferredSourceButton variant="card" />
+              </div>
+
               {/* High-Converting CTA Box */}
-              <div className="mt-20 relative overflow-hidden bg-slate-900 dark:bg-[#0c1224] border border-slate-850 dark:border-white/[0.06] rounded-[32px] p-8 lg:p-12 text-white group shadow-2xl">
+              <div className="mt-14 relative overflow-hidden bg-slate-900 dark:bg-[#0c1224] border border-slate-850 dark:border-white/[0.06] rounded-[32px] p-8 lg:p-12 text-white group shadow-2xl">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full blur-[100px] opacity-10 dark:opacity-20 pointer-events-none" />
                 <div className="absolute top-0 right-0 h-[1px] w-full bg-gradient-to-l from-indigo-500 via-blue-500 to-transparent opacity-40" />
 
