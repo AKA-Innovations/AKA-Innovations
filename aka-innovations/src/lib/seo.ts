@@ -30,11 +30,11 @@ export async function buildMetadata({
 
   const resolvedTitle = title
     ? title
-    : seo.siteTitle || "interyt — Premium Digital Agency";
+    : seo.siteTitle || "AKA Innovations — Digital Engineering & Agentic AI School ERP";
   const resolvedDescription =
     description ||
     seo.defaultDescription ||
-    "interyt is a premium digital agency building high-end websites, web apps, mobile apps and data platforms.";
+    "AKA Innovations is an enterprise digital engineering consultancy and provider of autonomous Agentic AI School ERP.";
   const image = ogImage || seo.defaultOgImage || undefined;
   const url = new URL(path, BASE).toString();
 
@@ -51,7 +51,7 @@ export async function buildMetadata({
       url,
       title: resolvedTitle,
       description: resolvedDescription,
-      siteName: seo.siteTitle || "interyt",
+      siteName: seo.siteTitle || "AKA Innovations",
       images: image ? [{ url: image }] : undefined,
     },
     twitter: {

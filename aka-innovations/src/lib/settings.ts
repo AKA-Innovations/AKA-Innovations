@@ -12,11 +12,11 @@ const text = z.string().trim().max(400).optional().default("");
 
 export const settingsSchemas = {
   general: z.object({
-    agencyName: z.string().trim().min(1).max(120).default("interyt"),
+    agencyName: z.string().trim().min(1).max(120).default("AKA Innovations"),
     tagline: text,
-    description: z.string().trim().max(600).optional().default(""),
-    logo: url,
-    favicon: url,
+    description: z.string().trim().max(600).optional().default("Digital Engineering & Agentic AI School ERP"),
+    logo: url.default("/logo.svg"),
+    favicon: url.default("/icon.svg"),
   }),
   contact: z.object({
     email: z.string().trim().max(200).optional().default(""),
@@ -49,7 +49,7 @@ export const settingsSchemas = {
   }),
   seo: z.object({
     siteTitle: z.string().trim().max(160).optional().default(""),
-    titleTemplate: z.string().trim().max(80).optional().default("%s · interyt"),
+    titleTemplate: z.string().trim().max(80).optional().default("%s · AKA Innovations"),
     defaultDescription: z.string().trim().max(320).optional().default(""),
     defaultOgImage: url,
     twitterHandle: text,

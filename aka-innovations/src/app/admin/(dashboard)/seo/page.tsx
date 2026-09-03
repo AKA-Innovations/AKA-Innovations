@@ -15,11 +15,11 @@ const SEO_FIELDS: SettingsField[] = [
   {
     name: "titleTemplate",
     label: "Title template",
-    hint: "%s is replaced by the page name, e.g. “%s · interyt”.",
+    hint: "%s is replaced by the page name, e.g. “%s · AKA Innovations”.",
   },
   { name: "defaultDescription", label: "Default meta description", type: "textarea" },
   { name: "defaultOgImage", label: "Default OG image", type: "image" },
-  { name: "twitterHandle", label: "Twitter / X handle", hint: "e.g. @interyt" },
+  { name: "twitterHandle", label: "Twitter / X handle", hint: "e.g. @akainnovations" },
   {
     name: "indexable",
     label: "Search engine indexing",

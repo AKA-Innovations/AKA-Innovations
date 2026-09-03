@@ -55,7 +55,7 @@ export function RowActions({
   }
 
   const btn =
-    "inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted hover:text-foreground disabled:opacity-40";
+    "inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-800 bg-[#0e1424] text-slate-400 hover:text-white hover:border-slate-700 hover:bg-slate-800 transition-all disabled:opacity-30";
 
   return (
     <div className="flex items-center justify-end gap-1">
