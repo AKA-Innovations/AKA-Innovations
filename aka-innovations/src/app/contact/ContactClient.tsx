@@ -35,10 +35,20 @@ export function ContactClient() {
         const loadingToast = toast.loading("Sending message...");
 
         try {
+            const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+            const payload = {
+                ...formData,
+                utmSource: params?.get("utm_source") || undefined,
+                utmMedium: params?.get("utm_medium") || undefined,
+                utmCampaign: params?.get("utm_campaign") || undefined,
+                referrer: typeof document !== "undefined" ? document.referrer : undefined,
+                landingPage: typeof window !== "undefined" ? window.location.pathname : undefined,
+            };
+
             const response = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData),
+                body: JSON.stringify(payload),
             });
 
             if (response.ok) {

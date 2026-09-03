@@ -1,18 +1,6 @@
-import { createClient } from "@sanity/client";
-import { createImageUrlBuilder } from "@sanity/image-url";
-
-export const client = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "no-project-id",
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
-  apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2023-05-03",
-  useCdn: true, // Uses edge caching for sub-millisecond responses
-});
-
-const builder = createImageUrlBuilder(client);
-
-export function urlFor(source: any) {
-  return builder.image(source);
-}
+// Database-backed blog and content helper (replaces external Sanity.io connection)
+import { db } from "@/lib/db";
+import { mockPosts } from "@/lib/mockData";
 
 export interface Post {
   title: string;
@@ -30,7 +18,8 @@ export interface Post {
     title: string;
   };
   tags?: string[];
-  body?: any[];
+  body?: any;
+  content?: string;
   metaTitle?: string;
   metaDescription?: string;
   keywords?: string[];
@@ -45,103 +34,124 @@ export interface Post {
   };
 }
 
-// Fetch all posts (ordered by publishedAt desc)
+export function urlFor(source: any) {
+  let url = "";
+  if (typeof source === "string") {
+    url = source;
+  } else if (source?.asset?.url) {
+    url = source.asset.url;
+  } else if (source?.url) {
+    url = source.url;
+  }
+
+  const builder = {
+    width: (_w?: number) => builder,
+    height: (_h?: number) => builder,
+    fit: (_f?: string) => builder,
+    quality: (_q?: number) => builder,
+    url: () => url || "/images/placeholder.jpg",
+  };
+
+  return builder;
+}
+
+// Fetch all posts (first from PostgreSQL database, fallback to mockPosts)
 export async function getPosts(): Promise<Post[]> {
   try {
-    return await client.fetch(
-      `*[_type == "post"] | order(publishedAt desc) {
-        title,
-        "slug": slug.current,
-        description,
-        mainImage,
-        publishedAt,
-        readingTime,
-        author-> {
-          name,
-          image
+    const dbPosts = await db.blogPost.findMany({
+      where: {
+        status: "PUBLISHED",
+        OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }],
+      },
+      orderBy: { publishedAt: "desc" },
+      include: {
+        category: true,
+        author: { select: { name: true, image: true } },
+        tags: true,
+      },
+    });
+
+    if (dbPosts.length > 0) {
+      return dbPosts.map((p) => ({
+        title: p.title,
+        slug: p.slug,
+        description: p.excerpt || "",
+        mainImage: p.featuredImage ? { asset: { url: p.featuredImage } } : null,
+        publishedAt: (p.publishedAt || p.createdAt).toISOString(),
+        readingTime: Math.max(1, Math.ceil((p.content?.split(/\s+/).length || 0) / 200)),
+        author: {
+          name: p.author?.name || "AKA Innovations Team",
+          image: p.author?.image || "/images/team-avatar.png",
         },
-        category-> {
-          title
+        category: {
+          title: p.category?.name || "Product Engineering",
         },
-        tags
-      }`
-    );
+        tags: p.tags.map((t) => t.name),
+        content: p.content,
+        metaTitle: p.seoTitle || undefined,
+        metaDescription: p.seoDescription || undefined,
+      }));
+    }
   } catch (error) {
-    console.error("Sanity getPosts error:", error);
-    return [];
+    console.error("[getPosts] Database fetch error, using fallback posts:", error);
   }
+
+  return mockPosts;
 }
 
-// Fetch a single post by slug
+// Fetch single post by slug
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   try {
-    return await client.fetch(
-      `*[_type == "post" && slug.current == $slug][0] {
-        title,
-        "slug": slug.current,
-        description,
-        mainImage,
-        publishedAt,
-        readingTime,
-        body,
-        author-> {
-          name,
-          image,
-          bio
+    const dbPost = await db.blogPost.findFirst({
+      where: {
+        slug,
+        status: "PUBLISHED",
+        OR: [{ publishedAt: null }, { publishedAt: { lte: new Date() } }],
+      },
+      include: {
+        category: true,
+        author: { select: { name: true, image: true } },
+        tags: true,
+      },
+    });
+
+    if (dbPost) {
+      return {
+        title: dbPost.title,
+        slug: dbPost.slug,
+        description: dbPost.excerpt || "",
+        mainImage: dbPost.featuredImage ? { asset: { url: dbPost.featuredImage } } : null,
+        publishedAt: (dbPost.publishedAt || dbPost.createdAt).toISOString(),
+        readingTime: Math.max(1, Math.ceil((dbPost.content?.split(/\s+/).length || 0) / 200)),
+        author: {
+          name: dbPost.author?.name || "AKA Innovations Team",
+          image: dbPost.author?.image || "/images/team-avatar.png",
         },
-        category-> {
-          title
+        category: {
+          title: dbPost.category?.name || "Product Engineering",
         },
-        tags,
-        metaTitle,
-        metaDescription,
-        keywords,
-        localSeo {
-          targetCity,
-          targetRegion,
-          businessName,
-          latitude,
-          longitude,
-          postalCode,
-          address
-        }
-      }`,
-      { slug }
-    );
+        tags: dbPost.tags.map((t) => t.name),
+        content: dbPost.content,
+        metaTitle: dbPost.seoTitle || undefined,
+        metaDescription: dbPost.seoDescription || undefined,
+      };
+    }
   } catch (error) {
-    console.error(`Sanity getPostBySlug error for slug ${slug}:`, error);
-    return null;
+    console.error(`[getPostBySlug] DB fetch error for slug ${slug}:`, error);
   }
+
+  const mock = mockPosts.find((p) => p.slug === slug);
+  return mock || null;
 }
 
-// Fetch related posts (by category title, excluding current post)
-export async function getRelatedPosts(
-  currentSlug: string,
-  categoryTitle?: string
-): Promise<Post[]> {
-  if (!categoryTitle) return [];
+// Fetch related posts
+export async function getRelatedPosts(slug: string, categoryTitle?: string): Promise<Post[]> {
   try {
-    return await client.fetch(
-      `*[_type == "post" && slug.current != $currentSlug && category->title == $categoryTitle] | order(publishedAt desc)[0...3] {
-        title,
-        "slug": slug.current,
-        description,
-        mainImage,
-        publishedAt,
-        readingTime,
-        author-> {
-          name,
-          image
-        },
-        category-> {
-          title
-        },
-        tags
-      }`,
-      { currentSlug, categoryTitle }
-    );
-  } catch (error) {
-    console.error("Sanity getRelatedPosts error:", error);
-    return [];
+    const all = await getPosts();
+    return all
+      .filter((p) => p.slug !== slug && (!categoryTitle || p.category?.title === categoryTitle))
+      .slice(0, 3);
+  } catch {
+    return mockPosts.filter((p) => p.slug !== slug).slice(0, 3);
   }
 }

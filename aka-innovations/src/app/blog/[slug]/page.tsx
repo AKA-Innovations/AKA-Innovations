@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { getPostBySlug, getRelatedPosts, urlFor, Post } from "@/lib/sanity";
 import { PortableText } from "@portabletext/react";
+import { renderMarkdown } from "@/lib/blog/render";
 import { Calendar, Clock, ArrowLeft, Share2, Linkedin, Twitter, MessageSquare, ChevronRight, MapPin, Sparkles } from "lucide-react";
 
 interface PageProps {
@@ -384,7 +385,13 @@ export default async function BlogPostDetailsPage({ params }: PageProps) {
             {/* Main Content Pane */}
             <div className="lg:col-span-9">
               <div className="prose prose-slate dark:prose-invert max-w-none article-body">
-                {post.body && Array.isArray(post.body) ? (
+                {post.content ? (
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: renderMarkdown(post.content),
+                    }}
+                  />
+                ) : post.body && Array.isArray(post.body) ? (
                   <PortableText
                     value={post.body}
                     components={PortableTextComponents}

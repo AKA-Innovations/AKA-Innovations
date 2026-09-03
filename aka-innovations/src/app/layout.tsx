@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import CreativeScrollWrapper from "@/components/school-erp/CreativeScrollWrapper";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { AnalyticsTracker } from "@/components/analytics/tracker";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -186,6 +187,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollProgress />
+          <AnalyticsTracker />
           <CreativeScrollWrapper>
             {children}
           </CreativeScrollWrapper>

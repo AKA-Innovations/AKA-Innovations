@@ -1,0 +1,449 @@
+// interyt — Prisma schema
+// Source of truth for all CMS content. Admin Dashboard -> Database -> Server/API -> Public Website.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Shared enums
+// ---------------------------------------------------------------------------
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL
+  NEGOTIATION
+  WON
+  LOST
+}
+
+enum LeadPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum LeadActivityType {
+  CREATED
+  STATUS_CHANGED
+  NOTE_ADDED
+  ASSIGNMENT_CHANGED
+  FOLLOW_UP_CREATED
+  PROPOSAL
+  WON
+  LOST
+}
+
+// ---------------------------------------------------------------------------
+// Auth
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String
+  role          Role      @default(ADMIN)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  assignedLeads Lead[]         @relation("LeadAssignee")
+  leadActivities LeadActivity[]
+  blogPosts     BlogPost[]
+}
+
+// ---------------------------------------------------------------------------
+// Projects / Portfolio
+// ---------------------------------------------------------------------------
+
+model ProjectCategory {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  slug     String    @unique
+  order    Int       @default(0)
+  projects Project[]
+}
+
+model Project {
+  id                String        @id @default(cuid())
+  name              String
+  slug              String        @unique
+  coverImage        String?
+  shortDescription  String
+  detailedDescription String?     @db.Text
+  client            String?
+  industry          String?
+  categoryId        String?
+  category          ProjectCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  services          String[]
+  technologies      String[]
+  objectives        String?       @db.Text
+  challenges        String?       @db.Text
+  solution          String?       @db.Text
+  results           String?       @db.Text
+  metrics           Json?
+  startDate         DateTime?
+  completionDate    DateTime?
+  liveUrl           String?
+  caseStudyUrl      String?
+  featured          Boolean       @default(false)
+  order             Int           @default(0)
+  status            ContentStatus @default(DRAFT)
+  seoTitle          String?
+  seoDescription    String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  images       ProjectImage[]
+  teamMembers  TeamMemberProject[]
+  testimonials Testimonial[]
+
+  @@index([status])
+  @@index([featured])
+  @@index([categoryId])
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  order     Int     @default(0)
+
+  @@index([projectId])
+}
+
+// ---------------------------------------------------------------------------
+// Services
+// ---------------------------------------------------------------------------
+
+model Service {
+  id                  String        @id @default(cuid())
+  name                String
+  slug                String        @unique
+  icon                String?
+  shortDescription    String
+  detailedDescription String?       @db.Text
+  features            String[]
+  technologies        String[]
+  benefits            String[]
+  process             Json?
+  pricing             String?
+  ctaText             String?
+  ctaUrl              String?
+  seoTitle            String?
+  seoDescription      String?
+  order               Int           @default(0)
+  featured            Boolean       @default(false)
+  status              ContentStatus @default(DRAFT)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([status])
+  @@index([featured])
+}
+
+// ---------------------------------------------------------------------------
+// Team
+// ---------------------------------------------------------------------------
+
+model TeamMember {
+  id                  String        @id @default(cuid())
+  fullName            String
+  slug                String        @unique
+  image               String?
+  role                String
+  yearsExperience     Int           @default(0)
+  shortDescription    String
+  bio                 String?       @db.Text
+  skills              String[]
+  linkedinUrl         String?
+  githubUrl           String?
+  portfolioUrl        String?
+  otherUrl            String?
+  order               Int           @default(0)
+  featured            Boolean       @default(false)
+  status              ContentStatus @default(DRAFT)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  projects TeamMemberProject[]
+
+  @@index([status])
+  @@index([featured])
+}
+
+model TeamMemberProject {
+  teamMemberId String
+  projectId    String
+  teamMember   TeamMember @relation(fields: [teamMemberId], references: [id], onDelete: Cascade)
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@id([teamMemberId, projectId])
+  @@index([projectId])
+}
+
+// ---------------------------------------------------------------------------
+// Testimonials
+// ---------------------------------------------------------------------------
+
+model Testimonial {
+  id          String        @id @default(cuid())
+  clientName  String
+  company     String?
+  position    String?
+  image       String?
+  quote       String        @db.Text
+  rating      Int           @default(5)
+  projectId   String?
+  project     Project?      @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  featured    Boolean       @default(false)
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status])
+}
+
+// ---------------------------------------------------------------------------
+// Blog
+// ---------------------------------------------------------------------------
+
+model BlogCategory {
+  id    String     @id @default(cuid())
+  name  String     @unique
+  slug  String     @unique
+  posts BlogPost[]
+}
+
+model BlogTag {
+  id    String     @id @default(cuid())
+  name  String     @unique
+  slug  String     @unique
+  posts BlogPost[]  @relation("BlogPostTags")
+}
+
+model BlogPost {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  excerpt        String?
+  content        String        @db.Text
+  featuredImage  String?
+  authorId       String?
+  author         User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags           BlogTag[]     @relation("BlogPostTags")
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus @default(DRAFT)
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status])
+  @@index([publishedAt])
+}
+
+// ---------------------------------------------------------------------------
+// FAQ
+// ---------------------------------------------------------------------------
+
+model FAQCategory {
+  id    String @id @default(cuid())
+  name  String @unique
+  slug  String @unique
+  order Int    @default(0)
+  faqs  FAQ[]
+}
+
+model FAQ {
+  id         String        @id @default(cuid())
+  question   String
+  answer     String        @db.Text
+  categoryId String?
+  category   FAQCategory?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  order      Int           @default(0)
+  status     ContentStatus @default(DRAFT)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([status])
+}
+
+// ---------------------------------------------------------------------------
+// Process
+// ---------------------------------------------------------------------------
+
+model ProcessStep {
+  id          String        @id @default(cuid())
+  title       String
+  description String        @db.Text
+  icon        String?
+  number      Int
+  order       Int           @default(0)
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status])
+}
+
+// ---------------------------------------------------------------------------
+// CRM
+// ---------------------------------------------------------------------------
+
+model Lead {
+  id               String        @id @default(cuid())
+  name             String
+  email            String
+  phone            String?
+  company          String?
+  service          String?
+  budget           String?
+  projectType      String?
+  message          String?       @db.Text
+  preferredContact String?
+  source           String?
+  utmSource        String?
+  utmMedium        String?
+  utmCampaign      String?
+  status           LeadStatus    @default(NEW)
+  priority         LeadPriority  @default(MEDIUM)
+  assigneeId       String?
+  assignee         User?         @relation("LeadAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  estimatedValue   Float?
+  lastContactedAt  DateTime?
+  nextFollowUpAt   DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  notes      LeadNote[]
+  activities LeadActivity[]
+  tags       LeadTag[]      @relation("LeadTags")
+
+  @@index([status])
+  @@index([assigneeId])
+  @@index([createdAt])
+}
+
+model LeadNote {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([leadId])
+}
+
+model LeadActivity {
+  id        String           @id @default(cuid())
+  leadId    String
+  lead      Lead             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type      LeadActivityType
+  detail    String?
+  userId    String?
+  user      User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime         @default(now())
+
+  @@index([leadId])
+}
+
+model LeadTag {
+  id    String @id @default(cuid())
+  name  String @unique
+  leads Lead[] @relation("LeadTags")
+}
+
+// ---------------------------------------------------------------------------
+// Media
+// ---------------------------------------------------------------------------
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  filename  String
+  mimeType  String
+  size      Int
+  width     Int?
+  height    Int?
+  alt       String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Site settings / SEO / Analytics
+// ---------------------------------------------------------------------------
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model Page {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  content        Json?
+  seoTitle       String?
+  seoDescription String?
+  ogImage        String?
+  canonicalUrl   String?
+  robots         String?
+  status         ContentStatus @default(DRAFT)
+  updatedAt      DateTime      @updatedAt
+}
+
+model HomeMetric {
+  id        String        @id @default(cuid())
+  label     String
+  value     String
+  suffix    String?
+  order     Int           @default(0)
+  status    ContentStatus @default(PUBLISHED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model AnalyticsEvent {
+  id          String   @id @default(cuid())
+  type        String
+  path        String?
+  referrer    String?
+  landingPage String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([type])
+  @@index([createdAt])
+}
