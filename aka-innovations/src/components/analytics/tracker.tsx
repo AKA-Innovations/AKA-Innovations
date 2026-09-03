@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-import { track } from "@/lib/track";
+import { track, getAndSetPrevPath } from "@/lib/track";
 
 const DEBOUNCE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes deduplication window
 
@@ -43,11 +43,18 @@ export function AnalyticsTracker() {
     }
 
     if (!isDuplicateRefresh) {
-      track({ type: "page_view", path: pathname });
+      const prevPath = getAndSetPrevPath(pathname);
+      track({
+        type: "page_view",
+        path: pathname,
+        metadata: {
+          prevPath: prevPath && prevPath !== pathname ? prevPath : undefined,
+        },
+      });
 
       const detail = matchDetail(pathname);
       if (detail) {
-        track({ type: detail.type, path: pathname, metadata: { slug: detail.slug } });
+        track({ type: detail.type, path: pathname, metadata: { slug: detail.slug, prevPath } });
       }
     }
   }, [pathname]);

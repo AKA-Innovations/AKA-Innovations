@@ -67,3 +67,15 @@ function sessionLanding(): string {
     return window.location.pathname;
   }
 }
+
+const PREV_PATH_KEY = "aka:prev_path";
+/** Captures user transitions across pages to map user navigation journeys */
+export function getAndSetPrevPath(newPath: string): string | null {
+  try {
+    const prev = sessionStorage.getItem(PREV_PATH_KEY);
+    sessionStorage.setItem(PREV_PATH_KEY, newPath);
+    return prev;
+  } catch {
+    return null;
+  }
+}
