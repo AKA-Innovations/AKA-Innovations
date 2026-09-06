@@ -65,25 +65,30 @@ function createS3Provider(): StorageProvider {
       const bytes = Buffer.from(await file.arrayBuffer());
       const contentType = file.type || "application/octet-stream";
 
-      await s3.send(
-        new PutObjectCommand({
-          Bucket: bucket,
-          Key: filename,
-          Body: bytes,
-          ContentType: contentType,
-        })
-      );
+      try {
+        await s3.send(
+          new PutObjectCommand({
+            Bucket: bucket,
+            Key: filename,
+            Body: bytes,
+            ContentType: contentType,
+          })
+        );
 
-      // Build public CDN / object storage URL
-      const cleanEndpoint = endpoint.replace(/\/+$/, "");
-      const url = `${cleanEndpoint}/${bucket}/${filename}`;
+        // Build public CDN / object storage URL
+        const cleanEndpoint = endpoint.replace(/\/+$/, "");
+        const url = `${cleanEndpoint}/${bucket}/${filename}`;
 
-      return {
-        url,
-        filename,
-        mimeType: contentType,
-        size: bytes.byteLength,
-      };
+        return {
+          url,
+          filename,
+          mimeType: contentType,
+          size: bytes.byteLength,
+        };
+      } catch (err: any) {
+        console.warn(`⚠️ S3 upload failed ("${err?.message || err}"). Falling back to local disk storage.`);
+        return localProvider.upload(file);
+      }
     },
   };
 }

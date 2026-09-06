@@ -38,9 +38,18 @@ export function BlogHero() {
               The AKA Engineering Journal
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed mb-4 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed mb-6 max-w-2xl mx-auto">
               Deep dives, system design patterns, and case studies on Agentic AI, School ERP architectures, continuous health telemetry, and modern web infrastructure.
             </p>
+
+            <div className="mb-8 flex justify-center">
+              <a
+                href="/blog/submit"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all shadow-md shadow-amber-400/20 active:scale-95"
+              >
+                ✍️ Write & Submit Article for Review
+              </a>
+            </div>
 
             <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center gap-6 text-xs text-slate-500 font-mono">
               <span>PUBLISHED WEEKLY</span>

@@ -5,7 +5,7 @@ import { Field, TextInput, Textarea, Select } from "@/components/admin/ui/field"
 import { SlugInput } from "@/components/admin/ui/slug-input";
 import { TagInput } from "@/components/admin/ui/tag-input";
 import { ImageInput } from "@/components/admin/ui/image-input";
-import { MarkdownEditor } from "@/components/admin/ui/markdown-editor";
+import { ProRichEditor } from "@/components/admin/ui/pro-rich-editor";
 import type { ActionResult } from "@/lib/actions/types";
 
 export interface BlogFormValues {
@@ -46,8 +46,8 @@ function Fields({
         <Field label="Excerpt" htmlFor="excerpt" error={e("excerpt")} hint="Optional — auto-generated from content if left blank">
           <Textarea id="excerpt" name="excerpt" rows={2} defaultValue={v.excerpt ?? ""} />
         </Field>
-        <Field label="Content" error={e("content")}>
-          <MarkdownEditor name="content" defaultValue={v.content ?? ""} />
+        <Field label="Rich Article Content & Media" error={e("content")}>
+          <ProRichEditor name="content" defaultValue={v.content ?? ""} />
         </Field>
       </div>
 
