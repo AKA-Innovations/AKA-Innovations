@@ -27,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'monthly',
             priority: 1,
         },
+        {
+            url: `${baseUrl}/team`,
+            lastModified: new Date(),
+            changeFrequency: 'weekly',
+            priority: 0.9,
+        },
         // School ERP — Hub
         {
             url: `${baseUrl}/school-erp`,

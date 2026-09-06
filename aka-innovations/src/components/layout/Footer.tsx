@@ -8,10 +8,10 @@ export function Footer() {
   return (
     <footer className="bg-slate-100 dark:bg-slate-900/90 py-16 border-t border-slate-200 dark:border-slate-800 transition-colors font-geist">
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-        
+
         {/* Single Unified 5-Column Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10">
-          
+
           {/* Column 1: Brand Info */}
           <div className="sm:col-span-2 md:col-span-1 lg:col-span-1 space-y-4">
             <Link href="/" className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -79,13 +79,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#team" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  About us
+                <Link href="/team" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  About us & Team
                 </Link>
               </li>
               <li>
-                <Link href="/#team" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Our Team
+                <Link href="/team" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  Engineering Team
                 </Link>
               </li>
               <li>
@@ -105,13 +105,13 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-sm text-slate-900 dark:text-white mb-4">Products</h3>
             <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
-              
+
               {/* Product 1: School ERP with Indented Sub-links */}
               <li>
                 <Link href="/school-erp" className="font-bold text-slate-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
                   🎓 School ERP Ecosystem
                 </Link>
-                
+
                 {/* Indented Sub-links Tree */}
                 <ul className="pl-3.5 mt-2 border-l-2 border-slate-300 dark:border-slate-700 space-y-1.5 text-[11px]">
                   <li>
@@ -234,7 +234,7 @@ export function Footer() {
         </div>
 
         {/* Visitor Metrics */}
-        <FooterMetrics />
+
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-200 dark:border-slate-800 pt-8 mt-6 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-xs text-slate-500 dark:text-slate-400">

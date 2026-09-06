@@ -15,7 +15,7 @@ const navItems = [
   { name: "Services", href: "/services" },
   { name: "Products", href: "/products" },
   { name: "Blog", href: "/blog" },
-  { name: "About us", href: "/#team" },
+  { name: "Team", href: "/team" },
 ];
 
 export function Header() {
