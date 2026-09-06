@@ -8,8 +8,16 @@ import { Contact } from "@/components/layout/Contact";
 import { Team } from "@/components/layout/Team";
 import { HowWeWork } from "@/components/layout/HowWeWork";
 import { ConceptBuilds } from "@/components/layout/ConceptBuilds";
-
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
+
+import { 
+  getPublishedServices, 
+  getPublishedProjects, 
+  getPublishedTeam, 
+  getPublishedProcessSteps 
+} from "@/lib/cms";
+
+export const revalidate = 60; // Revalidate static ISR cache every 60 seconds
 
 export const metadata: Metadata = {
   title: "AKA Innovations | Product-First Engineering Team",
@@ -17,7 +25,14 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-export default function Home() {
+export default async function Home() {
+  const [services, projects, teamMembers, processSteps] = await Promise.all([
+    getPublishedServices(),
+    getPublishedProjects(),
+    getPublishedTeam(),
+    getPublishedProcessSteps(),
+  ]);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -43,11 +58,11 @@ export default function Home() {
       <AmbientBackground />
       <Header />
       <Hero />
-      <HowWeWork />
-      <ConceptBuilds />
+      <HowWeWork processSteps={processSteps} />
+      <ConceptBuilds projects={projects} />
       <FeaturedSolutions />
-      <Services />
-      <Team />
+      <Services services={services} />
+      <Team teamMembers={teamMembers} />
       <Contact />
       <Footer />
     </div>

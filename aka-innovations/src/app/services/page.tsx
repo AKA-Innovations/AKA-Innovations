@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { getPublishedServices } from "@/lib/cms";
 
 // Redesigned Parallax & Storytelling Services Components
 import ServicesHero from "@/components/services/ServicesHero";
@@ -9,13 +10,17 @@ import DeliveryMethodology from "@/components/services/DeliveryMethodology";
 import ServicesTrust from "@/components/services/ServicesTrust";
 import ServicesCTA from "@/components/services/ServicesCTA";
 
+export const revalidate = 60; // Revalidate dynamic CMS data every 60s
+
 export const metadata: Metadata = {
   title: "Engineering Services | AKA Innovations",
-  description: "Expert engineering services across 5 disciplines: AI/ML systems, cloud-native web infrastructure, cross-platform mobility, enterprise SaaS/ERPs, and UI/UX design systems.",
+  description: "Expert engineering services across AI/ML systems, cloud-native web infrastructure, cross-platform mobility, enterprise SaaS/ERPs, and UI/UX design systems.",
   alternates: { canonical: '/services' },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getPublishedServices();
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -58,7 +63,7 @@ export default function ServicesPage() {
       
       {/* 5-Phase Parallax & Storytelling Engineering Services */}
       <ServicesHero />
-      <ServicesStoryline />
+      <ServicesStoryline services={services} />
       <DeliveryMethodology />
       <ServicesTrust />
       <ServicesCTA />

@@ -1,4 +1,3 @@
-// Database-backed blog and content helper (replaces external Sanity.io connection)
 import { db } from "@/lib/db";
 import { mockPosts } from "@/lib/mockData";
 
@@ -55,7 +54,7 @@ export function urlFor(source: any) {
   return builder;
 }
 
-// Fetch all posts (first from PostgreSQL database, fallback to mockPosts)
+// Fetch all posts from PostgreSQL database
 export async function getPosts(): Promise<Post[]> {
   try {
     const dbPosts = await db.blogPost.findMany({
@@ -71,32 +70,29 @@ export async function getPosts(): Promise<Post[]> {
       },
     });
 
-    if (dbPosts.length > 0) {
-      return dbPosts.map((p) => ({
-        title: p.title,
-        slug: p.slug,
-        description: p.excerpt || "",
-        mainImage: p.featuredImage ? { asset: { url: p.featuredImage } } : null,
-        publishedAt: (p.publishedAt || p.createdAt).toISOString(),
-        readingTime: Math.max(1, Math.ceil((p.content?.split(/\s+/).length || 0) / 200)),
-        author: {
-          name: p.author?.name || "AKA Innovations Team",
-          image: p.author?.image || "/images/team-avatar.png",
-        },
-        category: {
-          title: p.category?.name || "Product Engineering",
-        },
-        tags: p.tags.map((t) => t.name),
-        content: p.content,
-        metaTitle: p.seoTitle || undefined,
-        metaDescription: p.seoDescription || undefined,
-      }));
-    }
+    return dbPosts.map((p) => ({
+      title: p.title,
+      slug: p.slug,
+      description: p.excerpt || "",
+      mainImage: p.featuredImage ? { asset: { url: p.featuredImage } } : null,
+      publishedAt: (p.publishedAt || p.createdAt).toISOString(),
+      readingTime: Math.max(1, Math.ceil((p.content?.split(/\s+/).length || 0) / 200)),
+      author: {
+        name: p.author?.name || "AKA Innovations Team",
+        image: p.author?.image || "/images/team-avatar.png",
+      },
+      category: {
+        title: p.category?.name || "Product Engineering",
+      },
+      tags: p.tags.map((t) => t.name),
+      content: p.content,
+      metaTitle: p.seoTitle || undefined,
+      metaDescription: p.seoDescription || undefined,
+    }));
   } catch (error) {
-    console.error("[getPosts] Database fetch error, using fallback posts:", error);
+    console.error("[getPosts] Database fetch error:", error);
+    return [];
   }
-
-  return mockPosts;
 }
 
 // Fetch single post by slug
@@ -140,8 +136,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     console.error(`[getPostBySlug] DB fetch error for slug ${slug}:`, error);
   }
 
-  const mock = mockPosts.find((p) => p.slug === slug);
-  return mock || null;
+  return null;
 }
 
 // Fetch related posts
@@ -152,6 +147,6 @@ export async function getRelatedPosts(slug: string, categoryTitle?: string): Pro
       .filter((p) => p.slug !== slug && (!categoryTitle || p.category?.title === categoryTitle))
       .slice(0, 3);
   } catch {
-    return mockPosts.filter((p) => p.slug !== slug).slice(0, 3);
+    return [];
   }
 }

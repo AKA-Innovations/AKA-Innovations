@@ -1,6 +1,24 @@
 "use client";
-import { useInView } from "framer-motion";
+
+import { useInView, motion } from "framer-motion";
 import { useRef } from "react";
+import {
+    MessageSquareText,
+    PenTool,
+    Rocket,
+    Repeat,
+    TrendingUp,
+    CheckCircle,
+} from "lucide-react";
+
+const ICON_MAP: Record<string, any> = {
+  MessageSquareText: MessageSquareText,
+  PenTool: PenTool,
+  Rocket: Rocket,
+  Repeat: Repeat,
+  TrendingUp: TrendingUp,
+  CheckCircle: CheckCircle,
+};
 
 function StepItem({ step, index }: any) {
     const ref = useRef(null);
@@ -8,6 +26,8 @@ function StepItem({ step, index }: any) {
         margin: "-20% 0px -30% 0px",
         once: true,
     });
+
+    const IconComp = step.icon;
 
     return (
         <motion.div
@@ -30,7 +50,7 @@ function StepItem({ step, index }: any) {
                     }
         `}
             >
-                <step.icon className="w-4 h-4" />
+                <IconComp className="w-4 h-4" />
             </div>
 
             {/* Content */}
@@ -49,71 +69,39 @@ function StepItem({ step, index }: any) {
     );
 }
 
-import { motion } from "framer-motion";
-import {
-    MessageSquareText,
-    PenTool,
-    Rocket,
-    Repeat,
-    TrendingUp,
-} from "lucide-react";
+interface HowWeWorkProps {
+  processSteps?: any[];
+}
 
-const steps = [
-    {
-        id: "01",
-        title: "Understand the business",
-        description:
-            "We unpack incentives, constraints, and context before thinking about solutions.",
-        icon: MessageSquareText,
-    },
-    {
-        id: "02",
-        title: "Design the system",
-        description:
-            "UX, UI, and architecture are shaped together to avoid downstream friction.",
-        icon: PenTool,
-    },
-    {
-        id: "03",
-        title: "Build the MVP",
-        description:
-            "We move fast without cutting corners. Scope stays honest.",
-        icon: Rocket,
-        highlight: true,
-    },
-    {
-        id: "04",
-        title: "Learn & refine",
-        description:
-            "Real usage—not opinions—drives iteration and simplification.",
-        icon: Repeat,
-    },
-    {
-        id: "05",
-        title: "Scale responsibly",
-        description:
-            "Performance and infra scale only when demand earns it.",
-        icon: TrendingUp,
-    },
-];
+export function HowWeWork({ processSteps }: HowWeWorkProps) {
+    const displaySteps = (processSteps && processSteps.length > 0)
+      ? processSteps.map((s, idx) => ({
+          id: String(idx + 1).padStart(2, "0"),
+          title: s.title,
+          description: s.description,
+          icon: ICON_MAP[s.icon || ""] || MessageSquareText,
+          highlight: idx === 2,
+        }))
+      : [];
 
-export function HowWeWork() {
+    if (displaySteps.length === 0) {
+      return null;
+    }
+
     return (
-        <section className=" py-32">
+        <section className="py-32">
             <div className="max-w-7xl mx-auto px-6 lg:px-16">
                 <div className="grid lg:grid-cols-2 gap-20 items-start">
 
-                    {/* LEFT — NO LONGER EMPTY */}
+                    {/* LEFT */}
                     <div className="lg:sticky lg:top-28 space-y-12">
-
                         {/* Headline */}
                         <div>
                             <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-gray-900 dark:text-white mb-6">
                                 How we work
                             </h2>
                             <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-md">
-                                Our process is designed to reduce risk,
-                                eliminate waste, and compound clarity over time.
+                                Our process is designed to reduce risk, eliminate waste, and compound clarity over time.
                             </p>
                         </div>
 
@@ -122,7 +110,7 @@ export function HowWeWork() {
 
                         {/* Process Index */}
                         <div className="space-y-4">
-                            {steps.map((step) => (
+                            {displaySteps.map((step) => (
                                 <div
                                     key={step.id}
                                     className={`flex items-center gap-4 text-sm
@@ -151,12 +139,11 @@ export function HowWeWork() {
                         <div className="absolute left-[18px] top-0 bottom-0 w-px bg-gray-200 dark:bg-gray-800" />
 
                         <div className="space-y-20">
-                            {steps.map((step, index) => (
+                            {displaySteps.map((step, index) => (
                                 <StepItem key={step.id} step={step} index={index} />
                             ))}
                         </div>
                     </div>
-
 
                 </div>
             </div>

@@ -9,39 +9,24 @@ import EducationIcon from "@/assets/services/education.svg";
 import RetailIcon from "@/assets/services/retail.svg";
 import HealthcareIcon from "@/assets/services/healthcare.svg";
 import SaasIcon from "@/assets/services/saas.svg";
+import { Cpu, Globe, Smartphone, Layers, Code, Server, Database } from "lucide-react";
 
-const industries = [
-  {
-    id: 1,
-    name: "Logistics & Supply Chain",
-    icon: LogisticsIcon,
-    description: "Optimizing routes and inventory with predictive analytics.",
-  },
-  {
-    id: 2,
-    name: "Education & EdTech",
-    icon: EducationIcon,
-    description: "Transforming learning experiences through digital platforms.",
-  },
-  {
-    id: 3,
-    name: "Retail & E-commerce",
-    icon: RetailIcon,
-    description: "Creating seamless omnichannel shopping experiences.",
-  },
-  {
-    id: 4,
-    name: "Healthcare & HealthTech",
-    icon: HealthcareIcon,
-    description: "Enhancing patient care with secure, compliant digital solutions.",
-  },
-  {
-    id: 5,
-    name: "SaaS & Startups",
-    icon: SaasIcon,
-    description: "Accelerating product growth with scalable cloud architecture.",
-  },
-];
+const ICON_MAP: Record<string, any> = {
+  Cpu: Cpu,
+  Globe: Globe,
+  Smartphone: Smartphone,
+  Layers: Layers,
+  Code: Code,
+  Server: Server,
+  Database: Database,
+  Logistics: LogisticsIcon,
+  Education: EducationIcon,
+  Retail: RetailIcon,
+  Healthcare: HealthcareIcon,
+  Saas: SaasIcon,
+};
+
+const DEFAULT_ICONS = [LogisticsIcon, EducationIcon, RetailIcon, HealthcareIcon, SaasIcon];
 
 const container: Variants = {
   hidden: {},
@@ -62,7 +47,7 @@ const item: Variants = {
   },
 };
 
-function TiltCard({ industry }: { industry: (typeof industries)[0] }) {
+function TiltCard({ industry, idx }: { industry: any; idx: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
@@ -84,6 +69,8 @@ function TiltCard({ industry }: { industry: (typeof industries)[0] }) {
     x.set(0);
     y.set(0);
   }
+
+  const IconComponent = industry.icon;
 
   return (
     <motion.article
@@ -110,7 +97,11 @@ function TiltCard({ industry }: { industry: (typeof industries)[0] }) {
         >
           {/* Icon */}
           <div className="absolute inset-0 transition-all duration-300 group-hover:opacity-10 group-hover:scale-90 group-hover:blur-sm flex items-center justify-center">
-            <industry.icon className="w-20 h-20" />
+            {typeof IconComponent === 'function' ? (
+              <IconComponent className="w-12 h-12 text-blue-500" />
+            ) : (
+              <IconComponent className="w-20 h-20" />
+            )}
           </div>
 
           {/* Description */}
@@ -121,7 +112,8 @@ function TiltCard({ industry }: { industry: (typeof industries)[0] }) {
           </div>
         </motion.div>
 
-        <h3 className="text-gray-900 dark:text-white font-semibold text-sm leading-tight group-hover:text-[#634c9f] transition-colors">
+        {/* Title */}
+        <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-tight">
           {industry.name}
         </h3>
       </motion.div>
@@ -129,59 +121,46 @@ function TiltCard({ industry }: { industry: (typeof industries)[0] }) {
   );
 }
 
-export function Services() {
+interface ServicesProps {
+  services?: any[];
+}
+
+export function Services({ services }: ServicesProps) {
+  const displayServices = (services && services.length > 0)
+    ? services.map((s, idx) => ({
+        id: s.id || idx,
+        name: s.name,
+        description: s.shortDescription,
+        icon: ICON_MAP[s.icon] || DEFAULT_ICONS[idx % DEFAULT_ICONS.length],
+      }))
+    : [];
+
+  if (displayServices.length === 0) {
+    return null;
+  }
+
   return (
-    <section id="industries-home" className="relative min-h-screen w-full overflow-hidden flex items-center justify-center py-28 px-4">
-      {/* Ambient blobs removed to use global background */}
-
-      <div className="relative z-10 w-full max-w-7xl">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
-            INDUSTRIES WE SERVE
-          </h2>
-          <p className="text-gray-600 dark:text-gray-300 text-lg md:text-xl max-w-2xl mx-auto font-light">
-            Unleash innovation and accelerate growth with our dynamic products across diverse sectors.
-          </p>
-        </motion.div>
-
-        <div className="relative bg-white/35 dark:bg-slate-900/40 backdrop-blur-xl rounded-[2.5rem] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] border border-white/60 dark:border-white/10 p-10 md:p-16">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-12 place-items-center"
-          >
-            {industries.map((industry) => (
-              <TiltCard key={industry.id} industry={industry} />
-            ))}
-          </motion.div>
-
-          {/* CTA */}
-          <div className="flex justify-center mt-16">
-            <Link href="/industries">
-              <button className="px-7 py-3 rounded-full bg-white/70 dark:bg-slate-800/70 backdrop-blur-md border border-white/70 dark:border-white/10 shadow-lg text-gray-800 dark:text-white font-medium hover:text-[#634c9f] dark:hover:text-[#A78BFA] transition group flex items-center gap-2 cursor-pointer">
-                <span>View All Industries</span>
-                <svg
-                  className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </Link>
-          </div>
-        </div>
+    <section className="relative py-20 px-6 max-w-7xl mx-auto overflow-hidden">
+      <div className="text-center space-y-3 mb-14">
+        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+          Disciplines & Solutions
+        </h2>
+        <p className="text-gray-600 dark:text-gray-400 text-sm max-w-xl mx-auto">
+          Tailored engineering capabilities managed directly from our core CMS platform.
+        </p>
       </div>
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        className="flex flex-wrap justify-center gap-6 lg:gap-8"
+      >
+        {displayServices.map((ind, idx) => (
+          <TiltCard key={ind.id} industry={ind} idx={idx} />
+        ))}
+      </motion.div>
     </section>
   );
 }
