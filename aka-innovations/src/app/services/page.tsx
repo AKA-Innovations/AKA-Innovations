@@ -3,18 +3,23 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getPublishedServices } from "@/lib/cms";
 
-// Redesigned Parallax & Storytelling Services Components
+// Redesigned Commercial & Business-Problem Services Components
 import ServicesHero from "@/components/services/ServicesHero";
+import WhatWeBuild from "@/components/services/WhatWeBuild";
+import ProblemsWeSolve from "@/components/services/ProblemsWeSolve";
 import ServicesStoryline from "@/components/services/ServicesStoryline";
+import BuiltForOperations from "@/components/services/BuiltForOperations";
 import DeliveryMethodology from "@/components/services/DeliveryMethodology";
+import EngagementModels from "@/components/services/EngagementModels";
 import ServicesTrust from "@/components/services/ServicesTrust";
+import ServicesFaq from "@/components/services/ServicesFaq";
 import ServicesCTA from "@/components/services/ServicesCTA";
 
 export const revalidate = 60; // Revalidate dynamic CMS data every 60s
 
 export const metadata: Metadata = {
   title: "Engineering Services | AKA Innovations",
-  description: "Expert engineering services across AI/ML systems, cloud-native web infrastructure, cross-platform mobility, enterprise SaaS/ERPs, and UI/UX design systems.",
+  description: "We build the systems your business runs on. From AI-powered workflows and enterprise ERP platforms to mobile applications and scalable cloud infrastructure.",
   alternates: { canonical: '/services' },
 };
 
@@ -25,12 +30,13 @@ export default async function ServicesPage() {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": "Engineering Services",
-      "description": "Expert engineering services across AI/ML systems, cloud-native web infrastructure, cross-platform mobility, enterprise SaaS/ERPs, and UI/UX design systems.",
+      "name": "Software Engineering Services | AKA Innovations",
+      "description": "We build the systems your business runs on. From AI-powered workflows and enterprise ERP platforms to mobile applications and scalable cloud infrastructure.",
       "url": "https://www.akainnovations.com/services",
       "provider": {
         "@type": "Organization",
-        "name": "AKA Innovations"
+        "name": "AKA Innovations",
+        "url": "https://www.akainnovations.com"
       }
     },
     {
@@ -50,22 +56,75 @@ export default async function ServicesPage() {
           "item": "https://www.akainnovations.com/services"
         }
       ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who owns the code and intellectual property (IP)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You own 100% of all intellectual property, source code, architecture diagrams, and database schemas from day one with zero vendor lock-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you scope projects and price engagements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We offer Fixed-Scope Milestones for defined zero-to-one builds and modernization initiatives, as well as Dedicated Sprint Retainers for team augmentation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you work alongside our existing engineering team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our Extend Your Team model plugs directly into your Git repositories, daily standups, and ticketing tools to deliver complex initiatives alongside your engineers."
+          }
+        }
+      ]
     }
   ];
 
   return (
-    <main className="min-h-screen w-full flex flex-col bg-white dark:bg-[#080d1a] text-slate-900 dark:text-slate-100 font-geist selection:bg-cyan-400/20 selection:text-cyan-600 transition-colors duration-300">
+    <main className="min-h-screen w-full flex flex-col bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist selection:bg-cyan-400/20 selection:text-cyan-600 transition-colors duration-300">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Header />
       
-      {/* 5-Phase Parallax & Storytelling Engineering Services */}
+      {/* 1. Hero: We Build the Systems Your Business Runs On */}
       <ServicesHero />
+
+      {/* 2. What We Build: 6 Clear System Categories */}
+      <WhatWeBuild />
+
+      {/* 3. Problems We Solve: Hard Bottlenecks We Resolve */}
+      <ProblemsWeSolve />
+
+      {/* 4. Core Engineering Capabilities: 5 Disciplines answering 4 Core Questions */}
       <ServicesStoryline services={services} />
+
+      {/* 5. Selected Work: Built for Real Operations (School ERP, Attendance, Parent App, Exams) */}
+      <BuiltForOperations />
+
+      {/* 6. How We Work: 6-Stage Problem → Production Pipeline */}
       <DeliveryMethodology />
+
+      {/* 7. Engagement Models: 4 Ways to Work With AKA */}
+      <EngagementModels />
+
+      {/* 8. Engineering Standards & Technology Stack (Credible Rigor & Organized Tech) */}
       <ServicesTrust />
+
+      {/* 9. Frequently Asked Questions */}
+      <ServicesFaq />
+
+      {/* 10. Conversational CTA: Direct Access to Engineers */}
       <ServicesCTA />
 
       <Footer />
