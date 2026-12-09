@@ -380,7 +380,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-md max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/90 dark:border-white/15 bg-white/95 dark:bg-[#0b101c]/95 backdrop-blur-2xl shadow-2xl"
+            className="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-md max-h-[80dvh] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/90 dark:border-white/15 bg-white/95 dark:bg-[#0b101c]/95 backdrop-blur-2xl shadow-2xl"
           >
             <nav className="flex flex-col p-4 gap-1 w-full">
               {navItems.map((item) => {
