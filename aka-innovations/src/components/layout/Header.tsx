@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Sun, Moon } from "lucide-react";
+import { Menu, X, ChevronDown, Sun, Moon, Mail, ArrowUpRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Image from "next/image";
@@ -14,16 +14,19 @@ const navItems = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
   { name: "Products", href: "/products" },
-  { name: "Blog", href: "/blog" },
   { name: "Team", href: "/team" },
+  { name: "Profile", href: "/profile" },
+  { name: "Blog", href: "/blog" },
 ];
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [hoveredProduct, setHoveredProduct] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const { scrollY } = useScroll();
   const pathname = usePathname();
+
   const isHealthPage = pathname === "/producthealth";
   const isFarmMitraPage = pathname === "/farm-mitra";
   const schoolErpPaths = [
@@ -42,6 +45,7 @@ export function Header() {
     pathname.startsWith("/compare/") ||
     pathname.startsWith("/guides/");
   const isProductPage = isHealthPage || isSchoolErpPage || isFarmMitraPage;
+
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
@@ -55,166 +59,145 @@ export function Header() {
   });
 
   const productLinks = [
-    {
-      title: "School ERP Operating System",
-      href: "/school-erp",
-      desc: "Complete digital ecosystem for modern educational institutions.",
-      icon: "🎓"
-    },
-    {
-      title: "AI & Agentic School ERP",
-      href: "/ai-school-erp",
-      desc: "Autonomous AI agents and zero-click administrative workflows.",
-      icon: "🤖"
-    },
-    {
-      title: "Attendance & Biometrics",
-      href: "/attendance-management",
-      desc: "Voice roll-call, RFID/biometrics, and instant parent alerts.",
-      icon: "📋"
-    },
-    {
-      title: "Exam & Report Cards",
-      href: "/examination-management",
-      desc: "Conflict-free exam schedules and CBSE/ICSE board marksheets.",
-      icon: "📝"
-    },
-    {
-      title: "Fee & Billing Management",
-      href: "/school-fee-management",
-      desc: "Online gateways, digital tax receipts, and automated dues reminders.",
-      icon: "💰"
-    },
-    {
-      title: "Parent Companion App",
-      href: "/parent-app",
-      desc: "White-labeled iOS/Android mobile app for parents and students.",
-      icon: "📱"
-    },
-    {
-      title: "Principal Dashboard",
-      href: "/principal-dashboard",
-      desc: "Executive analytics, high-risk attendance alerts, and audit logs.",
-      icon: "🏫"
-    },
-    {
-      title: "School System (India)",
-      href: "/school-management-system-india",
-      desc: "Localized CBSE, ICSE, and State Board compliance management.",
-      icon: "🇮🇳"
-    },
-    {
-      title: "Health Connect",
-      href: "/producthealth",
-      desc: "AI-powered health monitoring and management system.",
-      icon: "🏥"
-    },
-    {
-      title: "Farm Mitra",
-      href: "/farm-mitra",
-      desc: "Offline-first agricultural bahi khata with Bigha math & Hinglish voice.",
-      icon: "🌾"
-    }
+    { title: "School Operating System", href: "/school-erp" },
+    { title: "AI & Agentic School ERP", href: "/ai-school-erp" },
+    { title: "Attendance & Biometrics", href: "/attendance-management" },
+    { title: "Exam & Report Cards", href: "/examination-management" },
+    { title: "Fee & Billing Management", href: "/school-fee-management" },
+    { title: "Parent Companion App", href: "/parent-app" },
+    { title: "Principal Dashboard", href: "/principal-dashboard" },
+    { title: "School System (India)", href: "/school-management-system-india" },
+    { title: "Health Connect", href: "/producthealth" },
+    { title: "Farm Mitra", href: "/farm-mitra" },
   ];
+
+  const isProductNavActive =
+    pathname === "/products" ||
+    pathname === "/school-erp" ||
+    pathname === "/producthealth" ||
+    pathname === "/farm-mitra" ||
+    isProductPage;
 
   return (
     <motion.header
       variants={{
-        visible: { y: 0 },
-        hidden: { y: "-100%" },
+        visible: { y: 0, opacity: 1 },
+        hidden: { y: "-120%", opacity: 0 },
       }}
       animate={hidden ? "hidden" : "visible"}
-      transition={{ duration: 0.35, ease: "easeInOut" }}
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        hidden ? "hidden" : "visible",
-        "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm border-b border-white/20 dark:border-white/10"
-      )}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-0 left-0 right-0 z-50 pt-3 sm:pt-4 px-4 lg:px-8 pointer-events-none"
     >
-      <div className="container mx-auto px-4 lg:px-10 h-20 flex items-center justify-between gap-4 relative">
-        <Link href="/" className="text-md lg:text-xl xl:text-2xl font-bold text-[#1a1a1a] dark:text-white flex items-center gap-2 z-20 shrink-0 whitespace-nowrap">
+      <div className="container mx-auto max-w-7xl flex items-center justify-between gap-4 relative">
+        {/* Left: Brand Mark */}
+        <Link
+          href="/"
+          className="pointer-events-auto inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/75 dark:bg-[#0b101c]/70 backdrop-blur-xl border border-slate-200/70 dark:border-white/10 shadow-sm text-base lg:text-lg font-bold tracking-tight text-slate-900 dark:text-white shrink-0 whitespace-nowrap hover:border-slate-300 dark:hover:border-white/25 transition-colors"
+        >
           <Image
             src="/logo.svg"
             alt="AKA Innovations Logo"
-            width={40}
-            height={40}
-            className="h-9 lg:h-10 w-auto shrink-0"
+            width={32}
+            height={32}
+            className="h-7 w-auto shrink-0"
           />
           {!isProductPage && <span>AKA Innovations</span>}
           {isHealthPage && (
             <>
-              <span className="text-md lg:text-xl ml-1 text-slate-400">/</span>
-              <span className="text-md lg:text-xl text-[--color-health-cyan]">Health-Connect</span>
+              <span className="text-slate-400 font-normal">/</span>
+              <span className="text-cyan-600 dark:text-cyan-400">Health-Connect</span>
             </>
           )}
           {isSchoolErpPage && (
             <>
-              <span className="text-md lg:text-xl ml-1 text-slate-400">/</span>
-              <span className="text-md lg:text-xl text-blue-600">School ERP</span>
+              <span className="text-slate-400 font-normal">/</span>
+              <span className="text-blue-600 dark:text-blue-400">School OS</span>
             </>
           )}
           {isFarmMitraPage && (
             <>
-              <span className="text-md lg:text-xl ml-1 text-slate-400">/</span>
-              <span className="text-md lg:text-xl text-teal-700 dark:text-emerald-400">Farm Mitra</span>
+              <span className="text-slate-400 font-normal">/</span>
+              <span className="text-teal-700 dark:text-emerald-400">Farm Mitra</span>
             </>
           )}
         </Link>
 
-        {/* Desktop Nav - Responsive Flex Center */}
-        <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 h-full flex-1 min-w-0">
+        {/* Center: Floating Glassmorphic Pill Navigation Capsule */}
+        <nav
+          aria-label="Main navigation"
+          onMouseLeave={() => setHoveredNav(null)}
+          className="pointer-events-auto hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full border border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-[#0b101c]/75 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.45)]"
+        >
           {navItems.map((item) => {
+            const isActive =
+              item.name === "Products" ? isProductNavActive : pathname === item.href;
+            const isHighlighted =
+              hoveredNav === item.name || (!hoveredNav && isActive);
+
             if (item.name === "Products") {
               return (
                 <div
                   key={item.name}
-                  className="relative h-full flex items-center"
-                  onMouseEnter={() => setHoveredProduct(true)}
+                  className="relative flex items-center"
+                  onMouseEnter={() => {
+                    setHoveredProduct(true);
+                    setHoveredNav(item.name);
+                  }}
                   onMouseLeave={() => setHoveredProduct(false)}
                 >
                   <Link
                     href="/products"
                     className={cn(
-                      "text-[15px] font-medium transition-colors flex items-center gap-1",
-                      (pathname === "/products" || pathname === "/school-erp" || pathname === "/producthealth" || pathname === "/farm-mitra") || hoveredProduct
-                        ? "text-[#634c9f] dark:text-[#A78BFA] font-semibold"
-                        : "text-[#1a1a1a] dark:text-slate-200 hover:text-[#634c9f] dark:hover:text-[#A78BFA]"
+                      "relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors flex items-center gap-1",
+                      isActive
+                        ? "text-emerald-700 dark:text-lime-300 font-semibold"
+                        : "text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white"
                     )}
                   >
-                    Products
-                    <ChevronDown className={cn("w-4 h-4 transition-transform duration-200", hoveredProduct ? "rotate-180" : "")} />
+                    {isHighlighted && (
+                      <motion.span
+                        layoutId="aka-nav-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-slate-900/[0.06] dark:bg-white/[0.1] border border-slate-900/10 dark:border-white/15 -z-10"
+                      />
+                    )}
+                    <span>Products</span>
+                    <ChevronDown
+                      className={cn(
+                        "w-3.5 h-3.5 transition-transform duration-200",
+                        hoveredProduct ? "rotate-180" : ""
+                      )}
+                    />
                   </Link>
 
                   <AnimatePresence>
                     {hoveredProduct && (
                       <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                        initial={{ opacity: 0, y: 12, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 5, scale: 0.95 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.96 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[560px]"
+                        className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-[580px]"
                       >
-                        <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-2xl shadow-2xl p-5 max-h-[500px] overflow-y-auto ring-1 ring-black/5 dark:ring-white/5">
+                        <div className="bg-white/95 dark:bg-[#0b101c]/95 backdrop-blur-2xl border border-slate-200 dark:border-white/15 rounded-2xl shadow-2xl p-5 max-h-[520px] overflow-y-auto">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            
-                            {/* School ERP Column with Sub-Links */}
+                            {/* School OS Column */}
                             <div className="space-y-1">
                               <Link
                                 href="/school-erp"
-                                className="group flex items-center gap-2 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-400/10 border border-amber-200 dark:border-amber-400/20 hover:border-amber-400 transition-colors"
+                                className="group flex items-center gap-2.5 p-2.5 rounded-xl bg-amber-50 dark:bg-amber-400/10 border border-amber-200 dark:border-amber-400/20 hover:border-amber-400 transition-colors"
                               >
                                 <span className="text-xl">🎓</span>
                                 <div>
                                   <div className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-300">
-                                    School ERP Ecosystem
+                                    School Operating System
                                   </div>
                                   <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                                    Main Operating System
+                                    Full Campus ERP Platform
                                   </div>
                                 </div>
                               </Link>
 
-                              {/* Indented Sub-Modules */}
                               <div className="pl-3 border-l-2 border-amber-200 dark:border-amber-400/20 space-y-0.5 pt-1">
                                 {[
                                   { title: "AI & Agentic ERP", href: "/ai-school-erp", icon: "🤖" },
@@ -228,7 +211,7 @@ export function Header() {
                                   <Link
                                     key={sub.href}
                                     href={sub.href}
-                                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-amber-600 dark:hover:text-amber-300 transition-colors"
+                                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-amber-600 dark:hover:text-amber-300 transition-colors"
                                   >
                                     <span className="text-xs">{sub.icon}</span>
                                     <span>{sub.title}</span>
@@ -237,7 +220,7 @@ export function Header() {
                               </div>
                             </div>
 
-                            {/* Other Products Column */}
+                            {/* Other Products & Guides */}
                             <div className="space-y-3">
                               <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5 px-2">
@@ -245,7 +228,7 @@ export function Header() {
                                 </span>
                                 <Link
                                   href="/producthealth"
-                                  className="group flex items-start gap-3 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-colors"
+                                  className="group flex items-start gap-3 p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 border border-transparent hover:border-slate-200 dark:hover:border-white/10 transition-colors"
                                 >
                                   <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-lg shrink-0">
                                     🏥
@@ -255,7 +238,7 @@ export function Header() {
                                       Health-Connect
                                     </div>
                                     <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-                                      AI-powered health monitoring and management system.
+                                      Continuous care &amp; triage workflow platform.
                                     </div>
                                   </div>
                                 </Link>
@@ -277,9 +260,9 @@ export function Header() {
                                 </Link>
                               </div>
 
-                              <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                              <div className="pt-2 border-t border-slate-100 dark:border-white/10">
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5 px-2">
-                                  Guides & Resources
+                                  Guides &amp; Resources
                                 </span>
                                 <div className="space-y-0.5">
                                   <Link
@@ -303,7 +286,6 @@ export function Header() {
                                 </div>
                               </div>
                             </div>
-
                           </div>
                         </div>
                       </motion.div>
@@ -313,87 +295,119 @@ export function Header() {
               );
             }
 
-            const isActive = pathname === item.href;
             return (
               <Link
                 key={item.name}
                 href={item.href}
+                onMouseEnter={() => setHoveredNav(item.name)}
                 className={cn(
-                  "text-[15px] font-medium transition-colors",
+                  "relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors",
                   isActive
-                    ? "text-[#634c9f] dark:text-[#A78BFA] font-semibold"
-                    : "text-[#1a1a1a] dark:text-slate-200 hover:text-[#634c9f] dark:hover:text-[#A78BFA]"
+                    ? "text-emerald-700 dark:text-lime-300 font-semibold"
+                    : "text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white"
                 )}
               >
+                {isHighlighted && (
+                  <motion.span
+                    layoutId="aka-nav-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-slate-900/[0.06] dark:bg-white/[0.1] border border-slate-900/10 dark:border-white/15 -z-10"
+                  />
+                )}
                 {item.name}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Side Action */}
-        <div className="flex items-center gap-2.5 lg:gap-3 z-20 shrink-0">
-          <GooglePreferredSourceButton variant="badge" className="hidden xl:inline-flex" />
+        {/* Right Side: Circular Glass Icon Controls + Let's Talk Pill CTA */}
+        <div className="pointer-events-auto flex items-center gap-2 shrink-0">
+          <GooglePreferredSourceButton
+            variant="badge"
+            className="hidden xl:inline-flex"
+          />
+
+          <a
+            href="mailto:admin@akainnovations.com"
+            aria-label="Email AKA Innovations"
+            title="admin@akainnovations.com"
+            className="hidden sm:flex w-9 h-9 rounded-full border border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-[#0b101c]/75 backdrop-blur-xl items-center justify-center text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-white/30 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm"
+          >
+            <Mail className="w-4 h-4" aria-hidden="true" />
+          </a>
 
           {mounted && (
             <button
+              type="button"
               onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-gray-800 transition-colors"
+              className="w-9 h-9 rounded-full border border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-[#0b101c]/75 backdrop-blur-xl flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-white/30 transition-all shadow-sm"
               aria-label="Toggle dark mode"
             >
-              {resolvedTheme === "dark" ? <Sun className="h-5 w-5 text-gray-200" /> : <Moon className="h-5 w-5 text-gray-700" />}
+              {resolvedTheme === "dark" ? (
+                <Sun className="h-4 w-4 text-slate-200" />
+              ) : (
+                <Moon className="h-4 w-4 text-slate-700" />
+              )}
             </button>
           )}
 
-          <Link href="/contact">
-            <button className="hidden lg:block border border-[#634c9f] dark:border-[#A78BFA] text-[#634c9f] dark:text-[#A78BFA] px-6 py-2.5 rounded-full text-[15px] font-medium hover:bg-[#634c9f] hover:text-white dark:hover:bg-[#A78BFA] dark:hover:text-slate-900 transition-all hover:opacity-90 hover:cursor-pointer whitespace-nowrap" >
-              Contact Us
-            </button>
+          <Link
+            href="/contact?subject=Custom+Software+Project"
+            className="hidden lg:inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-[13px] font-semibold border border-slate-900/15 dark:border-white/20 bg-slate-900 dark:bg-white/10 text-white hover:bg-slate-800 dark:hover:bg-white/20 backdrop-blur-xl shadow-sm transition-all whitespace-nowrap"
+          >
+            <span>Let&apos;s Talk</span>
+            <ArrowUpRight className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
           </Link>
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2"
+            type="button"
+            className="lg:hidden w-9 h-9 rounded-full border border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-[#0b101c]/75 backdrop-blur-xl flex items-center justify-center text-slate-900 dark:text-white shadow-sm"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
-            {isOpen ? <X className="h-5 w-5 text-black dark:text-white" /> : <Menu className="h-5 w-5 text-black dark:text-white" />}
+            {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Glassmorphic Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden border-b border-border bg-white dark:bg-slate-900 overflow-hidden"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-auto lg:hidden mt-3 mx-auto max-w-2xl rounded-2xl border border-slate-200/90 dark:border-white/15 bg-white/95 dark:bg-[#0b101c]/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
           >
-            <nav className="flex flex-col p-6 gap-2 w-full">
+            <nav className="flex flex-col p-5 gap-1.5 w-full">
               {navItems.map((item) => {
                 if (item.name === "Products") {
                   return (
-                    <div key={item.name} className="flex flex-col gap-2 py-2">
+                    <div key={item.name} className="flex flex-col gap-1.5 py-1">
                       <Link
                         href="/products"
                         className={cn(
-                          "text-lg font-medium px-2 transition-colors",
-                          pathname === "/products" ? "text-blue-600 dark:text-blue-400" : "text-slate-900 dark:text-white"
+                          "text-base font-semibold px-3 py-2 rounded-xl transition-colors",
+                          pathname === "/products"
+                            ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300"
+                            : "text-slate-900 dark:text-white"
                         )}
                         onClick={() => setIsOpen(false)}
                       >
                         Products
                       </Link>
-                      <div className="pl-4 flex flex-col gap-2 border-l-2 border-slate-100 dark:border-slate-800 ml-2">
+                      <div className="pl-4 flex flex-col gap-1 border-l border-slate-200 dark:border-white/10 ml-3">
                         {productLinks.map((product) => (
                           <Link
                             key={product.href}
                             href={product.href}
                             className={cn(
-                              "text-base font-medium py-2 px-2 transition-colors rounded-lg",
-                              pathname === product.href ? "bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400" : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                              "text-sm font-medium py-1.5 px-3 transition-colors rounded-lg",
+                              pathname === product.href
+                                ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300"
+                                : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
                             )}
                             onClick={() => setIsOpen(false)}
                           >
@@ -402,27 +416,34 @@ export function Header() {
                         ))}
                       </div>
                     </div>
-                  )
+                  );
                 }
+
                 const isActive = pathname === item.href;
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
                     className={cn(
-                      "text-lg font-medium py-2 px-2 rounded-lg transition-colors",
-                      isActive ? "bg-slate-50 dark:bg-slate-800 text-[#634c9f] dark:text-[#A78BFA]" : "text-[#1a1a1a] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      "text-base font-medium py-2 px-3 rounded-xl transition-colors",
+                      isActive
+                        ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300 font-semibold"
+                        : "text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
                     )}
                     onClick={() => setIsOpen(false)}
                   >
                     {item.name}
                   </Link>
-                )
+                );
               })}
-              <Link href="/contact" onClick={() => setIsOpen(false)} className="mt-4">
-                <button className="w-full border border-[#634c9f] dark:border-[#A78BFA] text-[#634c9f] dark:text-[#A78BFA] px-6 py-3 rounded-xl text-base font-medium hover:bg-[#634c9f] hover:text-white dark:hover:bg-[#A78BFA] dark:hover:text-slate-900 transition-all">
-                  Contact Us
-                </button>
+
+              <Link
+                href="/contact?subject=Custom+Software+Project"
+                onClick={() => setIsOpen(false)}
+                className="mt-3 inline-flex items-center justify-center gap-2 w-full rounded-xl px-5 py-3 text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity"
+              >
+                <span>Let&apos;s Talk</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </nav>
           </motion.div>
