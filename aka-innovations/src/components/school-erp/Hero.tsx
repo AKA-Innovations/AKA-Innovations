@@ -63,7 +63,7 @@ export default function Hero({ content }: { content?: SchoolErpHeroContent }) {
   );
 
   return (
-    <section ref={sectionRef} className="relative min-h-[92dvh] bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex items-center pt-28 pb-16 overflow-hidden font-geist transition-colors duration-300 border-b border-slate-100 dark:border-slate-800/80">
+    <section ref={sectionRef} className="relative min-h-screen bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex items-center pt-28 pb-16 overflow-hidden font-geist transition-colors duration-300 border-b border-slate-100 dark:border-slate-800/80">
       {/* Background Grid */}
       <div 
         className="pointer-events-none absolute inset-0 opacity-[0.04] dark:opacity-[0.05]"

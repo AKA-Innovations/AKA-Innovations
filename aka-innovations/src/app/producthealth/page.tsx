@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { LiquidPourSection } from '@/components/ui/LiquidPourSection';
 import { getSetting } from '@/lib/cms';
 
 export const revalidate = 60;
@@ -71,17 +72,26 @@ export default async function HealthConnectPage() {
             />
             <Header />
             
-            {/* Redesigned 8-section architecture */}
-            <HealthHero content={pageContent} />
-            <ProblemsSection content={pageContent} />
-            <DifferenceSection />
-            <FeaturesSection content={pageContent} />
-            <LiveTriage />
-            <TargetAudienceSection content={pageContent} />
-            <TrustSection />
-            <FinalCTA content={pageContent} />
-            
-            <Footer />
+            {/* Sticky Hero behind rising clinical-cyan liquid pour */}
+            <div className="sticky top-0 z-0">
+                <HealthHero content={pageContent} />
+            </div>
+
+            <div className="relative z-10">
+                <LiquidPourSection theme="health" contentClassName="pt-24 pb-0">
+                    <ProblemsSection content={pageContent} />
+                </LiquidPourSection>
+
+                <div className="bg-white dark:bg-[#07111f]">
+                    <DifferenceSection />
+                    <FeaturesSection content={pageContent} />
+                    <LiveTriage />
+                    <TargetAudienceSection content={pageContent} />
+                    <TrustSection />
+                    <FinalCTA content={pageContent} />
+                    <Footer />
+                </div>
+            </div>
         </main>
     );
 }

@@ -162,8 +162,8 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
         <AmbientBackground />
       </div>
 
-      <div className="sticky top-0 z-0 pb-12">
-        <section className="relative pt-32 pb-14 px-6 sm:px-12 max-w-7xl mx-auto text-center">
+      <div className="sticky top-0 z-0">
+        <section className="relative min-h-screen flex flex-col justify-center pt-28 pb-16 px-6 sm:px-12 max-w-7xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

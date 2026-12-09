@@ -44,7 +44,7 @@ export default function ServicesHero({ content }: { content?: ServicesHeroConten
   };
 
   return (
-    <section ref={sectionRef} className="relative min-h-[85dvh] bg-slate-950 text-white flex items-center pt-32 pb-20 overflow-hidden font-geist">
+    <section ref={sectionRef} className="relative min-h-screen bg-slate-950 text-white flex items-center pt-32 pb-20 overflow-hidden font-geist">
       {/* Background Gradient & Ambient Glows */}
       <div
         ref={bgRef}

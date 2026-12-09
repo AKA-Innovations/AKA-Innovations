@@ -9,7 +9,7 @@ export function BlogHero() {
   const yParallax = useTransform(scrollY, [0, 500], [0, 90]);
 
   return (
-    <section className="relative pt-36 pb-20 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-28 pb-20 border-b border-slate-200 dark:border-slate-800 overflow-hidden">
       <motion.div 
         style={{ y: yParallax }}
         className="absolute inset-0 z-0 opacity-20 dark:opacity-25 pointer-events-none"

@@ -62,7 +62,7 @@ export const HealthHero = ({ content }: { content?: ProductHealthHeroContent }) 
   );
 
   return (
-    <section ref={sectionRef} className="relative min-h-[90dvh] bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 flex items-center pt-32 pb-20 overflow-hidden font-jakarta transition-colors duration-300 border-b border-slate-100 dark:border-slate-800">
+    <section ref={sectionRef} className="relative min-h-screen bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 flex items-center pt-32 pb-20 overflow-hidden font-jakarta transition-colors duration-300 border-b border-slate-100 dark:border-slate-800">
       {/* Background Clinical Grid */}
       <div 
         className="pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.04]"

@@ -62,7 +62,7 @@ export function FarmHero({ content }: { content?: FarmHeroContent }) {
     <section
       ref={sectionRef}
       aria-labelledby="farm-hero-heading"
-      className="relative min-h-[88dvh] bg-white dark:bg-[#061311] text-slate-900 dark:text-slate-100 flex items-center pt-28 pb-16 overflow-hidden font-geist border-b border-slate-100 dark:border-emerald-950/60 transition-colors duration-300"
+      className="relative min-h-screen bg-white dark:bg-[#061311] text-slate-900 dark:text-slate-100 flex items-center pt-28 pb-16 overflow-hidden font-geist border-b border-slate-100 dark:border-emerald-950/60 transition-colors duration-300"
     >
       {/* Subtle agricultural dot grid */}
       <div

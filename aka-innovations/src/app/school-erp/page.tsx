@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { LiquidPourSection } from '@/components/ui/LiquidPourSection';
 import { getPublishedFaqs, getSetting } from '@/lib/cms';
 
 export const revalidate = 60;
@@ -83,18 +84,27 @@ export default async function SchoolERPPage() {
             />
             <Header />
             
-            {/* Dual Theme Light & Dark Compatible Components */}
-            <Hero content={pageContent} />
-            <ProblemStatement content={pageContent} />
-            <DualEngine />
-            <AgentWorkforce content={pageContent} />
-            <ModuleGrid content={pageContent} />
-            <LiveDemo />
-            <SocialProof />
-            <FAQ faqs={faqs} content={pageContent} />
-            <FinalCTA content={pageContent} />
-            
-            <Footer />
+            {/* Sticky Hero behind rising amber liquid pour */}
+            <div className="sticky top-0 z-0">
+                <Hero content={pageContent} />
+            </div>
+
+            <div className="relative z-10">
+                <LiquidPourSection theme="school" contentClassName="pt-24 pb-0">
+                    <ProblemStatement content={pageContent} />
+                </LiquidPourSection>
+
+                <div className="bg-white dark:bg-[#090d16]">
+                    <DualEngine />
+                    <AgentWorkforce content={pageContent} />
+                    <ModuleGrid content={pageContent} />
+                    <LiveDemo />
+                    <SocialProof />
+                    <FAQ faqs={faqs} content={pageContent} />
+                    <FinalCTA content={pageContent} />
+                    <Footer />
+                </div>
+            </div>
         </main>
     );
 }

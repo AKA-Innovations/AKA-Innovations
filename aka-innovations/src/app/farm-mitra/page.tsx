@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PourSection } from "@/components/ui/PourSection";
+import { LiquidPourSection } from "@/components/ui/LiquidPourSection";
 import { getSetting } from "@/lib/cms";
 import { FarmHero } from "@/components/farm-mitra/FarmHero";
 import { FarmScreensGallery } from "@/components/farm-mitra/FarmScreensShowcase";
@@ -143,28 +144,36 @@ export default async function FarmMitraPage() {
       />
       <Header />
 
-      {/* 1. Split Hero + APK Download + Interactive Live Phone Preview */}
-      <FarmHero content={pageContent} />
+      {/* 1. Sticky Hero + APK Download behind rising teal/emerald liquid pour */}
+      <div className="sticky top-0 z-0">
+        <FarmHero content={pageContent} />
+      </div>
 
-      {/* 2. Interactive 4-Screen App Gallery */}
-      <PourSection
-        aria-labelledby="farm-screens-heading"
-        className="py-20 bg-slate-50 dark:bg-[#081916] border-b border-slate-200 dark:border-emerald-950/60 transition-colors duration-300"
-      >
-        <FarmScreensGallery
-          badge={pageContent.screensBadge}
-          title={pageContent.screensTitle}
-          subtitle={pageContent.screensSubtitle}
-        />
-      </PourSection>
+      <div className="relative z-10">
+        {/* 2. Interactive 4-Screen App Gallery rising with Farm Mitra liquid pour */}
+        <LiquidPourSection theme="farm" contentClassName="pt-24 pb-0">
+          <PourSection
+            aria-labelledby="farm-screens-heading"
+            className="py-20 border-b border-slate-200 dark:border-emerald-950/60 transition-colors duration-300"
+          >
+            <FarmScreensGallery
+              badge={pageContent.screensBadge}
+              title={pageContent.screensTitle}
+              subtitle={pageContent.screensSubtitle}
+            />
+          </PourSection>
+        </LiquidPourSection>
 
-      {/* 3. Live Voice, Bigha Calculator & FIFO Settlement Playground */}
-      <FarmInteractivePlayground />
+        <div className="bg-white dark:bg-[#061311]">
+          {/* 3. Live Voice, Bigha Calculator & FIFO Settlement Playground */}
+          <FarmInteractivePlayground />
 
-      {/* 4 & 5. Features, Multi-Device Sync + APK Card, Khatabook Matrix, FAQ & CTA */}
-      <FarmComparisonAndCTA content={pageContent} />
+          {/* 4 & 5. Features, Multi-Device Sync + APK Card, Khatabook Matrix, FAQ & CTA */}
+          <FarmComparisonAndCTA content={pageContent} />
 
-      <Footer />
+          <Footer />
+        </div>
+      </div>
     </main>
   );
 }

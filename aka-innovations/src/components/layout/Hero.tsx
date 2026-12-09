@@ -158,7 +158,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
       id="hero"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-[92vh] w-full flex flex-col justify-between px-4 sm:px-8 lg:px-12 pt-32 sm:pt-36 pb-12 overflow-hidden bg-slate-50 dark:bg-[#05060b] font-geist transition-colors duration-300"
+      className="relative min-h-screen w-full flex flex-col justify-between px-4 sm:px-8 lg:px-12 pt-32 sm:pt-36 pb-12 overflow-hidden bg-slate-50 dark:bg-[#05060b] font-geist transition-colors duration-300"
       style={{ perspective: "1400px" }}
     >
       {/* Interactive 3D Parallax Dot-Matrix Field */}

@@ -4,7 +4,14 @@ import React, { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
-export type LiquidPourTheme = "saas" | "services" | "products" | "blog";
+export type LiquidPourTheme =
+  | "saas"
+  | "services"
+  | "products"
+  | "blog"
+  | "school"
+  | "health"
+  | "farm";
 
 interface ThemePalette {
   backWaveDark: string;
@@ -57,6 +64,36 @@ const LIQUID_THEMES: Record<LiquidPourTheme, ThemePalette> = {
     crestLight: "rgba(217, 119, 6, 0.26)",
     bubbleDark: "253, 230, 138",
     bubbleLight: "217, 119, 6",
+  },
+  school: {
+    backWaveDark: "rgba(245, 158, 11, 0.13)",
+    backWaveLight: "rgba(245, 158, 11, 0.10)",
+    darkRgb: "9, 13, 22",
+    lightRgb: "255, 255, 255",
+    crestDark: "rgba(251, 191, 36, 0.34)",
+    crestLight: "rgba(217, 119, 6, 0.28)",
+    bubbleDark: "253, 230, 138",
+    bubbleLight: "217, 119, 6",
+  },
+  health: {
+    backWaveDark: "rgba(34, 211, 238, 0.13)",
+    backWaveLight: "rgba(6, 182, 212, 0.10)",
+    darkRgb: "7, 17, 31",
+    lightRgb: "255, 255, 255",
+    crestDark: "rgba(34, 211, 238, 0.34)",
+    crestLight: "rgba(6, 182, 212, 0.28)",
+    bubbleDark: "165, 243, 252",
+    bubbleLight: "6, 182, 212",
+  },
+  farm: {
+    backWaveDark: "rgba(16, 185, 129, 0.13)",
+    backWaveLight: "rgba(15, 118, 110, 0.10)",
+    darkRgb: "6, 19, 17",
+    lightRgb: "248, 250, 252",
+    crestDark: "rgba(52, 211, 153, 0.34)",
+    crestLight: "rgba(15, 118, 110, 0.28)",
+    bubbleDark: "110, 231, 183",
+    bubbleLight: "15, 118, 110",
   },
 };
 
