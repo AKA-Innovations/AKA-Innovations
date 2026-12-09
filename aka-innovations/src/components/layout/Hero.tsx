@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useGsapContext } from "@/lib/gsap";
@@ -45,17 +45,66 @@ const PORTFOLIO_PILLARS = [
 export function Hero({ settings }: { settings?: HeroSettings }) {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const pillarsRef = useRef<HTMLDivElement>(null);
   const beamRef = useRef<HTMLDivElement>(null);
+  const orbitRef = useRef<HTMLDivElement>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
 
+  // Subtle 3D parallax motion values for ambient 3D orbital elements
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const smoothX = useSpring(mx, { stiffness: 180, damping: 24 });
+  const smoothY = useSpring(my, { stiffness: 180, damping: 24 });
+  const orbitRotateX = useTransform(smoothY, [-0.5, 0.5], ["14deg", "-14deg"]);
+  const orbitRotateY = useTransform(smoothX, [-0.5, 0.5], ["-16deg", "16deg"]);
+  const gridShiftX = useTransform(smoothX, [-0.5, 0.5], ["14px", "-14px"]);
+  const gridShiftY = useTransform(smoothY, [-0.5, 0.5], ["10px", "-10px"]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mx.set(nx);
+    my.set(ny);
+    setSpotlight({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      active: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    mx.set(0);
+    my.set(0);
+    setSpotlight((prev) => ({ ...prev, active: false }));
+  };
+
+  // GSAP 3D ScrollTrigger depth parallax
   useGsapContext(
     ({ gsap, reduced }) => {
       if (reduced || !sectionRef.current) return;
 
       if (beamRef.current) {
         gsap.to(beamRef.current, {
-          yPercent: 18,
+          yPercent: 20,
+          scale: 1.08,
           opacity: 0.35,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+
+      if (orbitRef.current) {
+        gsap.to(orbitRef.current, {
+          y: -50,
+          rotateZ: 18,
+          scale: 1.06,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -68,12 +117,30 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
 
       if (contentRef.current) {
         gsap.to(contentRef.current, {
-          y: -28,
-          opacity: 0.85,
+          y: -36,
+          rotateX: 7,
+          scale: 0.96,
+          opacity: 0.82,
+          transformPerspective: 1200,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "25% top",
+            start: "20% top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
+
+      if (pillarsRef.current) {
+        gsap.to(pillarsRef.current, {
+          y: -18,
+          rotateX: 4,
+          transformPerspective: 1200,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "30% top",
             end: "bottom top",
             scrub: true,
           },
@@ -88,15 +155,20 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
     <section
       ref={sectionRef}
       id="hero"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative min-h-[92vh] w-full flex flex-col justify-between px-4 sm:px-8 lg:px-12 pt-32 sm:pt-36 pb-12 overflow-hidden bg-slate-50 dark:bg-[#05060b] font-geist transition-colors duration-300"
+      style={{ perspective: "1400px" }}
     >
-      {/* Subtle Architectural Dot Grid */}
-      <div
+      {/* Interactive 3D Parallax Dot-Matrix Field */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.45] dark:opacity-[0.22]"
+        className="pointer-events-none absolute inset-0 opacity-[0.45] dark:opacity-[0.24]"
         style={{
+          x: gridShiftX,
+          y: gridShiftY,
           backgroundImage:
-            "radial-gradient(circle, rgba(148,163,184,0.45) 1px, transparent 1px)",
+            "radial-gradient(circle, rgba(148,163,184,0.48) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
           maskImage:
             "radial-gradient(ellipse 75% 65% at 50% 42%, black 20%, transparent 100%)",
@@ -112,10 +184,57 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
         className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[80vw] max-w-[920px] h-[420px] rounded-full bg-gradient-to-b from-indigo-500/20 via-cyan-400/10 to-transparent blur-[110px]"
       />
 
+      {/* Interactive Cursor Spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+        style={{
+          opacity: spotlight.active ? 1 : 0,
+          background: `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(99, 102, 241, 0.1), transparent 60%)`,
+        }}
+      />
+
+      {/* Weightless Floating 3D Wireframe Orbit Rings behind the Editorial Headline */}
+      <div
+        ref={orbitRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+        style={{ perspective: "1200px" }}
+      >
+        <motion.div
+          style={{
+            rotateX: orbitRotateX,
+            rotateY: orbitRotateY,
+            transformStyle: "preserve-3d",
+          }}
+          className="relative w-[540px] h-[540px] sm:w-[700px] sm:h-[700px] opacity-40 dark:opacity-30"
+        >
+          {/* Outer tilted orbital ring */}
+          <div
+            className="absolute inset-0 rounded-full border border-indigo-400/25 dark:border-cyan-400/20"
+            style={{ transform: "rotateX(68deg) rotateY(14deg)" }}
+          />
+          {/* Inner counter-tilted orbital ring */}
+          <div
+            className="absolute inset-12 rounded-full border border-slate-400/25 dark:border-indigo-400/25"
+            style={{ transform: "rotateX(64deg) rotateY(-18deg) translateZ(24px)" }}
+          />
+          {/* Subtle 3D orbital node */}
+          <div
+            className="absolute top-1/2 left-4 w-2.5 h-2.5 rounded-full bg-cyan-400/70 shadow-[0_0_16px_rgba(34,211,238,0.8)]"
+            style={{ transform: "translateZ(40px)" }}
+          />
+          <div
+            className="absolute top-1/3 right-8 w-2 h-2 rounded-full bg-indigo-400/70 shadow-[0_0_14px_rgba(129,140,248,0.8)]"
+            style={{ transform: "translateZ(30px)" }}
+          />
+        </motion.div>
+      </div>
+
       {/* Main Centered Editorial Content */}
       <div
         ref={contentRef}
-        className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-4xl mx-auto py-8"
+        className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-4xl mx-auto py-8 will-change-transform"
       >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -126,7 +245,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
             href="/profile"
             className="group inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/85 dark:bg-white/[0.06] border border-slate-200/90 dark:border-white/15 backdrop-blur-md text-xs font-medium text-slate-700 dark:text-slate-200 shadow-sm hover:border-slate-300 dark:hover:border-white/30 transition-all mb-8"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             <span>Software Engineering &amp; Product Studio</span>
             <span className="text-slate-300 dark:text-white/20">|</span>
             <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold">
@@ -188,12 +307,13 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
         </motion.div>
       </div>
 
-      {/* Bottom Architectural Pillar Strip */}
+      {/* Bottom Architectural Pillar Strip with Subtle 3D Hover Depth */}
       <motion.div
+        ref={pillarsRef}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-6xl mx-auto pt-8 border-t border-slate-200/80 dark:border-white/10"
+        className="relative z-10 w-full max-w-6xl mx-auto pt-8 border-t border-slate-200/80 dark:border-white/10 will-change-transform"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {PORTFOLIO_PILLARS.map((item, idx) => {
@@ -204,7 +324,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
                 href={item.href}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                className="group relative pt-3 pb-2 transition-colors"
+                className="group relative pt-3 pb-3 px-2 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white/50 dark:hover:bg-white/[0.03]"
               >
                 {/* Top animated accent rule */}
                 <span
