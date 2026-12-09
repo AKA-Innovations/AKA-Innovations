@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
+import { PourSection } from '@/components/ui/PourSection';
 
 const sampleScenarios = [
   {
@@ -61,10 +62,10 @@ export default function LiveDemo() {
   };
 
   return (
-    <section id="live-demo" className="py-24 bg-slate-50 dark:bg-[#0e1424] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection id="live-demo" className="py-24 bg-slate-50 dark:bg-[#0e1424] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
-        <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="pour-head max-w-3xl mx-auto text-center mb-12">
           <span className="font-caveat text-2xl text-amber-600 dark:text-amber-300 block mb-2 font-bold">
             💡 See the AI agent in action live!
           </span>
@@ -76,7 +77,7 @@ export default function LiveDemo() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto rounded-2xl bg-white dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden transition-colors duration-300">
+        <div className="pour-item max-w-4xl mx-auto rounded-2xl bg-white dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden transition-colors duration-300">
           {/* Executive Bar Header */}
           <div className="px-6 py-4 bg-slate-100 dark:bg-[#050811] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <span className="text-xs font-finger-paint text-amber-600 dark:text-amber-300 uppercase tracking-wide">
@@ -154,6 +155,6 @@ export default function LiveDemo() {
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 }

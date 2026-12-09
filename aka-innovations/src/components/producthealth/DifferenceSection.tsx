@@ -3,16 +3,17 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import { Activity, ShieldCheck, Check } from 'lucide-react';
+import { Activity } from 'lucide-react';
+import { PourSection } from '@/components/ui/PourSection';
 
 export const DifferenceSection = () => {
   const [activeTab, setActiveTab] = useState<'paas' | 'legacy'>('paas');
 
   return (
-    <section className="py-24 bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection className="py-24 bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
-        <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="pour-head max-w-3xl mx-auto text-center mb-12">
           <span className="font-doctor text-2xl text-cyan-600 dark:text-cyan-300 block mb-2 font-bold -rotate-1">
             💊 The Continuous Care Paradigm Shift
           </span>
@@ -51,7 +52,7 @@ export const DifferenceSection = () => {
         </div>
 
         {/* Comparison Display Box */}
-        <div className="max-w-5xl mx-auto rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg transition-colors duration-300">
+        <div className="pour-item max-w-5xl mx-auto rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg transition-colors duration-300">
           <AnimatePresence mode="wait">
             {activeTab === 'paas' ? (
               <motion.div
@@ -140,6 +141,6 @@ export const DifferenceSection = () => {
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 };

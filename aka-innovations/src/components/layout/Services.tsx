@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, Variants, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue, useTransform } from "framer-motion";
 import { useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { batchScrollReveal, useGsapContext } from "@/lib/gsap";
 import LogisticsIcon from "@/assets/services/logistics.svg";
 import EducationIcon from "@/assets/services/education.svg";
 import RetailIcon from "@/assets/services/retail.svg";
@@ -11,7 +10,9 @@ import HealthcareIcon from "@/assets/services/healthcare.svg";
 import SaasIcon from "@/assets/services/saas.svg";
 import { Cpu, Globe, Smartphone, Layers, Code, Server, Database } from "lucide-react";
 
-const ICON_MAP: Record<string, any> = {
+type IconComponentType = React.ElementType<{ className?: string }>;
+
+const ICON_MAP: Record<string, IconComponentType> = {
   Cpu: Cpu,
   Globe: Globe,
   Smartphone: Smartphone,
@@ -28,26 +29,21 @@ const ICON_MAP: Record<string, any> = {
 
 const DEFAULT_ICONS = [LogisticsIcon, EducationIcon, RetailIcon, HealthcareIcon, SaasIcon];
 
-const container: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.15,
-    },
-  },
-};
+interface DisplayService {
+  id: string | number;
+  name: string;
+  description: string;
+  icon: IconComponentType;
+}
 
-const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: "easeOut" },
-  },
-};
+interface RawService {
+  id?: string | number;
+  name: string;
+  shortDescription?: string | null;
+  icon?: string | null;
+}
 
-function TiltCard({ industry, idx }: { industry: any; idx: number }) {
+function TiltCard({ industry }: { industry: DisplayService }) {
   const ref = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
@@ -74,10 +70,9 @@ function TiltCard({ industry, idx }: { industry: any; idx: number }) {
 
   return (
     <motion.article
-      variants={item}
-      whileHover={{ y: -12, scale: 1.05 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18 }}
-      className="group relative w-full max-w-[190px] cursor-pointer"
+      whileHover={{ y: -8, scale: 1.03 }}
+      transition={{ type: "spring", stiffness: 260, damping: 20 }}
+      className="service-tilt-card group relative w-full max-w-[190px] cursor-pointer"
     >
       {/* Glow */}
       <div className="absolute inset-0 rounded-3xl bg-linear-to-br from-[#7E69FF]/40 via-[#5F9FFF]/40 to-[#FE3D41]/40 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -97,11 +92,13 @@ function TiltCard({ industry, idx }: { industry: any; idx: number }) {
         >
           {/* Icon */}
           <div className="absolute inset-0 transition-all duration-300 group-hover:opacity-10 group-hover:scale-90 group-hover:blur-sm flex items-center justify-center">
-            {typeof IconComponent === 'function' ? (
-              <IconComponent className="w-12 h-12 text-blue-500" />
-            ) : (
-              <IconComponent className="w-20 h-20" />
-            )}
+            <IconComponent
+              className={
+                typeof IconComponent === "function"
+                  ? "w-12 h-12 text-blue-500"
+                  : "w-20 h-20"
+              }
+            />
           </div>
 
           {/* Description */}
@@ -122,25 +119,35 @@ function TiltCard({ industry, idx }: { industry: any; idx: number }) {
 }
 
 interface ServicesProps {
-  services?: any[];
+  services?: RawService[];
 }
 
 export function Services({ services }: ServicesProps) {
-  const displayServices = (services && services.length > 0)
+  const sectionRef = useRef<HTMLElement>(null);
+  const displayServices: DisplayService[] = (services && services.length > 0)
     ? services.map((s, idx) => ({
         id: s.id || idx,
         name: s.name,
-        description: s.shortDescription,
-        icon: ICON_MAP[s.icon] || DEFAULT_ICONS[idx % DEFAULT_ICONS.length],
+        description: s.shortDescription || "",
+        icon: (s.icon ? ICON_MAP[s.icon] : undefined) || DEFAULT_ICONS[idx % DEFAULT_ICONS.length],
       }))
     : [];
+
+  useGsapContext(
+    () => {
+      if (!sectionRef.current || displayServices.length === 0) return;
+      batchScrollReveal(".service-tilt-card", { y: 22, stagger: 0.08, duration: 0.55 });
+    },
+    sectionRef,
+    [displayServices.length]
+  );
 
   if (displayServices.length === 0) {
     return null;
   }
 
   return (
-    <section className="relative py-20 px-6 max-w-7xl mx-auto overflow-hidden">
+    <section ref={sectionRef} className="relative py-20 px-6 max-w-7xl mx-auto overflow-hidden">
       <div className="text-center space-y-3 mb-14">
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
           Disciplines & Solutions
@@ -150,17 +157,11 @@ export function Services({ services }: ServicesProps) {
         </p>
       </div>
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        className="flex flex-wrap justify-center gap-6 lg:gap-8"
-      >
-        {displayServices.map((ind, idx) => (
-          <TiltCard key={ind.id} industry={ind} idx={idx} />
+      <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
+        {displayServices.map((ind) => (
+          <TiltCard key={ind.id} industry={ind} />
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

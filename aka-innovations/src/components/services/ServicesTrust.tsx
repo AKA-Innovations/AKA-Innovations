@@ -1,19 +1,15 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  GitBranch, 
-  Gauge, 
-  ShieldCheck, 
-  Activity, 
-  Cpu, 
-  KeyRound, 
-  Code2, 
-  Database, 
-  Server, 
-  Terminal 
+import React, { useRef } from 'react';
+import {
+  GitBranch,
+  Gauge,
+  ShieldCheck,
+  Activity,
+  KeyRound,
+  Server,
 } from 'lucide-react';
+import { pourSectionReveal, useGsapContext } from '@/lib/gsap';
 
 const engineeringStandards = [
   {
@@ -72,12 +68,23 @@ const techCategories = [
 ];
 
 export default function ServicesTrust() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGsapContext(
+    () => {
+      if (!sectionRef.current) return;
+      pourSectionReveal(sectionRef.current);
+    },
+    sectionRef,
+    []
+  );
+
   return (
-    <section className="py-24 bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <section ref={sectionRef} className="py-24 bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
         
         {/* Section 1: Credible Engineering Standards */}
-        <div className="max-w-3xl mb-16">
+        <div className="pour-head max-w-3xl mb-16">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
             Quality Assurance
           </span>
@@ -91,16 +98,12 @@ export default function ServicesTrust() {
 
         {/* 6 Engineering Guarantees */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
-          {engineeringStandards.map((std, idx) => {
+          {engineeringStandards.map((std) => {
             const Icon = std.icon;
             return (
-              <motion.div
+              <div
                 key={std.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.06 }}
-                className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
+                className="pour-item p-6 rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 hover:border-cyan-500/30 dark:hover:border-cyan-400/30 transition-colors"
               >
                 <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
@@ -111,14 +114,14 @@ export default function ServicesTrust() {
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   {std.desc}
                 </p>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
         {/* Section 2: Technology Stack (Categorized evidence after value prop) */}
         <div className="pt-16 border-t border-slate-200 dark:border-slate-800">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="pour-head text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block mb-2">
               Technology Portfolio
             </span>
@@ -134,7 +137,7 @@ export default function ServicesTrust() {
             {techCategories.map((cat, cIdx) => (
               <div
                 key={cIdx}
-                className="p-5 rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800"
+                className="pour-item p-5 rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800"
               >
                 <h4 className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider mb-3 pb-2 border-b border-slate-200/80 dark:border-slate-800/80">
                   {cat.category}

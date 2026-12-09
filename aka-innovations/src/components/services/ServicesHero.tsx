@@ -1,14 +1,42 @@
 'use client';
 
-import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Cpu, Globe, Smartphone, Layers, Sparkles } from 'lucide-react';
+import { useGsapContext } from '@/lib/gsap';
 
-export default function ServicesHero() {
-  const { scrollY } = useScroll();
-  const yParallax = useTransform(scrollY, [0, 500], [0, 100]);
+export interface ServicesHeroContent {
+  heroBadge?: string;
+  heroTitle?: string;
+  heroSubtitle?: string;
+  primaryCtaText?: string;
+  primaryCtaUrl?: string;
+  secondaryCtaText?: string;
+}
+
+export default function ServicesHero({ content }: { content?: ServicesHeroContent }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+
+  useGsapContext(
+    ({ gsap, reduced }) => {
+      if (reduced || !sectionRef.current || !bgRef.current) return;
+      gsap.to(bgRef.current, {
+        y: 80,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    },
+    sectionRef,
+    []
+  );
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -16,11 +44,11 @@ export default function ServicesHero() {
   };
 
   return (
-    <section className="relative min-h-[85dvh] bg-slate-950 text-white flex items-center pt-32 pb-20 overflow-hidden font-geist">
+    <section ref={sectionRef} className="relative min-h-[85dvh] bg-slate-950 text-white flex items-center pt-32 pb-20 overflow-hidden font-geist">
       {/* Background Gradient & Ambient Glows */}
-      <motion.div 
-        style={{ y: yParallax }}
-        className="absolute inset-0 z-0 opacity-30 pointer-events-none"
+      <div
+        ref={bgRef}
+        className="absolute inset-0 z-0 opacity-30 pointer-events-none will-change-transform"
       >
         <Image
           src="/images/services_hero_parallax.png"
@@ -30,7 +58,7 @@ export default function ServicesHero() {
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/90 to-slate-950" />
-      </motion.div>
+      </div>
 
       {/* Subtle radial glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-cyan-500/10 blur-[130px] rounded-full pointer-events-none" />
@@ -46,26 +74,27 @@ export default function ServicesHero() {
             {/* Tagline Badge */}
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-              Product-First Engineering Partner
+              {content?.heroBadge || "Product-First Engineering Partner"}
             </span>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
-              We Build the Systems Your Business Runs On.
+              {content?.heroTitle || "We Build the Systems Your Business Runs On."}
             </h1>
 
             {/* Subheading */}
             <p className="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed mb-10 max-w-3xl mx-auto">
-              From AI-powered workflows to enterprise platforms, mobile applications, and scalable cloud infrastructure, AKA designs and engineers software that is built for real-world operations—not just demos.
+              {content?.heroSubtitle ||
+                "From AI-powered workflows to enterprise platforms, mobile applications, and scalable cloud infrastructure, AKA designs and engineers software that is built for real-world operations—not just demos."}
             </p>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
               <Link
-                href="/contact?subject=New+Project"
+                href={content?.primaryCtaUrl || "/contact?subject=New+Project"}
                 className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-bold text-black bg-cyan-400 hover:bg-cyan-300 transition-all duration-150 active:scale-[0.97] text-base shadow-lg shadow-cyan-400/25"
               >
-                Start a Project
+                {content?.primaryCtaText || "Start a Project"}
                 <ArrowRight className="w-5 h-5" />
               </Link>
 
@@ -73,7 +102,7 @@ export default function ServicesHero() {
                 onClick={() => scrollToSection('what-we-build')}
                 className="inline-flex items-center gap-2 px-7 py-4 rounded-xl font-semibold text-slate-200 bg-slate-900/90 border border-slate-800 hover:bg-slate-800 hover:border-slate-700 transition-all duration-150 active:scale-[0.97] text-base backdrop-blur-sm"
               >
-                Explore Capabilities
+                {content?.secondaryCtaText || "Explore Capabilities"}
               </button>
             </div>
 

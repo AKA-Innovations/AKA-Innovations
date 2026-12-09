@@ -1,19 +1,41 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
 import { HeartPulse, Stethoscope, FileText, Pill, ShieldAlert, Cpu } from 'lucide-react';
+import { pourSectionReveal, useGsapContext } from '@/lib/gsap';
+import {
+  ClinicalTelemetryVector,
+  CloudMicroservicesVector,
+  resolveVectorComponent,
+} from '@/components/graphics/InteractiveVectors';
 
-const features = [
+export interface ProductHealthFeaturesContent {
+  featuresKicker?: string;
+  featuresTitle?: string;
+  featuresSubtitle?: string;
+  telemetryVector?: string;
+  routingVector?: string;
+}
+
+interface ClinicalFeature {
+  title: string;
+  category: string;
+  desc: string;
+  colSpan: string;
+  stat: string;
+  icon: typeof HeartPulse;
+  vector?: 'telemetry' | 'microservices';
+}
+
+const features: ClinicalFeature[] = [
   {
     title: 'Continuous Remote Telemetry',
     category: '24/7 Vitals Monitoring',
     desc: 'Streams wearable ECG, pulse, blood pressure, and SpO2 readings directly to attending physician dashboards.',
     colSpan: 'md:col-span-2 lg:col-span-2',
-    image: '/images/health_patient_mobile.png',
     stat: '99.99% Live Sync',
-    icon: HeartPulse
+    icon: HeartPulse,
+    vector: 'telemetry'
   },
   {
     title: 'AI Clinical Triage',
@@ -45,7 +67,8 @@ const features = [
     desc: 'Routes complex patient cases across Cardiology, Neurology, Pediatrics, and General Medicine care teams.',
     colSpan: 'md:col-span-2 lg:col-span-2',
     stat: 'Multi-Department Roster',
-    icon: Stethoscope
+    icon: Stethoscope,
+    vector: 'microservices'
   },
   {
     title: 'Emergency Response Protocols',
@@ -57,35 +80,45 @@ const features = [
   }
 ];
 
-export default function FeaturesSection() {
+export default function FeaturesSection({ content }: { content?: ProductHealthFeaturesContent }) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGsapContext(
+    () => {
+      if (!sectionRef.current) return;
+      pourSectionReveal(sectionRef.current);
+    },
+    sectionRef,
+    []
+  );
+
+  const TelemetryVectorComp = resolveVectorComponent(content?.telemetryVector, ClinicalTelemetryVector);
+  const RoutingVectorComp = resolveVectorComponent(content?.routingVector, CloudMicroservicesVector);
+
   return (
-    <section className="py-24 bg-slate-50 dark:bg-[#0c1424] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <section ref={sectionRef} className="py-24 bg-slate-50 dark:bg-[#0c1424] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
-        <div className="max-w-3xl mb-16">
+        <div className="pour-head max-w-3xl mb-16">
           <span className="font-doctor text-2xl text-cyan-600 dark:text-cyan-300 block mb-2 font-bold -rotate-1">
-            🔬 Built for hospitals, clinics, and digital health platforms...
+            {content?.featuresKicker || '🔬 Built for hospitals, clinics, and digital health platforms...'}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-            Enterprise Clinical Capabilities
+            {content?.featuresTitle || 'Enterprise Clinical Capabilities'}
           </h2>
           <p className="text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            Every module in Health-Connect operates on unified HL7/FHIR healthcare infrastructure with zero data silos.
+            {content?.featuresSubtitle || 'Every module in Health-Connect operates on unified HL7/FHIR healthcare infrastructure with zero data silos.'}
           </p>
         </div>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6">
-          {features.map((feat, idx) => {
+          {features.map((feat) => {
             const IconComp = feat.icon;
             return (
-              <motion.div
+              <div
                 key={feat.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.23, 1, 0.32, 1] }}
-                className={`rounded-2xl bg-white dark:bg-[#07111f] border border-slate-200 dark:border-slate-800 p-6 lg:p-8 flex flex-col justify-between overflow-hidden group hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-200 shadow-sm dark:shadow-md ${feat.colSpan}`}
+                className={`pour-item rounded-2xl bg-white dark:bg-[#07111f] border border-slate-200 dark:border-slate-800 p-6 lg:p-8 flex flex-col justify-between overflow-hidden group hover:border-cyan-500/40 dark:hover:border-cyan-400/30 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 shadow-sm dark:shadow-md ${feat.colSpan}`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
@@ -101,22 +134,23 @@ export default function FeaturesSection() {
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                     {feat.title}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-6">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-4">
                     {feat.desc}
                   </p>
                 </div>
 
-                {feat.image && (
-                  <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 mt-2 shadow-inner">
-                    <Image
-                      src={feat.image}
-                      alt={feat.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                {feat.vector === 'telemetry' && (
+                  <div className="mt-2 flex items-center justify-center">
+                    <TelemetryVectorComp className="max-w-[340px]" />
                   </div>
                 )}
-              </motion.div>
+
+                {feat.vector === 'microservices' && (
+                  <div className="mt-2 flex items-center justify-center">
+                    <RoutingVectorComp className="max-w-[340px]" />
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>

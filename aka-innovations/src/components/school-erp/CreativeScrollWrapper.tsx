@@ -1,72 +1,100 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+import { ensureGsap, prefersReducedMotion, ScrollTrigger } from '@/lib/gsap';
+
+function getProgressGradient(pathname: string | null): string {
+  if (!pathname) return 'from-blue-500 via-indigo-500 to-purple-500';
+  if (
+    pathname.startsWith('/school-erp') ||
+    pathname.startsWith('/ai-school-erp') ||
+    pathname.startsWith('/agentic-school-erp') ||
+    pathname.startsWith('/attendance-management') ||
+    pathname.startsWith('/examination-management') ||
+    pathname.startsWith('/school-fee-management') ||
+    pathname.startsWith('/parent-app') ||
+    pathname.startsWith('/principal-dashboard') ||
+    pathname.startsWith('/school-management-system-india')
+  ) {
+    return 'from-amber-400 via-amber-500 to-emerald-500';
+  }
+  if (pathname.startsWith('/producthealth')) {
+    return 'from-cyan-400 via-sky-500 to-emerald-400';
+  }
+  if (pathname.startsWith('/services')) {
+    return 'from-cyan-400 via-indigo-500 to-emerald-400';
+  }
+  return 'from-blue-500 via-indigo-500 to-purple-500';
+}
 
 export default function CreativeScrollWrapper({ children }: { children: React.ReactNode }) {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [hovered, setHovered] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  
-  // Smooth cursor spring physics
-  const cursorX = useSpring(0, { stiffness: 400, damping: 28 });
-  const cursorY = useSpring(0, { stiffness: 400, damping: 28 });
-  const scale = useSpring(1, { stiffness: 300, damping: 20 });
+  const pathname = usePathname();
+  const progressRef = useRef<HTMLDivElement>(null);
+  const isAdmin = pathname?.startsWith('/admin');
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      cursorX.set(e.clientX - 16);
-      cursorY.set(e.clientY - 16);
-    };
+    if (isAdmin) return;
 
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (
-        target.tagName === 'A' || 
-        target.tagName === 'BUTTON' || 
-        target.closest('a') || 
-        target.closest('button') ||
-        target.classList.contains('cursor-pointer')
-      ) {
-        setHovered(true);
-        scale.set(1.8);
-      } else {
-        setHovered(false);
-        scale.set(1);
-      }
-    };
+    const gsap = ensureGsap();
+    const reduced = prefersReducedMotion();
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseover', handleMouseOver);
+    // Refresh ScrollTrigger measurements after Next.js route navigation settles
+    const refreshId = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 120);
+
+    if (!progressRef.current) {
+      return () => window.clearTimeout(refreshId);
+    }
+
+    if (reduced) {
+      gsap.set(progressRef.current, { scaleX: 0 });
+      return () => window.clearTimeout(refreshId);
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        progressRef.current,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2,
+          },
+        }
+      );
+    });
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseover', handleMouseOver);
+      window.clearTimeout(refreshId);
+      ctx.revert();
     };
-  }, [cursorX, cursorY, scale]);
+  }, [pathname, isAdmin]);
+
+  if (isAdmin) {
+    return <>{children}</>;
+  }
+
+  const gradientClass = getProgressGradient(pathname);
 
   return (
     <>
-      {/* Top linear scroll progress bar */}
-      <motion.div 
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 z-50 origin-left"
-        style={{ scaleX: scrollYProgress }}
-      />
-
-      {/* Custom Cursor Ring */}
-      <motion.div
-        style={{
-          x: cursorX,
-          y: cursorY,
-          scale: scale,
-        }}
-        className={`fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-50 border transition-colors duration-300 hidden md:block ${
-          hovered 
-            ? 'border-indigo-500 bg-indigo-500/10' 
-            : 'border-blue-500/60 dark:border-blue-400/60 bg-transparent'
-        }`}
-      />
+      {/* Subtle, route-theme-adaptive 2px GSAP scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none bg-transparent"
+      >
+        <div
+          ref={progressRef}
+          className={`h-full w-full origin-left bg-gradient-to-r ${gradientClass} opacity-90 will-change-transform`}
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
 
       {children}
     </>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Sun, Moon } from "lucide-react";
@@ -41,12 +41,8 @@ export function Header() {
     pathname.startsWith("/compare/") ||
     pathname.startsWith("/guides/");
   const isProductPage = isHealthPage || isSchoolErpPage;
-  const { theme, resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -128,32 +124,32 @@ export function Header() {
         "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm border-b border-white/20 dark:border-white/10"
       )}
     >
-      <div className="container mx-auto px-6 lg:px-12 h-20 flex items-center justify-between relative">
-        <Link href="/" className="text-md lg:text-2xl font-bold text-[#1a1a1a] dark:text-white flex items-center gap-2 z-20">
+      <div className="container mx-auto px-4 lg:px-10 h-20 flex items-center justify-between gap-4 relative">
+        <Link href="/" className="text-md lg:text-xl xl:text-2xl font-bold text-[#1a1a1a] dark:text-white flex items-center gap-2 z-20 shrink-0 whitespace-nowrap">
           <Image
             src="/logo.svg"
             alt="AKA Innovations Logo"
             width={40}
             height={40}
-            className="h-10 w-auto"
+            className="h-9 lg:h-10 w-auto shrink-0"
           />
           {!isProductPage && <span>AKA Innovations</span>}
           {isHealthPage && (
             <>
-              <span className="text-md lg:text-2xl ml-2 text-slate-400">/</span>
-              <span className="text-md lg:text-2xl text-[--color-health-cyan]">Health-Connect</span>
+              <span className="text-md lg:text-xl ml-1 text-slate-400">/</span>
+              <span className="text-md lg:text-xl text-[--color-health-cyan]">Health-Connect</span>
             </>
           )}
           {isSchoolErpPage && (
             <>
-              <span className="text-md lg:text-2xl ml-2 text-slate-400">/</span>
-              <span className="text-md lg:text-2xl text-blue-600">School ERP</span>
+              <span className="text-md lg:text-xl ml-1 text-slate-400">/</span>
+              <span className="text-md lg:text-xl text-blue-600">School ERP</span>
             </>
           )}
         </Link>
 
-        {/* Desktop Nav - Centered */}
-        <nav className="hidden md:flex items-center gap-8 absolute left-1/2 transform -translate-x-1/2 h-full">
+        {/* Desktop Nav - Responsive Flex Center */}
+        <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 h-full flex-1 min-w-0">
           {navItems.map((item) => {
             if (item.name === "Products") {
               return (
@@ -307,8 +303,8 @@ export function Header() {
         </nav>
 
         {/* Right Side Action */}
-        <div className="flex items-center gap-3 z-20">
-          <GooglePreferredSourceButton variant="badge" className="hidden sm:inline-flex" />
+        <div className="flex items-center gap-2.5 lg:gap-3 z-20 shrink-0">
+          <GooglePreferredSourceButton variant="badge" className="hidden xl:inline-flex" />
 
           {mounted && (
             <button
@@ -321,14 +317,14 @@ export function Header() {
           )}
 
           <Link href="/contact">
-            <button className="hidden md:block border border-[#634c9f] dark:border-[#A78BFA] text-[#634c9f] dark:text-[#A78BFA] px-6 py-2.5 rounded-full text-[15px] font-medium hover:bg-[#634c9f] hover:text-white dark:hover:bg-[#A78BFA] dark:hover:text-slate-900 transition-all hover:opacity-90 hover:cursor-pointer" >
+            <button className="hidden lg:block border border-[#634c9f] dark:border-[#A78BFA] text-[#634c9f] dark:text-[#A78BFA] px-6 py-2.5 rounded-full text-[15px] font-medium hover:bg-[#634c9f] hover:text-white dark:hover:bg-[#A78BFA] dark:hover:text-slate-900 transition-all hover:opacity-90 hover:cursor-pointer whitespace-nowrap" >
               Contact Us
             </button>
           </Link>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="lg:hidden p-2"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -344,7 +340,7 @@ export function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-b border-border bg-white dark:bg-slate-900 overflow-hidden"
+            className="lg:hidden border-b border-border bg-white dark:bg-slate-900 overflow-hidden"
           >
             <nav className="flex flex-col p-6 gap-2 w-full">
               {navItems.map((item) => {

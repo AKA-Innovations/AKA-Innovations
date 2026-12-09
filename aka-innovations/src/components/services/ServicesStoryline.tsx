@@ -1,21 +1,49 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Cpu, 
-  Globe, 
-  Smartphone, 
-  Layers, 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Code2, 
+import {
+  Cpu,
+  Globe,
+  Smartphone,
+  Layers,
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Code2,
   Briefcase,
   HelpCircle,
-  Wrench
+  Wrench,
 } from 'lucide-react';
 import Link from 'next/link';
+import { PourSection } from '@/components/ui/PourSection';
+import {
+  AiAgentPipelineVector,
+  CloudMicroservicesVector,
+  MobileScheduleVector,
+  CmsWebArchitectureVector,
+  DesignSystemTokensVector,
+  resolveVectorComponent,
+} from '@/components/graphics/InteractiveVectors';
+
+interface CmsServiceRecord {
+  id?: string;
+  name: string;
+  slug?: string;
+  icon?: string | null;
+  shortDescription?: string | null;
+  detailedDescription?: string | null;
+  features?: string[];
+  technologies?: string[];
+  benefits?: string[];
+  ctaText?: string | null;
+  ctaUrl?: string | null;
+}
+
+export interface ServicesStorylineContent {
+  capabilitiesBadge?: string;
+  capabilitiesTitle?: string;
+  capabilitiesSubtitle?: string;
+}
 
 interface DisciplineConfig {
   id: string;
@@ -23,6 +51,7 @@ interface DisciplineConfig {
   badge: string;
   title: string;
   tagline: string;
+  Vector: React.ComponentType<{ className?: string }>;
   icon: React.ComponentType<{ className?: string }>;
   accentColor: string;
   accentBg: string;
@@ -41,6 +70,7 @@ const DISCIPLINES: DisciplineConfig[] = [
     badge: 'Capability 01 — Intelligence',
     title: 'AI & Automation Engineering',
     tagline: 'Turn knowledge-heavy, manual operations into autonomous, high-accuracy software workflows.',
+    Vector: AiAgentPipelineVector,
     icon: Cpu,
     accentColor: 'text-cyan-500 dark:text-cyan-400',
     accentBg: 'bg-cyan-500/10',
@@ -68,6 +98,7 @@ const DISCIPLINES: DisciplineConfig[] = [
     badge: 'Capability 02 — Infrastructure',
     title: 'Web & Cloud Architecture',
     tagline: 'High-availability, event-driven web applications and APIs engineered for sustained concurrency.',
+    Vector: CloudMicroservicesVector,
     icon: Globe,
     accentColor: 'text-indigo-500 dark:text-indigo-400',
     accentBg: 'bg-indigo-500/10',
@@ -95,6 +126,7 @@ const DISCIPLINES: DisciplineConfig[] = [
     badge: 'Capability 03 — Mobility',
     title: 'Mobile Applications & IoT Telemetry',
     tagline: 'Mission-critical mobile applications paired with offline resilience and real-time hardware telemetry.',
+    Vector: MobileScheduleVector,
     icon: Smartphone,
     accentColor: 'text-emerald-500 dark:text-emerald-400',
     accentBg: 'bg-emerald-500/10',
@@ -122,6 +154,7 @@ const DISCIPLINES: DisciplineConfig[] = [
     badge: 'Capability 04 — Enterprise Platforms',
     title: 'SaaS Platforms & Enterprise ERP',
     tagline: 'Multi-tenant applications and enterprise operating systems equipped with strict security controls.',
+    Vector: CmsWebArchitectureVector,
     icon: Layers,
     accentColor: 'text-purple-500 dark:text-purple-400',
     accentBg: 'bg-purple-500/10',
@@ -149,6 +182,7 @@ const DISCIPLINES: DisciplineConfig[] = [
     badge: 'Capability 05 — Craft',
     title: 'Product Design & UI/UX Systems',
     tagline: 'Interface architecture and design systems grounded in usability science, accessibility, and high visual craft.',
+    Vector: DesignSystemTokensVector,
     icon: Sparkles,
     accentColor: 'text-amber-500 dark:text-amber-400',
     accentBg: 'bg-amber-500/10',
@@ -173,65 +207,133 @@ const DISCIPLINES: DisciplineConfig[] = [
 ];
 
 interface ServicesStorylineProps {
-  services?: any[];
+  services?: CmsServiceRecord[];
+  content?: ServicesStorylineContent;
 }
 
-export default function ServicesStoryline({ services }: ServicesStorylineProps) {
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Cpu,
+  Globe,
+  Smartphone,
+  Layers,
+  Sparkles,
+};
+
+function mapServicesToDisciplines(services?: CmsServiceRecord[]): DisciplineConfig[] {
+  if (!services || services.length === 0) return DISCIPLINES;
+
+  return services.map((srv, idx) => {
+    const slugLower = (srv.slug || srv.name || '').toLowerCase();
+    const matchedPreset =
+      DISCIPLINES.find(
+        (d) =>
+          (slugLower.includes('ai') && d.id === 'ai-engineering') ||
+          ((slugLower.includes('cloud') || slugLower.includes('web')) && d.id === 'web-cloud') ||
+          ((slugLower.includes('mobile') || slugLower.includes('iot')) && d.id === 'mobile-iot') ||
+          ((slugLower.includes('saas') || slugLower.includes('erp')) && d.id === 'saas-erp') ||
+          ((slugLower.includes('ux') || slugLower.includes('design')) && d.id === 'product-design'),
+      ) || DISCIPLINES[idx % DISCIPLINES.length];
+
+    const iconComp = (srv.icon && ICON_MAP[srv.icon]) || matchedPreset.icon;
+    const vectorComp = resolveVectorComponent(
+      srv.icon || srv.slug || srv.name,
+      matchedPreset.Vector,
+    );
+
+    return {
+      ...matchedPreset,
+      id: srv.id || srv.slug || matchedPreset.id,
+      badge: `Capability 0${idx + 1} — ${srv.slug ? srv.slug.replace(/-/g, ' ') : matchedPreset.badge.split('—')[1]?.trim() || 'Engineering'}`,
+      title: srv.name || matchedPreset.title,
+      tagline: srv.shortDescription || matchedPreset.tagline,
+      Vector: vectorComp,
+      icon: iconComp,
+      whatWeSolve: srv.detailedDescription || matchedPreset.whatWeSolve,
+      whatWeBuild:
+        srv.features && srv.features.length > 0 ? srv.features : matchedPreset.whatWeBuild,
+      typicalProjects:
+        srv.benefits && srv.benefits.length > 0 ? srv.benefits : matchedPreset.typicalProjects,
+      technologies:
+        srv.technologies && srv.technologies.length > 0
+          ? srv.technologies
+          : matchedPreset.technologies,
+      inquireSubject: srv.name || matchedPreset.inquireSubject,
+      ctaText: srv.ctaText || undefined,
+      ctaUrl: srv.ctaUrl || undefined,
+    } as DisciplineConfig & { ctaText?: string; ctaUrl?: string };
+  });
+}
+
+export default function ServicesStoryline({ services, content }: ServicesStorylineProps) {
+  const disciplines = mapServicesToDisciplines(services);
+
   return (
-    <section id="capabilities" className="py-24 bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection id="capabilities" className="py-24 bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
         
         {/* Section Intro */}
-        <div className="max-w-3xl mb-20">
+        <div className="pour-head max-w-3xl mb-20">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Technical Disciplines
+            {content?.capabilitiesBadge || "Technical Disciplines"}
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-4">
-            Our Core Engineering Capabilities
+            {content?.capabilitiesTitle || "Our Core Engineering Capabilities"}
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            Every capability is organized around business outcomes: what problems we solve, the concrete systems we build, representative project scopes, and the technology stacks that substantiate our work.
+            {content?.capabilitiesSubtitle ||
+              "Every capability is organized around business outcomes: what problems we solve, the concrete systems we build, representative project scopes, and the technology stacks that substantiate our work."}
           </p>
         </div>
 
-        {/* 5 Capability Blocks */}
+        {/* Dynamic Capability Blocks */}
         <div className="space-y-16">
-          {DISCIPLINES.map((disc, idx) => {
+          {disciplines.map((disc) => {
             const Icon = disc.icon;
+            const VectorScene = disc.Vector;
+            const typedDisc = disc as DisciplineConfig & { ctaText?: string; ctaUrl?: string };
             return (
               <div
                 key={disc.id}
                 id={disc.anchorId}
-                className="scroll-mt-28 rounded-3xl bg-slate-50/80 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 p-8 lg:p-12 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700"
+                className="pour-item group scroll-mt-28 rounded-3xl bg-slate-50/80 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-12 shadow-sm transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700 overflow-hidden relative"
               >
-                {/* Header Strip */}
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800/80 pb-6 mb-8">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-xl ${disc.accentBg} ${disc.accentBorder} border flex items-center justify-center`}>
-                      <Icon className={`w-6 h-6 ${disc.accentColor}`} />
+                {/* Interactive Vector Split Header */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-slate-200/80 dark:border-slate-800/80 pb-8 mb-8">
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-12 h-12 rounded-xl ${disc.accentBg} ${disc.accentBorder} border flex items-center justify-center shrink-0`}>
+                        <Icon className={`w-6 h-6 ${disc.accentColor}`} />
+                      </div>
+                      <div>
+                        <span className="text-xs font-mono font-bold tracking-widest text-slate-500 uppercase block mb-1">
+                          {disc.badge}
+                        </span>
+                        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                          {disc.title}
+                        </h3>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-xs font-mono font-bold tracking-widest text-slate-500 uppercase block mb-1">
-                        {disc.badge}
-                      </span>
-                      <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                        {disc.title}
-                      </h3>
+
+                    <p className="text-base text-slate-600 dark:text-slate-300 font-medium max-w-2xl leading-relaxed">
+                      {disc.tagline}
+                    </p>
+
+                    <div className="pt-1">
+                      <Link
+                        href={typedDisc.ctaUrl || `/contact?subject=${encodeURIComponent(disc.inquireSubject)}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-all shadow-sm active:scale-95"
+                      >
+                        {typedDisc.ctaText || `Discuss ${disc.title.split(' ')[0]} Scope`}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
                   </div>
 
-                  <Link
-                    href={`/contact?subject=${encodeURIComponent(disc.inquireSubject)}`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-all shadow-sm active:scale-95"
-                  >
-                    Discuss {disc.title.split(' ')[0]} Scope
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  {/* Interactive Flat Vector Graphic */}
+                  <div className="pour-media lg:col-span-5 flex justify-center">
+                    <VectorScene className="w-full max-w-[360px]" />
+                  </div>
                 </div>
-
-                <p className="text-base text-slate-600 dark:text-slate-300 font-medium mb-10 max-w-3xl">
-                  {disc.tagline}
-                </p>
 
                 {/* 4 Questions Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -322,6 +424,6 @@ export default function ServicesStoryline({ services }: ServicesStorylineProps) 
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 }

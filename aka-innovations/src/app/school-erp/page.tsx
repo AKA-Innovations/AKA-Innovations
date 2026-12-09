@@ -2,6 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { getPublishedFaqs, getSetting } from '@/lib/cms';
+
+export const revalidate = 60;
 
 // Redesigned School ERP Components with Theme Support & Finger Paint font
 import Hero from '@/components/school-erp/Hero';
@@ -42,7 +45,11 @@ export const metadata: Metadata = {
     alternates: { canonical: '/school-erp' },
 };
 
-export default function SchoolERPPage() {
+export default async function SchoolERPPage() {
+    const [pageContent, faqs] = await Promise.all([
+        getSetting('schoolErpPage'),
+        getPublishedFaqs(),
+    ]);
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
@@ -77,15 +84,15 @@ export default function SchoolERPPage() {
             <Header />
             
             {/* Dual Theme Light & Dark Compatible Components */}
-            <Hero />
-            <ProblemStatement />
+            <Hero content={pageContent} />
+            <ProblemStatement content={pageContent} />
             <DualEngine />
-            <AgentWorkforce />
-            <ModuleGrid />
+            <AgentWorkforce content={pageContent} />
+            <ModuleGrid content={pageContent} />
             <LiveDemo />
             <SocialProof />
-            <FAQ />
-            <FinalCTA />
+            <FAQ faqs={faqs} content={pageContent} />
+            <FinalCTA content={pageContent} />
             
             <Footer />
         </main>

@@ -18,6 +18,7 @@ import {
   Search,
   Settings,
   ExternalLink,
+  FileEdit,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -25,6 +26,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/leads", label: "Leads & CRM", icon: Users },
+  { href: "/admin/pages", label: "Pages & Copy", icon: FileEdit },
   { href: "/admin/services", label: "Services", icon: Layers },
   { href: "/admin/projects", label: "Products & ERP", icon: Briefcase },
   { href: "/admin/blog", label: "Blog Articles", icon: BookOpen },

@@ -45,36 +45,40 @@ export async function POST(request: Request) {
     return new NextResponse(null, { status: 204 });
   }
 
-  // Server-side deduplication: prevent page refreshes / rapid reloads from inflating the counter
-  if (type === "page_view") {
-    const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000);
-    const recentDuplicate = await db.analyticsEvent.findFirst({
-      where: {
-        type: "page_view",
-        path,
-        createdAt: { gte: tenMinsAgo },
-      },
-      select: { id: true },
-    });
+  try {
+    // Server-side deduplication: prevent page refreshes / rapid reloads from inflating the counter
+    if (type === "page_view") {
+      const tenMinsAgo = new Date(Date.now() - 10 * 60 * 1000);
+      const recentDuplicate = await db.analyticsEvent.findFirst({
+        where: {
+          type: "page_view",
+          path,
+          createdAt: { gte: tenMinsAgo },
+        },
+        select: { id: true },
+      });
 
-    if (recentDuplicate) {
-      return new NextResponse(null, { status: 204 });
+      if (recentDuplicate) {
+        return new NextResponse(null, { status: 204 });
+      }
     }
-  }
 
-  await trackEvent({
-    type,
-    path,
-    referrer: str(body.referrer),
-    landingPage: str(body.landingPage),
-    utmSource: str(body.utmSource),
-    utmMedium: str(body.utmMedium),
-    utmCampaign: str(body.utmCampaign),
-    metadata:
-      body.metadata && typeof body.metadata === "object"
-        ? (body.metadata as Record<string, unknown>)
-        : undefined,
-  });
+    await trackEvent({
+      type,
+      path,
+      referrer: str(body.referrer),
+      landingPage: str(body.landingPage),
+      utmSource: str(body.utmSource),
+      utmMedium: str(body.utmMedium),
+      utmCampaign: str(body.utmCampaign),
+      metadata:
+        body.metadata && typeof body.metadata === "object"
+          ? (body.metadata as Record<string, unknown>)
+          : undefined,
+    });
+  } catch {
+    // Do not surface analytics DB errors to public visitors
+  }
 
   return new NextResponse(null, { status: 204 });
 }

@@ -1,18 +1,17 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Rocket, 
-  Users2, 
-  RotateCcw, 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Clock, 
-  ShieldCheck 
+import {
+  Rocket,
+  Users2,
+  RotateCcw,
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
 } from 'lucide-react';
 import Link from 'next/link';
+import { PourSection } from '@/components/ui/PourSection';
 
 const models = [
   {
@@ -95,11 +94,11 @@ const models = [
 
 export default function EngagementModels() {
   return (
-    <section id="engagement-models" className="py-24 bg-slate-50 dark:bg-[#091120] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection id="engagement-models" className="py-24 bg-slate-50 dark:bg-[#091120] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="pour-head max-w-3xl mb-16">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
             Commercial Models
           </span>
@@ -113,16 +112,12 @@ export default function EngagementModels() {
 
         {/* 4 Models Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {models.map((m, idx) => {
+          {models.map((m) => {
             const Icon = m.icon;
             return (
-              <motion.div
+              <div
                 key={m.num}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className={`flex flex-col p-8 rounded-3xl bg-white dark:bg-[#0c1628] border border-slate-200 dark:border-slate-800 ${m.borderHover} shadow-sm hover:shadow-xl dark:hover:shadow-2xl transition-all duration-200`}
+                className={`pour-item group flex flex-col p-8 rounded-3xl bg-white dark:bg-[#0c1628] border border-slate-200 dark:border-slate-800 ${m.borderHover} shadow-sm hover:shadow-xl dark:hover:shadow-2xl transition-all duration-200`}
               >
                 {/* Header */}
                 <div className="flex items-start justify-between mb-6">
@@ -140,6 +135,8 @@ export default function EngagementModels() {
                     </div>
                   </div>
                 </div>
+
+                <div className="flex flex-col flex-1">
 
                 <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3">
                   {m.tagline}
@@ -188,12 +185,13 @@ export default function EngagementModels() {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </motion.div>
+                </div>
+              </div>
             );
           })}
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 }

@@ -2,6 +2,9 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { getSetting } from '@/lib/cms';
+
+export const revalidate = 60;
 
 // Redesigned Non-AI Product Health Components
 import { HealthHero } from '@/components/producthealth/HealthHero';
@@ -37,7 +40,8 @@ export const metadata: Metadata = {
     alternates: { canonical: '/producthealth' },
 };
 
-export default function HealthConnectPage() {
+export default async function HealthConnectPage() {
+    const pageContent = await getSetting('productHealthPage');
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
@@ -68,14 +72,14 @@ export default function HealthConnectPage() {
             <Header />
             
             {/* Redesigned 8-section architecture */}
-            <HealthHero />
-            <ProblemsSection />
+            <HealthHero content={pageContent} />
+            <ProblemsSection content={pageContent} />
             <DifferenceSection />
-            <FeaturesSection />
+            <FeaturesSection content={pageContent} />
             <LiveTriage />
-            <TargetAudienceSection />
+            <TargetAudienceSection content={pageContent} />
             <TrustSection />
-            <FinalCTA />
+            <FinalCTA content={pageContent} />
             
             <Footer />
         </main>

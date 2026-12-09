@@ -14,7 +14,8 @@ import {
   getPublishedServices, 
   getPublishedProjects, 
   getPublishedTeam, 
-  getPublishedProcessSteps 
+  getPublishedProcessSteps,
+  getSetting,
 } from "@/lib/cms";
 
 export const revalidate = 60; // Revalidate static ISR cache every 60 seconds
@@ -26,11 +27,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [services, projects, teamMembers, processSteps] = await Promise.all([
+  const [services, projects, teamMembers, processSteps, heroSettings] = await Promise.all([
     getPublishedServices(),
     getPublishedProjects(),
     getPublishedTeam(),
     getPublishedProcessSteps(),
+    getSetting("hero"),
   ]);
 
   const jsonLd = {
@@ -57,7 +59,7 @@ export default async function Home() {
       />
       <AmbientBackground />
       <Header />
-      <Hero />
+      <Hero settings={heroSettings} />
       <HowWeWork processSteps={processSteps} />
       <ConceptBuilds projects={projects} />
       <FeaturedSolutions />

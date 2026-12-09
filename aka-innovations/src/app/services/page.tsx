@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { getPublishedServices } from "@/lib/cms";
+import { getPublishedFaqs, getPublishedServices, getSetting } from "@/lib/cms";
 
 // Redesigned Commercial & Business-Problem Services Components
 import ServicesHero from "@/components/services/ServicesHero";
@@ -24,7 +24,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const services = await getPublishedServices();
+  const [services, faqs, servicesPage] = await Promise.all([
+    getPublishedServices(),
+    getPublishedFaqs(),
+    getSetting("servicesPage"),
+  ]);
 
   const jsonLd = [
     {
@@ -98,16 +102,16 @@ export default async function ServicesPage() {
       <Header />
       
       {/* 1. Hero: We Build the Systems Your Business Runs On */}
-      <ServicesHero />
+      <ServicesHero content={servicesPage} />
 
       {/* 2. What We Build: 6 Clear System Categories */}
-      <WhatWeBuild />
+      <WhatWeBuild content={servicesPage} />
 
       {/* 3. Problems We Solve: Hard Bottlenecks We Resolve */}
       <ProblemsWeSolve />
 
       {/* 4. Core Engineering Capabilities: 5 Disciplines answering 4 Core Questions */}
-      <ServicesStoryline services={services} />
+      <ServicesStoryline services={services} content={servicesPage} />
 
       {/* 5. Selected Work: Built for Real Operations (School ERP, Attendance, Parent App, Exams) */}
       <BuiltForOperations />
@@ -122,10 +126,10 @@ export default async function ServicesPage() {
       <ServicesTrust />
 
       {/* 9. Frequently Asked Questions */}
-      <ServicesFaq />
+      <ServicesFaq faqs={faqs} content={servicesPage} />
 
       {/* 10. Conversational CTA: Direct Access to Engineers */}
-      <ServicesCTA />
+      <ServicesCTA content={servicesPage} />
 
       <Footer />
     </main>

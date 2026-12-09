@@ -2,15 +2,29 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { PourSection } from '@/components/ui/PourSection';
 
 interface FaqItem {
   question: string;
   answer: string;
 }
 
-const faqs: FaqItem[] = [
+export interface CmsFaqRecord {
+  id?: string;
+  question: string;
+  answer: string;
+  category?: { slug?: string | null } | null;
+}
+
+export interface ServicesFaqContent {
+  faqBadge?: string;
+  faqTitle?: string;
+  faqSubtitle?: string;
+}
+
+const DEFAULT_FAQS: FaqItem[] = [
   {
     question: "Who owns the code and intellectual property (IP)?",
     answer: "You own 100% of all intellectual property, source code, architecture diagrams, and database schemas from day one. Everything is committed directly to your private Git repositories. There is zero vendor lock-in, proprietary licensing, or hidden strings attached.",
@@ -37,27 +51,39 @@ const faqs: FaqItem[] = [
   },
 ];
 
-export default function ServicesFaq() {
+export default function ServicesFaq({
+  faqs: cmsFaqs,
+  content,
+}: {
+  faqs?: CmsFaqRecord[];
+  content?: ServicesFaqContent;
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const filteredCms = (cmsFaqs ?? []).filter(
+    (f) => !f.category?.slug || f.category.slug.includes("service") || f.category.slug === "general",
+  );
+  const faqs = filteredCms.length > 0 ? filteredCms : DEFAULT_FAQS;
 
   const toggleFaq = (idx: number) => {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
   return (
-    <section id="faq" className="py-24 bg-slate-50 dark:bg-[#091120] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection id="faq" className="py-24 bg-slate-50 dark:bg-[#091120] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="pour-head text-center max-w-2xl mx-auto mb-16">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Commercial Clarity
+            {content?.faqBadge || "Commercial Clarity"}
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-4">
-            Frequently Asked Questions
+            {content?.faqTitle || "Frequently Asked Questions"}
           </h2>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            Straight answers about intellectual property, engagement pacing, pricing models, and how we collaborate with your team.
+            {content?.faqSubtitle ||
+              "Straight answers about intellectual property, engagement pacing, pricing models, and how we collaborate with your team."}
           </p>
         </div>
 
@@ -68,7 +94,7 @@ export default function ServicesFaq() {
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-white dark:bg-[#0c1628] border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors"
+                className="pour-item rounded-2xl bg-white dark:bg-[#0c1628] border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors"
               >
                 <button
                   onClick={() => toggleFaq(idx)}
@@ -121,6 +147,6 @@ export default function ServicesFaq() {
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 }

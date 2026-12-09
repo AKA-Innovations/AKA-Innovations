@@ -20,6 +20,14 @@ export async function saveSettings(
   try {
     await saveSettingsSection(section, Object.fromEntries(formData));
     revalidatePath("/", "layout");
+    revalidatePath("/");
+    revalidatePath("/services");
+    revalidatePath("/services/healthcare-software-development");
+    revalidatePath("/products");
+    revalidatePath("/school-erp");
+    revalidatePath("/producthealth");
+    revalidatePath("/admin/settings");
+    revalidatePath("/admin/pages");
     return ok();
   } catch (err) {
     if (err instanceof ZodError) return zodFail(err);

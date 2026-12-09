@@ -1,18 +1,18 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  RotateCcw, 
-  TrendingUp, 
-  Cpu, 
-  Rocket, 
-  Users2, 
+import {
+  RotateCcw,
+  TrendingUp,
+  Cpu,
+  Rocket,
+  Users2,
   ArrowRight,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
 } from 'lucide-react';
 import Link from 'next/link';
+import { PourSection } from '@/components/ui/PourSection';
 
 const problems = [
   {
@@ -89,11 +89,21 @@ const problems = [
 
 export default function ProblemsWeSolve() {
   return (
-    <section className="py-24 bg-white dark:bg-[#091120] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
-      <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
+    <PourSection className="relative py-24 bg-white dark:bg-[#091120] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300 overflow-hidden">
+      {/* Subtle architectural grid backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
+        style={{
+          backgroundImage: `linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)`,
+          backgroundSize: '48px 48px',
+        }}
+      />
+
+      <div className="container mx-auto px-4 lg:px-8 max-w-7xl relative z-10">
         
-        {/* Header */}
-        <div className="max-w-3xl mb-16">
+        {/* Clean Editorial Header */}
+        <div className="pour-head max-w-3xl mb-16">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold uppercase tracking-wider mb-4">
             Solving Real Bottlenecks
           </span>
@@ -108,16 +118,12 @@ export default function ProblemsWeSolve() {
 
         {/* Problems Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          {problems.slice(0, 4).map((item, idx) => {
+          {problems.slice(0, 4).map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <div
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className={`p-8 rounded-2xl bg-slate-50 dark:bg-[#0e172a] border border-slate-200 dark:border-slate-800 ${item.borderHover} transition-all duration-200 shadow-sm flex flex-col justify-between`}
+                className={`pour-item p-8 rounded-2xl bg-slate-50 dark:bg-[#0e172a] border border-slate-200 dark:border-slate-800 ${item.borderHover} transition-all duration-200 shadow-sm hover:shadow-lg flex flex-col justify-between`}
               >
                 <div>
                   {/* Problem header */}
@@ -171,19 +177,15 @@ export default function ProblemsWeSolve() {
                     Discuss this problem <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
         {/* 5th Card Full Width */}
         {problems[4] && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className={`p-8 lg:p-10 rounded-2xl bg-slate-50 dark:bg-[#0e172a] border border-slate-200 dark:border-slate-800 ${problems[4].borderHover} transition-all duration-200 shadow-sm`}
+          <div
+            className={`pour-item p-8 lg:p-10 rounded-2xl bg-slate-50 dark:bg-[#0e172a] border border-slate-200 dark:border-slate-800 ${problems[4].borderHover} transition-all duration-200 shadow-sm`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6">
@@ -237,10 +239,10 @@ export default function ProblemsWeSolve() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
 
       </div>
-    </section>
+    </PourSection>
   );
 }

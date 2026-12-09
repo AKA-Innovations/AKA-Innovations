@@ -1,18 +1,69 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Sparkles, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useGsapContext } from '@/lib/gsap';
 
-export default function Hero() {
+const emptySubscribe = () => () => {};
+
+export interface SchoolErpHeroContent {
+  heroKicker?: string;
+  heroTitleLine1?: string;
+  heroTitleHighlight?: string;
+  heroSubtitle?: string;
+  primaryCtaText?: string;
+  primaryCtaUrl?: string;
+  secondaryCtaText?: string;
+  secondaryCtaUrl?: string;
+}
+
+export default function Hero({ content }: { content?: SchoolErpHeroContent }) {
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const isDark = mounted && resolvedTheme === 'dark';
+  const sectionRef = useRef<HTMLElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+  const stickerRef = useRef<HTMLDivElement>(null);
+
+  useGsapContext(
+    ({ gsap, reduced }) => {
+      if (reduced || !sectionRef.current) return;
+      if (previewRef.current) {
+        gsap.to(previewRef.current, {
+          y: -20,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+      if (stickerRef.current) {
+        gsap.to(stickerRef.current, {
+          y: -36,
+          rotation: 5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    },
+    sectionRef,
+    []
+  );
 
   return (
-    <section className="relative min-h-[92dvh] bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex items-center pt-28 pb-16 overflow-hidden font-geist transition-colors duration-300 border-b border-slate-100 dark:border-slate-800/80">
+    <section ref={sectionRef} className="relative min-h-[92dvh] bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 flex items-center pt-28 pb-16 overflow-hidden font-geist transition-colors duration-300 border-b border-slate-100 dark:border-slate-800/80">
       {/* Background Grid */}
       <div 
         className="pointer-events-none absolute inset-0 opacity-[0.04] dark:opacity-[0.05]"
@@ -35,27 +86,27 @@ export default function Hero() {
               {/* Handwritten Kicker */}
               <div className="inline-flex items-center gap-2 mb-4 font-caveat text-2xl text-amber-500 dark:text-amber-300 -rotate-2">
                 <Sparkles className="w-5 h-5 text-amber-500 dark:text-amber-400 animate-pulse" />
-                <span>The smart school operating system!</span>
+                <span>{content?.heroKicker || 'The smart school operating system!'}</span>
               </div>
 
               {/* Finger Paint Main Title (Finger Paint by Carrois Apostrophe) */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.2] mb-6 font-finger-paint">
-                Run Your School. <br />
+                {content?.heroTitleLine1 || 'Run Your School.'} <br />
                 <span className="text-amber-500 dark:text-amber-300 block mt-2">
-                  Automate with AI Agents.
+                  {content?.heroTitleHighlight || 'Automate with AI Agents.'}
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed mb-8 max-w-lg">
-                Traditional dashboards for administrative records, paired with friendly autonomous AI agents for instant classroom execution.
+                {content?.heroSubtitle || 'Traditional dashboards for administrative records, paired with friendly autonomous AI agents for instant classroom execution.'}
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-10">
                 <Link
-                  href="/contact?subject=School+ERP"
+                  href={content?.primaryCtaUrl || '/contact?subject=School+ERP'}
                   className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-finger-paint text-sm font-extrabold text-black bg-amber-400 hover:bg-amber-300 transition-all duration-150 active:scale-[0.97] shadow-lg shadow-amber-400/20"
                 >
-                  Book a Demo
+                  {content?.primaryCtaText || 'Book a Demo'}
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
@@ -66,7 +117,7 @@ export default function Hero() {
                   }}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-finger-paint text-sm text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-150 active:scale-[0.97]"
                 >
-                  See Dual-Engine
+                  {content?.secondaryCtaText || 'See Dual-Engine'}
                 </button>
               </div>
 
@@ -84,10 +135,10 @@ export default function Hero() {
           </div>
 
           {/* Right Column: Dynamic Dashboard Preview matching Theme */}
-          <div className="lg:col-span-6 relative">
+          <div ref={previewRef} className="lg:col-span-6 relative will-change-transform">
             
             {/* Playful Handwritten Sticker Note */}
-            <div className="absolute -top-6 -right-2 z-20 font-caveat text-xl text-amber-900 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-500/40 px-3.5 py-1.5 rounded-xl rotate-3 shadow-lg pointer-events-none font-bold">
+            <div ref={stickerRef} className="absolute -top-6 -right-2 z-20 font-caveat text-xl text-amber-900 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-500/40 px-3.5 py-1.5 rounded-xl rotate-3 shadow-lg pointer-events-none font-bold will-change-transform">
               ✏️ Live Principal View!
             </div>
 

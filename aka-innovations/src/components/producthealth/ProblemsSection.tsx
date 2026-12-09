@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { PourSection } from '@/components/ui/PourSection';
 
 const clinicalGaps = [
   {
@@ -30,34 +30,36 @@ const clinicalGaps = [
   }
 ];
 
-export const ProblemsSection = () => {
+export interface ProductHealthProblemsContent {
+  problemsKicker?: string;
+  problemsTitle?: string;
+  problemsSubtitle?: string;
+}
+
+export const ProblemsSection = ({ content }: { content?: ProductHealthProblemsContent }) => {
   return (
-    <section className="py-24 bg-slate-50 dark:bg-[#0c1424] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection className="py-24 bg-slate-50 dark:bg-[#0c1424] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="pour-head max-w-3xl mb-16">
           <span className="font-doctor text-2xl text-cyan-600 dark:text-cyan-300 block mb-2 font-bold -rotate-1">
-            🩺 The systemic flaw in current healthcare apps...
+            {content?.problemsKicker || '🩺 The systemic flaw in current healthcare apps...'}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-            Isolated consultation apps don&apos;t provide continuous care.
+            {content?.problemsTitle || "Isolated consultation apps don't provide continuous care."}
           </h2>
-          <p className="text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            Most digital health tools treat patient health as transactional 10-minute video appointments instead of an ongoing care relationship.
+          <p className="text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-2xl">
+            {content?.problemsSubtitle || 'Most digital health tools treat patient health as transactional 10-minute video appointments instead of an ongoing care relationship.'}
           </p>
         </div>
 
         {/* 4 Rx Prescription Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {clinicalGaps.map((gap, index) => (
-            <motion.div
+          {clinicalGaps.map((gap) => (
+            <div
               key={gap.rxCode}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.08, ease: [0.23, 1, 0.32, 1] }}
-              className="p-6 rounded-2xl bg-white dark:bg-[#07111f] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-md flex flex-col justify-between"
+              className="pour-item p-6 rounded-2xl bg-white dark:bg-[#07111f] border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-md flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -74,11 +76,11 @@ export const ProblemsSection = () => {
                   &quot;{gap.doctorNote}&quot;
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 };

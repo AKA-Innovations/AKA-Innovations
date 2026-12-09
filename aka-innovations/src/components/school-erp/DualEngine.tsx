@@ -1,21 +1,25 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Sparkles, LayoutDashboard } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { PourSection } from '@/components/ui/PourSection';
+
+const emptySubscribe = () => () => {};
 
 export default function DualEngine() {
   const [activeTab, setActiveTab] = useState<'agentic' | 'traditional'>('agentic');
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const isDark = mounted && resolvedTheme === 'dark';
 
   return (
-    <section id="dual-engine" className="py-24 bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection id="dual-engine" className="py-24 bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
-        <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="pour-head max-w-3xl mx-auto text-center mb-12">
           <span className="font-caveat text-2xl text-amber-600 dark:text-amber-300 block mb-2 font-bold">
             ✨ Two powerful engines in one platform!
           </span>
@@ -54,7 +58,7 @@ export default function DualEngine() {
         </div>
 
         {/* Dynamic Display Area */}
-        <div className="max-w-5xl mx-auto rounded-2xl bg-slate-50 dark:bg-[#0e1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg dark:shadow-2xl transition-colors duration-300">
+        <div className="pour-item max-w-5xl mx-auto rounded-2xl bg-slate-50 dark:bg-[#0e1424] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg dark:shadow-2xl transition-colors duration-300">
           <AnimatePresence mode="wait">
             {activeTab === 'agentic' ? (
               <motion.div
@@ -143,6 +147,6 @@ export default function DualEngine() {
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 }

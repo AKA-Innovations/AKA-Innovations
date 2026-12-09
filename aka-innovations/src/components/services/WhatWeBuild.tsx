@@ -1,24 +1,31 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
 import { Bot, Building2, Cloud, Smartphone, Server, Palette, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import { PourSection } from '@/components/ui/PourSection';
+import {
+  AiAgentPipelineVector,
+  CmsWebArchitectureVector,
+  CloudMicroservicesVector,
+  MobileScheduleVector,
+  DesignSystemTokensVector,
+} from '@/components/graphics/InteractiveVectors';
 
 const buildCategories = [
   {
     id: 'ai-products',
     title: 'AI-Powered Products',
     icon: Bot,
+    Vector: AiAgentPipelineVector,
+    interactiveHint: 'Hover or click workflow nodes inside the diagram',
     color: 'text-cyan-500 dark:text-cyan-400',
-    bgBadge: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border-cyan-500/20',
-    hoverBorder: 'hover:border-cyan-500/40',
+    ringActive: 'border-cyan-500/60 bg-cyan-500/5 ring-1 ring-cyan-500/25',
     anchorId: 'capabilities-ai',
     description: 'Autonomous agents, contextual RAG systems, document intelligence pipelines, and predictive models wired into real workflows.',
     items: [
       'Autonomous AI agents',
       'RAG & semantic search',
-      'Intelligent automation',
       'Document intelligence',
       'Predictive analytics & ML',
     ],
@@ -27,15 +34,15 @@ const buildCategories = [
     id: 'enterprise-apps',
     title: 'Enterprise Applications',
     icon: Building2,
+    Vector: CmsWebArchitectureVector,
+    interactiveHint: 'Hover browser modules, gears & connected nodes',
     color: 'text-purple-500 dark:text-purple-400',
-    bgBadge: 'bg-purple-500/10 text-purple-600 dark:text-purple-300 border-purple-500/20',
-    hoverBorder: 'hover:border-purple-500/40',
+    ringActive: 'border-purple-500/60 bg-purple-500/5 ring-1 ring-purple-500/25',
     anchorId: 'capabilities-saas',
     description: 'Custom ERP suites, institutional operational dashboards, internal tooling, and audit-compliant workflow automation.',
     items: [
       'Custom ERP systems',
       'Operational dashboards',
-      'Internal tooling & portals',
       'Approval workflow engines',
       'Immutable audit ledgers',
     ],
@@ -44,16 +51,16 @@ const buildCategories = [
     id: 'saas-platforms',
     title: 'SaaS Platforms',
     icon: Cloud,
+    Vector: CloudMicroservicesVector,
+    interactiveHint: 'Hover microservice tiers below the API gateway',
     color: 'text-blue-500 dark:text-blue-400',
-    bgBadge: 'bg-blue-500/10 text-blue-600 dark:text-blue-300 border-blue-500/20',
-    hoverBorder: 'hover:border-blue-500/40',
+    ringActive: 'border-blue-500/60 bg-blue-500/5 ring-1 ring-blue-500/25',
     anchorId: 'capabilities-saas',
     description: 'Multi-tenant applications with billing subscriptions, granular RBAC permissions, and scalable tenant isolation.',
     items: [
       'Multi-tenant architecture',
       'Subscription billing engines',
       'Granular RBAC security',
-      'White-label portal portals',
       'Customer self-serve admin',
     ],
   },
@@ -61,26 +68,27 @@ const buildCategories = [
     id: 'mobile-apps',
     title: 'Mobile Applications',
     icon: Smartphone,
+    Vector: MobileScheduleVector,
+    interactiveHint: 'Click calendar tiles & notification bell on the device',
     color: 'text-emerald-500 dark:text-emerald-400',
-    bgBadge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-500/20',
-    hoverBorder: 'hover:border-emerald-500/40',
+    ringActive: 'border-emerald-500/60 bg-emerald-500/5 ring-1 ring-emerald-500/25',
     anchorId: 'capabilities-mobile',
     description: 'iOS, Android, and cross-platform apps built with offline-first SQLite sync, real-time push, and hardware sensor telemetry.',
     items: [
-      'iOS & Android native / React Native',
+      'iOS & Android / React Native',
       'Offline-first synchronization',
-      'Real-time WebSocket & push alerts',
+      'Real-time WebSocket alerts',
       'Hardware & BLE integrations',
-      'Biometric authentication',
     ],
   },
   {
     id: 'cloud-backend',
     title: 'Cloud & Backend Systems',
     icon: Server,
+    Vector: CloudMicroservicesVector,
+    interactiveHint: 'Hover microservice tiers to inspect distributed load',
     color: 'text-indigo-500 dark:text-indigo-400',
-    bgBadge: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-500/20',
-    hoverBorder: 'hover:border-indigo-500/40',
+    ringActive: 'border-indigo-500/60 bg-indigo-500/5 ring-1 ring-indigo-500/25',
     anchorId: 'capabilities-cloud',
     description: 'High-throughput microservices, event-driven messaging queues, distributed databases, and automated cloud infrastructure.',
     items: [
@@ -88,16 +96,16 @@ const buildCategories = [
       'Kafka / RabbitMQ queues',
       'Database optimization & sharding',
       'Container orchestration (K8s)',
-      'Automated CI/CD pipelines',
     ],
   },
   {
     id: 'product-design',
     title: 'Product Design & UX Systems',
     icon: Palette,
+    Vector: DesignSystemTokensVector,
+    interactiveHint: 'Click color tokens to preview live UI primitives',
     color: 'text-amber-500 dark:text-amber-400',
-    bgBadge: 'bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-500/20',
-    hoverBorder: 'hover:border-amber-500/40',
+    ringActive: 'border-amber-500/60 bg-amber-500/5 ring-1 ring-amber-500/25',
     anchorId: 'capabilities-design',
     description: 'Design systems, clickable high-fidelity prototypes, and accessible user interfaces that reduce cognitive friction.',
     items: [
@@ -105,103 +113,147 @@ const buildCategories = [
       'Scalable Figma design tokens',
       'Accessible component libraries',
       'Interactive micro-interactions',
-      'Rapid interactive prototyping',
     ],
   },
 ];
 
-export default function WhatWeBuild() {
+export interface WhatWeBuildContent {
+  whatWeBuildBadge?: string;
+  whatWeBuildTitle?: string;
+  whatWeBuildSubtitle?: string;
+}
+
+export default function WhatWeBuild({ content }: { content?: WhatWeBuildContent }) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeCat = buildCategories[activeIdx];
+  const ActiveVector = activeCat.Vector;
+
   const scrollToAnchor = (anchorId: string) => {
     const el = document.getElementById(anchorId);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="what-we-build" className="py-24 bg-slate-50 dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection
+      id="what-we-build"
+      className="py-24 bg-slate-50 dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300"
+    >
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
-        
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="pour-head max-w-3xl mb-14">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Production Software
+            {content?.whatWeBuildBadge || "Production Software"}
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-4">
-            What We Build For You
+            {content?.whatWeBuildTitle || "What We Build For You"}
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            Before diving into technical specifications, here are the actual platforms, systems, and digital products you can hire our engineering team to design, build, and run.
+            {content?.whatWeBuildSubtitle ||
+              "Select any system category to inspect its interactive architecture graphic, core deliverables, and engineering scope."}
           </p>
         </div>
 
-        {/* 6 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {buildCategories.map((cat, idx) => {
-            const Icon = cat.icon;
-            return (
-              <motion.div
-                key={cat.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.07 }}
-                className={`group relative flex flex-col p-8 rounded-2xl bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 ${cat.hoverBorder} shadow-sm hover:shadow-xl dark:hover:shadow-2xl transition-all duration-200`}
-              >
-                {/* Header Icon + Action */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
-                    <Icon className={`w-6 h-6 ${cat.color}`} />
+        {/* Interactive Explorer: 6 Selector Cards + Live Interactive Vector Stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left: 6 Selectable System Cards */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {buildCategories.map((cat, idx) => {
+              const Icon = cat.icon;
+              const isSelected = idx === activeIdx;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className={`pour-item text-left group relative flex flex-col p-6 rounded-2xl border transition-all duration-200 ${
+                    isSelected
+                      ? `bg-white dark:bg-[#0c1628] shadow-lg ${cat.ringActive}`
+                      : 'bg-white/70 dark:bg-[#0c1424]/70 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
+                      <Icon className={`w-5 h-5 ${cat.color}`} />
+                    </div>
+                    <span className="text-[11px] font-mono text-slate-400">
+                      0{idx + 1}
+                    </span>
                   </div>
-                  <button
-                    onClick={() => scrollToAnchor(cat.anchorId)}
-                    className="flex items-center gap-1 text-xs font-semibold text-slate-400 group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors"
-                  >
-                    <span>Capabilities</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
 
-                {/* Title */}
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                  {cat.title}
-                </h3>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                    {cat.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    {cat.description}
+                  </p>
 
-                {/* Description */}
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-6">
-                  {cat.description}
-                </p>
-
-                {/* Deliverables Pills */}
-                <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold block mb-2">
-                    Key Outputs
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {cat.items.map((item, iIdx) => (
+                  <div className="mt-auto flex flex-wrap gap-1.5">
+                    {cat.items.slice(0, 2).map((item, iIdx) => (
                       <span
                         key={iIdx}
-                        className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 text-xs text-slate-700 dark:text-slate-300 font-medium"
+                        className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 font-medium"
                       >
                         {item}
                       </span>
                     ))}
                   </div>
-                </div>
+                </button>
+              );
+            })}
+          </div>
 
-                {/* Bottom Inquire link */}
-                <div className="pt-5 mt-4 flex items-center justify-between">
-                  <Link
-                    href={`/contact?subject=${encodeURIComponent(`Build: ${cat.title}`)}`}
-                    className="text-xs font-bold text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 inline-flex items-center gap-1 transition-colors"
+          {/* Right: Interactive Flat-Vector Graphic Stage */}
+          <div className="pour-media lg:col-span-5 lg:sticky lg:top-28 rounded-3xl bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div className="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold block">
+                  Interactive Blueprint
+                </span>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  {activeCat.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => scrollToAnchor(activeCat.anchorId)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline shrink-0"
+              >
+                Deep Dive <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Crisp Un-boxed Interactive Vector Scene */}
+            <div className="py-2">
+              <ActiveVector className="w-full max-w-[380px] mx-auto" />
+            </div>
+
+            <p className="text-[11px] font-mono text-center text-slate-400 mt-2 mb-5">
+              {activeCat.interactiveHint}
+            </p>
+
+            {/* Deliverables & CTA */}
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-1.5">
+                {activeCat.items.map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-700 dark:text-slate-300 font-medium"
                   >
-                    Build this with AKA →
-                  </Link>
-                </div>
-              </motion.div>
-            );
-          })}
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <Link
+                href={`/contact?subject=${encodeURIComponent(`Build: ${activeCat.title}`)}`}
+                className="w-full text-center mt-2 py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold hover:opacity-90 transition-opacity"
+              >
+                Build {activeCat.title} with AKA →
+              </Link>
+            </div>
+          </div>
         </div>
-
       </div>
-    </section>
+    </PourSection>
   );
 }

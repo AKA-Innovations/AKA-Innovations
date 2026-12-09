@@ -62,7 +62,7 @@ export function Contact() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center py-16 px-4">
       {/* Animated Background Orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-45 dark:opacity-30">
         {/* Top Left Purple Orb */}
         <motion.div
           animate={{
@@ -75,7 +75,7 @@ export function Contact() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute top-[15%] left-[15%] w-[150px] h-[150px] rounded-full bg-gradient-to-br from-[#5F9FFF] from-0% via-[#7E69FF] via-42% to-[#FE3D41] to-100%"
+          className="absolute top-[15%] left-[15%] w-[180px] h-[180px] rounded-full bg-gradient-to-br from-[#5F9FFF] from-0% via-[#7E69FF] via-42% to-[#FE3D41] to-100% blur-3xl"
         />
 
         {/* Top Right Cyan/Green Orb */}
@@ -91,7 +91,7 @@ export function Contact() {
             ease: "easeInOut",
             delay: 1,
           }}
-          className="absolute top-[10%] right-[0%] w-[300px] h-[300px] rounded-full bg-gradient-to-bl from-[#98FFCE] from-0% via-[#838FFF] via-70% to-[#60B2FF] to-100%"
+          className="absolute top-[10%] right-[0%] w-[300px] h-[300px] rounded-full bg-gradient-to-bl from-[#98FFCE] from-0% via-[#838FFF] via-70% to-[#60B2FF] to-100% blur-3xl"
         />
 
         {/* Bottom Left Blue Orb */}
@@ -107,7 +107,7 @@ export function Contact() {
             ease: "easeInOut",
             delay: 2,
           }}
-          className="absolute bottom-[0%] left-[5%] w-[350px] h-[350px] rounded-full bg-gradient-to-tr from-[#98FFCE] from-0% via-[#5F9FFF] via-25% via-[#8571FF] via-75% to-[#3F2FA5] to-100%"
+          className="absolute bottom-[0%] left-[5%] w-[350px] h-[350px] rounded-full bg-gradient-to-tr from-[#98FFCE] from-0% via-[#5F9FFF] via-25% via-[#8571FF] via-75% to-[#3F2FA5] to-100% blur-3xl"
         />
 
         {/* Bottom Right Purple/Pink Orb */}
@@ -123,7 +123,7 @@ export function Contact() {
             ease: "easeInOut",
             delay: 0.5,
           }}
-          className="absolute bottom-[5%] right-[15%] w-[150px] h-[150px] rounded-full bg-gradient-to-br from-[#FF3BDE] from-0% via-[#7E69FF] via-41% via-[#828FF1] via-59% to-[#8DFFC9] to-100%"
+          className="absolute bottom-[5%] right-[15%] w-[180px] h-[180px] rounded-full bg-gradient-to-br from-[#FF3BDE] from-0% via-[#7E69FF] via-41% via-[#828FF1] via-59% to-[#8DFFC9] to-100% blur-3xl"
         />
       </div>
 

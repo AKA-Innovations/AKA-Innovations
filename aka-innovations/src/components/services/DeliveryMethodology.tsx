@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { pourSectionReveal, useGsapContext } from '@/lib/gsap';
 import { 
   Search, 
   Compass, 
@@ -9,8 +10,7 @@ import {
   ShieldCheck, 
   Rocket, 
   RefreshCw,
-  CheckCircle2,
-  ArrowRight
+  CheckCircle2
 } from 'lucide-react';
 
 const steps = [
@@ -102,15 +102,25 @@ const steps = [
 
 export default function DeliveryMethodology() {
   const [activeStep, setActiveStep] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const currentStep = steps[activeStep];
   const StepIcon = currentStep.icon;
 
+  useGsapContext(
+    () => {
+      if (!sectionRef.current) return;
+      pourSectionReveal(sectionRef.current);
+    },
+    sectionRef,
+    []
+  );
+
   return (
-    <section id="how-we-work" className="py-24 bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <section ref={sectionRef} id="how-we-work" className="py-24 bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
         
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="pour-head max-w-3xl mx-auto text-center mb-16">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
             Structured Delivery Pipeline
           </span>
@@ -123,7 +133,7 @@ export default function DeliveryMethodology() {
         </div>
 
         {/* 6 Step Selector Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
           {steps.map((st, idx) => {
             const Icon = st.icon;
             const isActive = activeStep === idx;
@@ -131,7 +141,7 @@ export default function DeliveryMethodology() {
               <button
                 key={st.num}
                 onClick={() => setActiveStep(idx)}
-                className={`p-4 rounded-2xl border text-left transition-all duration-150 active:scale-[0.98] ${
+                className={`pour-item p-4 rounded-2xl border text-left transition-all duration-150 active:scale-[0.98] ${
                   isActive
                     ? 'bg-cyan-500/10 border-cyan-500/50 shadow-md ring-1 ring-cyan-500/30'
                     : 'bg-slate-50 dark:bg-[#0c1424] border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
@@ -149,6 +159,16 @@ export default function DeliveryMethodology() {
               </button>
             );
           })}
+        </div>
+
+        {/* Interactive Pipeline Progress Track */}
+        <div className="w-full h-1 rounded-full bg-slate-200/70 dark:bg-slate-800/80 overflow-hidden mb-8">
+          <motion.div
+            className="h-full bg-gradient-to-r from-cyan-400 via-sky-500 to-emerald-400 rounded-full"
+            initial={false}
+            animate={{ width: `${((activeStep + 1) / steps.length) * 100}%` }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          />
         </div>
 
         {/* Active Stage Detail Panel */}

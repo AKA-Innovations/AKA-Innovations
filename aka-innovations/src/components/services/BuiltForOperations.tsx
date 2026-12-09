@@ -1,17 +1,16 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Building, 
-  Radio, 
-  Smartphone, 
-  CalendarClock, 
-  ArrowRight, 
-  CheckCircle2, 
-  ExternalLink 
+import {
+  Building,
+  Radio,
+  Smartphone,
+  CalendarClock,
+  ArrowRight,
 } from 'lucide-react';
 import Link from 'next/link';
+import { PourSection } from '@/components/ui/PourSection';
+import { ScrollMetric } from '@/components/ui/ScrollMetric';
 
 const caseStudies = [
   {
@@ -94,11 +93,11 @@ const caseStudies = [
 
 export default function BuiltForOperations() {
   return (
-    <section className="py-24 bg-slate-50 dark:bg-[#080f1e] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection className="py-24 bg-slate-50 dark:bg-[#080f1e] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-7xl">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="pour-head flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">
               Real-World Evidence
@@ -122,33 +121,31 @@ export default function BuiltForOperations() {
 
         {/* Case Studies Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {caseStudies.map((cs, idx) => {
+          {caseStudies.map((cs) => {
             const Icon = cs.icon;
             return (
-              <motion.div
+              <div
                 key={cs.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className={`flex flex-col p-8 rounded-3xl bg-white dark:bg-[#0c1628] border border-slate-200 dark:border-slate-800 ${cs.borderHover} shadow-sm hover:shadow-xl dark:hover:shadow-2xl transition-all duration-200`}
+                className={`pour-item group flex flex-col p-8 rounded-3xl bg-white dark:bg-[#0c1628] border border-slate-200 dark:border-slate-800 ${cs.borderHover} shadow-sm hover:shadow-xl dark:hover:shadow-2xl transition-all duration-200`}
               >
                 {/* Header */}
-                <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="flex items-start justify-between gap-4 mb-5">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center shrink-0">
                       <Icon className={`w-6 h-6 ${cs.accent}`} />
                     </div>
                     <div>
                       <span className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold block mb-0.5">
                         {cs.category}
                       </span>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                         {cs.title}
                       </h3>
                     </div>
                   </div>
                 </div>
+
+                <div className="flex flex-col flex-1">
 
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-6">
                   {cs.description}
@@ -178,8 +175,8 @@ export default function BuiltForOperations() {
                 <div className="grid grid-cols-3 gap-2 py-4 mb-6 border-y border-slate-100 dark:border-slate-800/80 text-center">
                   {cs.metrics.map((m, mIdx) => (
                     <div key={mIdx}>
-                      <div className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white font-geist">
-                        {m.value}
+                      <div className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white font-geist tabular-nums">
+                        <ScrollMetric value={m.value} />
                       </div>
                       <div className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
                         {m.label}
@@ -210,12 +207,13 @@ export default function BuiltForOperations() {
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
-              </motion.div>
+                </div>
+              </div>
             );
           })}
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 }

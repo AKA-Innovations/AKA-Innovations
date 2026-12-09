@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Activity, CheckCircle2, Loader2, HeartPulse, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Loader2, HeartPulse, ArrowRight } from 'lucide-react';
+import { PourSection } from '@/components/ui/PourSection';
 
 const clinicalScenarios = [
   {
@@ -61,10 +62,10 @@ export const LiveTriage = () => {
   };
 
   return (
-    <section id="live-triage" className="py-24 bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection id="live-triage" className="py-24 bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
-        <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="pour-head max-w-3xl mx-auto text-center mb-12">
           <span className="font-doctor text-2xl text-cyan-600 dark:text-cyan-300 block mb-2 font-bold -rotate-1">
             🩺 Test live clinical tele-triage routing!
           </span>
@@ -76,7 +77,7 @@ export const LiveTriage = () => {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden transition-colors duration-300">
+        <div className="pour-item max-w-4xl mx-auto rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden transition-colors duration-300">
           {/* Bar Header */}
           <div className="px-6 py-4 bg-slate-100 dark:bg-[#050811] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900 dark:text-white">
@@ -155,6 +156,6 @@ export const LiveTriage = () => {
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 };

@@ -1,7 +1,9 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { Cloud } from 'lucide-react';
+import { pourSectionReveal, useGsapContext } from '@/lib/gsap';
+import { ScrollMetric } from '@/components/ui/ScrollMetric';
 
 const stats = [
   { value: '99.99%', label: 'Platform Uptime SLA', sub: 'Single-tenant isolated cloud vault' },
@@ -11,27 +13,34 @@ const stats = [
 ];
 
 export const TrustSection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGsapContext(
+    () => {
+      if (!sectionRef.current) return;
+      pourSectionReveal(sectionRef.current);
+    },
+    sectionRef,
+    []
+  );
+
   return (
-    <section className="py-24 bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <section ref={sectionRef} className="py-24 bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
         {/* Stat Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
-          {stats.map((st, idx) => (
-            <motion.div
+          {stats.map((st) => (
+            <div
               key={st.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.23, 1, 0.32, 1] }}
-              className="p-6 rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 shadow-sm"
+              className="pour-item p-6 rounded-2xl bg-slate-50 dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 shadow-sm"
             >
-              <div className="text-3xl sm:text-4xl font-extrabold text-cyan-600 dark:text-cyan-400 font-jakarta mb-2">
-                {st.value}
+              <div className="text-3xl sm:text-4xl font-extrabold text-cyan-600 dark:text-cyan-400 font-jakarta mb-2 tabular-nums">
+                <ScrollMetric value={st.value} />
               </div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1">{st.label}</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-normal">{st.sub}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -41,12 +50,11 @@ export const TrustSection = () => {
             ✨ Native HL7, FHIR, and Enterprise Cloud Integration Standards
           </span>
 
-          <div className="flex flex-wrap justify-center items-center gap-10 lg:gap-16 opacity-60 dark:opacity-70 grayscale hover:grayscale-0 transition-all duration-300">
-            <img
-              src="https://cdn.simpleicons.org/amazonwebservices/000000"
-              alt="AWS Healthcare Cloud"
-              className="h-7 w-auto hover:opacity-100 transition-opacity dark:invert"
-            />
+          <div className="flex flex-wrap justify-center items-center gap-10 lg:gap-16 opacity-70 dark:opacity-80 transition-all duration-300">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-100">
+              <Cloud className="w-5 h-5" />
+              AWS Cloud
+            </span>
             <img
               src="https://cdn.simpleicons.org/postgresql/000000"
               alt="PostgreSQL Encrypted Database"

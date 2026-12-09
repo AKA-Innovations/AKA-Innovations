@@ -4,6 +4,11 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import Link from 'next/link';
 import { Stethoscope, ShieldCheck, Activity, Cpu, ArrowRight, HeartPulse, CheckCircle2 } from 'lucide-react';
+import { PourSection } from '@/components/ui/PourSection';
+import { VectorGraphic } from '@/components/graphics/InteractiveVectors';
+import { getSetting } from '@/lib/cms';
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Healthcare Software Development & Medical Apps | AKA Innovations',
@@ -28,7 +33,8 @@ export const metadata: Metadata = {
   }
 };
 
-export default function HealthcareSoftwarePage() {
+export default async function HealthcareSoftwarePage() {
+  const pageContent = await getSetting('healthcareServicesPage');
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -79,37 +85,49 @@ export default function HealthcareSoftwarePage() {
       <Header />
 
       {/* Hero Section */}
-      <section className="pt-36 pb-20 px-6 max-w-7xl mx-auto text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
-          <Stethoscope className="w-4 h-4" /> Healthcare & Medical Tech Engineering
-        </div>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-          Custom <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400">Medical Apps & Healthcare</span> Software
-        </h1>
-        <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed">
-          We engineer HIPAA-compliant digital health applications, AI-assisted diagnostic tools, telemedicine platforms, and seamless EMR/EHR integrations that scale securely.
-        </p>
+      <PourSection className="pt-36 pb-20 px-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="pour-head lg:col-span-6 text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
+              <Stethoscope className="w-4 h-4" /> {pageContent.heroBadge || 'Healthcare & Medical Tech Engineering'}
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.08]">
+              {pageContent.heroTitle || (
+                <>
+                  Custom <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400">Medical Apps &amp; Healthcare</span> Software
+                </>
+              )}
+            </h1>
+            <p className="text-lg text-slate-400 mb-10 leading-relaxed">
+              {pageContent.heroSubtitle || 'We engineer HIPAA-compliant digital health applications, AI-assisted diagnostic tools, telemedicine platforms, and seamless EMR/EHR integrations that scale securely.'}
+            </p>
 
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link
-            href="/contact"
-            className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all flex items-center gap-2"
-          >
-            Consult Healthcare Engineers <ArrowRight className="w-5 h-5" />
-          </Link>
-          <Link
-            href="/services"
-            className="px-8 py-4 bg-slate-900 border border-slate-800 text-slate-300 font-semibold rounded-xl hover:bg-slate-850 transition-all"
-          >
-            Explore All Engineering Services
-          </Link>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all flex items-center gap-2"
+              >
+                {pageContent.primaryCtaText || 'Consult Healthcare Engineers'} <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link
+                href="/services"
+                className="px-8 py-4 bg-slate-900 border border-slate-800 text-slate-300 font-semibold rounded-xl hover:bg-slate-800 transition-all"
+              >
+                {pageContent.secondaryCtaText || 'Explore All Engineering Services'}
+              </Link>
+            </div>
+          </div>
+
+          <div className="pour-media lg:col-span-6 flex justify-center">
+            <VectorGraphic graphicKey={pageContent.heroVector} className="w-full max-w-[460px]" />
+          </div>
         </div>
-      </section>
+      </PourSection>
 
       {/* Core Capabilities */}
-      <section className="py-16 px-6 max-w-7xl mx-auto">
+      <PourSection className="py-16 px-6 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all">
+          <div className="pour-item p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all">
             <ShieldCheck className="w-10 h-10 text-cyan-400 mb-6" />
             <h3 className="text-xl font-bold text-white mb-3">HIPAA & Regulatory Compliance</h3>
             <p className="text-slate-400 text-sm leading-relaxed">
@@ -117,7 +135,7 @@ export default function HealthcareSoftwarePage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-teal-500/40 transition-all">
+          <div className="pour-item p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-teal-500/40 transition-all">
             <Activity className="w-10 h-10 text-teal-400 mb-6" />
             <h3 className="text-xl font-bold text-white mb-3">Telemedicine & Virtual Care</h3>
             <p className="text-slate-400 text-sm leading-relaxed">
@@ -125,7 +143,7 @@ export default function HealthcareSoftwarePage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all">
+          <div className="pour-item p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all">
             <Cpu className="w-10 h-10 text-emerald-400 mb-6" />
             <h3 className="text-xl font-bold text-white mb-3">AI Diagnostic Infrastructure</h3>
             <p className="text-slate-400 text-sm leading-relaxed">
@@ -133,11 +151,11 @@ export default function HealthcareSoftwarePage() {
             </p>
           </div>
         </div>
-      </section>
+      </PourSection>
 
       {/* Feature Highlights Grid */}
-      <section className="py-16 px-6 max-w-7xl mx-auto bg-slate-900/30 rounded-3xl border border-slate-850">
-        <div className="max-w-3xl mb-12">
+      <PourSection className="py-16 px-6 max-w-7xl mx-auto bg-slate-900/30 rounded-3xl border border-slate-800">
+        <div className="pour-head max-w-3xl mb-12">
           <h2 className="text-3xl font-bold text-white mb-4">Why Global Healthcare Providers Partner with AKA Innovations</h2>
           <p className="text-slate-400">Transforming medical workflows into reliable, scalable digital products.</p>
         </div>
@@ -151,21 +169,23 @@ export default function HealthcareSoftwarePage() {
             'Multi-tenant Hospital & Clinic Operating Systems',
             'Secure Cloud Migration for Health Networks'
           ].map((item, idx) => (
-            <div key={idx} className="flex items-start gap-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+            <div key={idx} className="pour-item flex items-start gap-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800">
               <CheckCircle2 className="w-6 h-6 text-teal-400 shrink-0 mt-0.5" />
               <span className="text-slate-200 font-medium">{item}</span>
             </div>
           ))}
         </div>
-      </section>
+      </PourSection>
 
       {/* CTA */}
-      <section className="py-20 px-6 text-center">
-        <div className="max-w-4xl mx-auto p-12 rounded-3xl bg-gradient-to-b from-cyan-950/40 to-slate-900 border border-cyan-500/30">
+      <PourSection className="py-20 px-6 text-center">
+        <div className="pour-head max-w-4xl mx-auto p-12 rounded-3xl bg-gradient-to-b from-cyan-950/40 to-slate-900 border border-cyan-500/30">
           <HeartPulse className="w-12 h-12 text-cyan-400 mx-auto mb-6" />
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Build Your Medical App or Healthcare SaaS?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            {pageContent.ctaTitle || 'Ready to Build Your Medical App or Healthcare SaaS?'}
+          </h2>
           <p className="text-slate-400 mb-8 max-w-2xl mx-auto">
-            Book an engineering strategy call to evaluate technical requirements, security compliance, and AI integration possibilities.
+            {pageContent.ctaSubtitle || 'Book an engineering strategy call to evaluate technical requirements, security compliance, and AI integration possibilities.'}
           </p>
           <Link
             href="/contact"
@@ -174,7 +194,7 @@ export default function HealthcareSoftwarePage() {
             Start Medical Project Consultation <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
-      </section>
+      </PourSection>
 
       <Footer />
     </main>

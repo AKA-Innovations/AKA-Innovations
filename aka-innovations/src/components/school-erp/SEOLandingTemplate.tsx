@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, ShieldCheck, CheckCircle, Clock, Terminal, BookOpen } from 'lucide-react';
 import Link from 'next/link';
@@ -11,6 +11,9 @@ import AgentSimulations from './AgentSimulations';
 import SecurityGovernance from './SecurityGovernance';
 import FAQSection from './FAQSection';
 import { useTheme } from 'next-themes';
+import { PourSection } from '@/components/ui/PourSection';
+
+const emptySubscribe = () => () => {};
 
 interface FAQItem {
   q: string;
@@ -39,7 +42,8 @@ export interface SEOPageConfig {
 export default function SEOLandingTemplate({ config }: { config: SEOPageConfig }) {
   const [consoleMode, setConsoleMode] = useState<'traditional' | 'agentic'>('agentic');
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const isDark = mounted && resolvedTheme === 'dark';
 
   return (
     <main className="min-h-screen bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 font-geist selection:bg-amber-400/20 selection:text-amber-600 transition-colors duration-300">
@@ -180,7 +184,7 @@ export default function SEOLandingTemplate({ config }: { config: SEOPageConfig }
                         <Sparkles className="w-4 h-4 text-amber-500" /> Actionable AI Agent Active
                       </h4>
                       <div className="bg-slate-50 dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800/60 rounded-xl p-4 font-mono text-xs text-slate-600 dark:text-slate-300">
-                        <p className="text-slate-400 dark:text-slate-500 mb-2">// Natural language instructions</p>
+                        <p className="text-slate-400 dark:text-slate-500 mb-2">{'// Natural language instructions'}</p>
                         <p className="text-slate-800 dark:text-white font-medium mb-1.5 flex items-center gap-2">
                           <span className="text-amber-500 dark:text-amber-400">&gt;</span> &quot;Query status of current school operations.&quot;
                         </p>
@@ -245,10 +249,10 @@ export default function SEOLandingTemplate({ config }: { config: SEOPageConfig }
       <SecurityGovernance />
 
       {/* Educational SEO Article Content */}
-      <section className="py-24 bg-slate-50 dark:bg-[#0e1424] border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+      <PourSection className="py-24 bg-slate-50 dark:bg-[#0e1424] border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <div className="container mx-auto px-6 lg:px-12 max-w-5xl">
 
-          <div className="mb-16">
+          <div className="pour-head mb-16">
             <span className="font-caveat text-2xl text-amber-600 dark:text-amber-300 block mb-3 font-bold -rotate-1">
               📚 Deep-dive guide!
             </span>
@@ -260,13 +264,9 @@ export default function SEOLandingTemplate({ config }: { config: SEOPageConfig }
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {config.articleSections.map((sec, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.23, 1, 0.32, 1] }}
-                className="bg-white dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 lg:p-8 space-y-4 hover:border-amber-400/40 transition-colors duration-200 shadow-sm dark:shadow-none"
+                className="pour-item bg-white dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 lg:p-8 space-y-4 hover:border-amber-400/40 transition-colors duration-200 shadow-sm dark:shadow-none"
               >
                 <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-400/10 text-amber-700 dark:text-amber-400 flex items-center justify-center font-bold mb-4">
                   <BookOpen className="w-5 h-5" />
@@ -275,18 +275,18 @@ export default function SEOLandingTemplate({ config }: { config: SEOPageConfig }
                 {sec.paragraphs.map((p, pIdx) => (
                   <p key={pIdx} className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{p}</p>
                 ))}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
-      </section>
+      </PourSection>
 
       {/* FAQs */}
       <FAQSection />
 
       {/* Final CTA — matches FinalCTA.tsx from /school-erp */}
-      <section className="py-28 bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 text-center transition-colors duration-300">
-        <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
+      <PourSection className="py-28 bg-white dark:bg-[#090d16] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 text-center transition-colors duration-300">
+        <div className="pour-head container mx-auto px-4 lg:px-8 max-w-3xl">
 
           <span className="font-caveat text-3xl text-amber-600 dark:text-amber-300 block mb-3 rotate-[-1deg] font-bold">
             🚀 Upgrade your school management today!
@@ -327,7 +327,7 @@ export default function SEOLandingTemplate({ config }: { config: SEOPageConfig }
             <span>100% RBAC Access Control</span>
           </div>
         </div>
-      </section>
+      </PourSection>
 
       <Footer />
     </main>

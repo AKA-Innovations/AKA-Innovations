@@ -8,7 +8,7 @@ const crud = makeCrud({
   model: "fAQ",
   schema: faqSchema,
   adminPath: "/admin/faqs",
-  publicPaths: ["/"],
+  publicPaths: ["/", "/services", "/school-erp"],
   label: "FAQ",
 });
 

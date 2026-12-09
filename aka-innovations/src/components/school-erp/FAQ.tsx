@@ -3,8 +3,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
+import { PourSection } from '@/components/ui/PourSection';
 
-const faqs = [
+export interface SchoolErpFaqRecord {
+  id?: string;
+  question: string;
+  answer: string;
+  category?: { slug?: string | null } | null;
+}
+
+export interface SchoolErpFaqContent {
+  faqKicker?: string;
+  faqTitle?: string;
+  faqSubtitle?: string;
+}
+
+const DEFAULT_FAQS = [
   {
     q: "Does AKA Agentic AI replace school administrative staff?",
     a: "No. The AI agent acts as an execution assistant for existing staff. It automates repetitive data entry, log updates, and notification routing while leaving human staff in full control of approvals and sensitive decisions."
@@ -27,26 +41,40 @@ const faqs = [
   }
 ];
 
-export default function FAQ() {
+export default function FAQ({
+  faqs: cmsFaqs,
+  content,
+}: {
+  faqs?: SchoolErpFaqRecord[];
+  content?: SchoolErpFaqContent;
+}) {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+
+  const matchedCms = (cmsFaqs ?? []).filter(
+    (f) => f.category?.slug && (f.category.slug.includes("erp") || f.category.slug.includes("school")),
+  );
+  const faqs =
+    matchedCms.length > 0
+      ? matchedCms.map((f) => ({ q: f.question, a: f.answer }))
+      : DEFAULT_FAQS;
 
   const toggle = (idx: number) => {
     setOpenIdx(openIdx === idx ? null : idx);
   };
 
   return (
-    <section className="py-24 bg-slate-50 dark:bg-[#0e1424] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection className="py-24 bg-slate-50 dark:bg-[#0e1424] text-slate-900 dark:text-slate-100 font-geist border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-3xl">
         
-        <div className="mb-12">
+        <div className="pour-head mb-12">
           <span className="font-caveat text-2xl text-amber-600 dark:text-amber-300 block mb-1 font-bold">
-            ❓ Got questions? We have answers!
+            {content?.faqKicker || '❓ Got questions? We have answers!'}
           </span>
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3 font-finger-paint">
-            Frequently Asked Questions
+            {content?.faqTitle || 'Frequently Asked Questions'}
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 font-normal">
-            Everything you need to know about architecture, data isolation, and deployment.
+            {content?.faqSubtitle || 'Everything you need to know about architecture, data isolation, and deployment.'}
           </p>
         </div>
 
@@ -57,7 +85,7 @@ export default function FAQ() {
             return (
               <div
                 key={idx}
-                className="rounded-xl bg-white dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm transition-colors duration-300"
+                className="pour-item rounded-xl bg-white dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm transition-colors duration-300"
               >
                 <button
                   onClick={() => toggle(idx)}
@@ -91,6 +119,6 @@ export default function FAQ() {
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 }

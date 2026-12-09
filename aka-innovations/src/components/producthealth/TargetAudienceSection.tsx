@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { PourSection } from '@/components/ui/PourSection';
 
 const stakeholders = [
   {
@@ -30,33 +30,35 @@ const stakeholders = [
   }
 ];
 
-export const TargetAudienceSection = () => {
+export interface ProductHealthAudienceContent {
+  audienceKicker?: string;
+  audienceTitle?: string;
+  audienceSubtitle?: string;
+}
+
+export const TargetAudienceSection = ({ content }: { content?: ProductHealthAudienceContent }) => {
   return (
-    <section className="py-24 bg-slate-50 dark:bg-[#0c1424] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <PourSection className="py-24 bg-slate-50 dark:bg-[#0c1424] text-slate-900 dark:text-slate-100 font-jakarta border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8">
         
-        <div className="max-w-3xl mb-16">
+        <div className="pour-head max-w-3xl mb-16">
           <span className="font-doctor text-2xl text-cyan-600 dark:text-cyan-300 block mb-2 font-bold -rotate-1">
-            🩺 Tailored for every healthcare stakeholder...
+            {content?.audienceKicker || '🩺 Tailored for every healthcare stakeholder...'}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-            Unified Care Delivery Across Stakeholders
+            {content?.audienceTitle || 'Unified Care Delivery Across Stakeholders'}
           </h2>
-          <p className="text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            Health-Connect connects patients, clinicians, clinic administrators, and enterprise health networks into a single clinical loop.
+          <p className="text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-2xl">
+            {content?.audienceSubtitle || 'Health-Connect connects patients, clinicians, clinic administrators, and enterprise health networks into a single clinical loop.'}
           </p>
         </div>
 
         {/* 4 Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {stakeholders.map((st, idx) => (
-            <motion.div
+          {stakeholders.map((st) => (
+            <div
               key={st.role}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.23, 1, 0.32, 1] }}
-              className="p-6 rounded-2xl bg-white dark:bg-[#07111f] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between"
+              className="pour-item p-6 rounded-2xl bg-white dark:bg-[#07111f] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between"
             >
               <div>
                 <span className="font-doctor text-xl text-cyan-600 dark:text-cyan-400 block mb-1 font-bold">{st.focus}</span>
@@ -69,11 +71,11 @@ export const TargetAudienceSection = () => {
                   &quot;{st.doctorNote}&quot;
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
       </div>
-    </section>
+    </PourSection>
   );
 };
