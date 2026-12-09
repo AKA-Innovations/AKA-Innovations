@@ -307,50 +307,62 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
         </motion.div>
       </div>
 
-      {/* Bottom Architectural Pillar Strip with Subtle 3D Hover Depth */}
+      {/* Bottom Architectural Pillar Strip with Interactive 3D Hover Tilt */}
       <motion.div
         ref={pillarsRef}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full max-w-6xl mx-auto pt-8 border-t border-slate-200/80 dark:border-white/10 will-change-transform"
+        style={{ perspective: "1000px" }}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {PORTFOLIO_PILLARS.map((item, idx) => {
             const active = hoveredIdx === idx;
             return (
-              <Link
+              <motion.div
                 key={item.index}
-                href={item.href}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                className="group relative pt-3 pb-3 px-2 rounded-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white/50 dark:hover:bg-white/[0.03]"
+                whileHover={{
+                  y: -6,
+                  rotateX: 6,
+                  rotateY: idx < 2 ? 4 : -4,
+                  scale: 1.02,
+                }}
+                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                style={{ transformStyle: "preserve-3d" }}
               >
-                {/* Top animated accent rule */}
-                <span
-                  aria-hidden="true"
-                  className={`block h-[2px] w-full mb-3 rounded-full transition-all duration-300 ${
-                    active
-                      ? "bg-gradient-to-r from-[#374af2] to-cyan-500"
-                      : "bg-slate-200 dark:bg-white/10"
-                  }`}
-                />
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-mono text-[10px] tracking-widest text-slate-400 dark:text-slate-500">
-                    {item.index}
-                  </span>
-                  <ArrowUpRight
-                    className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                <Link
+                  href={item.href}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  className="group relative block pt-3 pb-3.5 px-3 rounded-2xl border border-transparent hover:border-slate-200/80 dark:hover:border-white/15 hover:bg-white/75 dark:hover:bg-white/[0.04] hover:shadow-lg transition-all duration-300"
+                >
+                  {/* Top animated accent rule */}
+                  <span
                     aria-hidden="true"
+                    className={`block h-[2px] w-full mb-3 rounded-full transition-all duration-300 ${
+                      active
+                        ? "bg-gradient-to-r from-[#374af2] to-cyan-500"
+                        : "bg-slate-200 dark:bg-white/10"
+                    }`}
                   />
-                </div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
-                  {item.title}
-                </div>
-                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {item.detail}
-                </div>
-              </Link>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="font-mono text-[10px] tracking-widest text-slate-400 dark:text-slate-500">
+                      {item.index}
+                    </span>
+                    <ArrowUpRight
+                      className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+                    {item.title}
+                  </div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    {item.detail}
+                  </div>
+                </Link>
+              </motion.div>
             );
           })}
         </div>

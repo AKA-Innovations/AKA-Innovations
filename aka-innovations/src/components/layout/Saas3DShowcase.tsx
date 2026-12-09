@@ -108,6 +108,8 @@ const WORKSPACE_TABS: WorkspaceTab[] = [
 
 export function Saas3DShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
+  const pourCurtainRef = useRef<HTMLDivElement>(null);
+  const pourWaveRef = useRef<SVGSVGElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const floatLeftRef = useRef<HTMLDivElement>(null);
   const floatRightRef = useRef<HTMLDivElement>(null);
@@ -118,35 +120,75 @@ export function Saas3DShowcase() {
     WORKSPACE_TABS.find((t) => t.id === activeId) ?? WORKSPACE_TABS[0];
   const ActiveIcon = activeTab.icon;
 
-  // Scroll-scrubbed 3D perspective entrance (Linear / Vercel style 3D SaaS scroll)
+  // GSAP "Bucket Fill / Pour-Up" scroll reveal + 3D perspective stage scrub
   useGsapContext(
     ({ gsap, reduced }) => {
-      if (reduced || !stageRef.current) return;
+      if (reduced || !sectionRef.current) return;
 
-      gsap.fromTo(
-        stageRef.current,
-        {
-          rotateX: 16,
-          scale: 0.92,
-          y: 44,
-          opacity: 0.85,
-          transformPerspective: 1400,
-          transformOrigin: "center top",
-        },
-        {
-          rotateX: 0,
-          scale: 1,
-          y: 0,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 88%",
-            end: "top 28%",
-            scrub: 0.6,
+      // 1. Liquid rises from the bottom of the screen like water filling a bucket
+      if (pourCurtainRef.current) {
+        gsap.fromTo(
+          pourCurtainRef.current,
+          { clipPath: "inset(92% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 95%",
+              end: "top 25%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      // 2. Animated liquid meniscus wave cresting at the rising edge
+      if (pourWaveRef.current) {
+        gsap.fromTo(
+          pourWaveRef.current,
+          { yPercent: 120, opacity: 0.95 },
+          {
+            yPercent: -100,
+            opacity: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 95%",
+              end: "top 25%",
+              scrub: 0.55,
+            },
+          }
+        );
+      }
+
+      // 3. 3D SaaS workspace tilts from angled perspective into flat focus
+      if (stageRef.current) {
+        gsap.fromTo(
+          stageRef.current,
+          {
+            rotateX: 18,
+            scale: 0.9,
+            y: 48,
+            opacity: 0.85,
+            transformPerspective: 1400,
+            transformOrigin: "center top",
           },
-        }
-      );
+          {
+            rotateX: 0,
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 88%",
+              end: "top 22%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
 
       if (floatLeftRef.current) {
         gsap.fromTo(
@@ -205,8 +247,34 @@ export function Saas3DShowcase() {
     <section
       ref={sectionRef}
       aria-labelledby="saas-3d-heading"
-      className="relative py-20 sm:py-24 px-4 lg:px-8 overflow-hidden font-geist"
+      className="relative overflow-hidden font-geist"
     >
+      {/* Rising Liquid Meniscus Wave Crest */}
+      <svg
+        ref={pourWaveRef}
+        aria-hidden="true"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute top-0 left-0 w-full h-24 z-30"
+      >
+        <path
+          d="M0,70 C240,15 480,115 720,55 C960,0 1200,95 1440,45 L1440,120 L0,120 Z"
+          fill="url(#bucket-pour-wave)"
+        />
+        <defs>
+          <linearGradient id="bucket-pour-wave" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#374af2" stopOpacity="0.28" />
+            <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#7861b5" stopOpacity="0.28" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      {/* Pour-Up Rising Screen Container */}
+      <div
+        ref={pourCurtainRef}
+        className="relative py-20 sm:py-24 px-4 lg:px-8 bg-white/75 dark:bg-[#080c17]/90 border-t border-slate-200/80 dark:border-white/10"
+      >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -393,6 +461,7 @@ export function Saas3DShowcase() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
