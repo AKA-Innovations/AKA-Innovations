@@ -16,8 +16,8 @@ const vectorEnum = z.enum(VECTOR_GRAPHIC_KEYS);
 export const settingsSchemas = {
   general: z.object({
     agencyName: z.string().trim().min(1).max(120).default("AKA Innovations"),
-    tagline: text.default("Software products and engineering for real-world operations."),
-    description: z.string().trim().max(600).optional().default("Software products and engineering for schools and growing businesses—from school management platforms to custom web, mobile, and automation systems."),
+    tagline: text.default("Custom Software Engineering & Digital Products."),
+    description: z.string().trim().max(600).optional().default("AKA Innovations is a software engineering company building custom web, mobile, and AI-enabled systems—alongside standalone products like School OS, Farm Mitra, and Health Connect."),
     logo: url.default("/logo.svg"),
     favicon: url.default("/icon.svg"),
   }),
@@ -45,12 +45,12 @@ export const settingsSchemas = {
     copyright: text,
   }),
   hero: z.object({
-    headline: z.string().trim().max(200).optional().default("We build software that keeps essential operations moving."),
-    supportingText: z.string().trim().max(400).optional().default("AKA Innovations designs and engineers digital products for schools and growing businesses—from school management platforms to custom web, mobile, and automation systems. Work directly with the people building your product."),
+    headline: z.string().trim().max(200).optional().default("We design and engineer software products and custom systems."),
+    supportingText: z.string().trim().max(400).optional().default("AKA Innovations partners with businesses and organizations to build web platforms, mobile apps, and AI-enabled workflows—alongside standalone products like School OS, Farm Mitra, and Health Connect."),
     primaryCtaText: text.default("Discuss a project"),
     primaryCtaUrl: text.default("/contact?subject=Custom+Software+Project"),
-    secondaryCtaText: text.default("Explore School ERP"),
-    secondaryCtaUrl: text.default("/school-erp"),
+    secondaryCtaText: text.default("View Our Products"),
+    secondaryCtaUrl: text.default("/products"),
   }),
   seo: z.object({
     siteTitle: z.string().trim().max(160).optional().default(""),

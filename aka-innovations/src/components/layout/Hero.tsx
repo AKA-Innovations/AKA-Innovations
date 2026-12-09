@@ -190,9 +190,9 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
                 settings.headline
               ) : (
                 <>
-                  We build software that keeps
+                  We design and engineer
                   <span className="bg-gradient-to-r from-[#374af2] via-[#7861b5] to-[#f28686] bg-clip-text text-transparent block mt-2">
-                    essential operations moving.
+                    software products and custom systems.
                   </span>
                 </>
               )}
@@ -207,7 +207,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
               className="relative z-10 text-sm sm:text-base md:text-lg lg:text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed font-light"
             >
               {settings?.supportingText ||
-                "AKA Innovations designs and engineers digital products for schools and growing businesses—from school management platforms to custom web, mobile, and automation systems. Work directly with the people building your product."}
+                "AKA Innovations partners with businesses and organizations to build web platforms, mobile apps, and AI-enabled workflows—alongside standalone products like School OS, Farm Mitra, and Health Connect."}
             </motion.p>
           </motion.div>
 
@@ -235,7 +235,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
             </Link>
 
             <Link
-              href={settings?.secondaryCtaUrl || "/school-erp"}
+              href={settings?.secondaryCtaUrl || "/products"}
               className="
                 w-full sm:w-auto flex justify-center items-center gap-2
                 px-8 py-3.5 rounded-full
@@ -246,7 +246,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
                 hover:-translate-y-[1px] active:scale-[0.98]
               "
             >
-              {settings?.secondaryCtaText || "Explore School ERP"}
+              {settings?.secondaryCtaText || "View Our Products"}
               <Play className="w-4 h-4 fill-current" />
             </Link>
           </motion.div>

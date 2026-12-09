@@ -108,11 +108,14 @@ export function FarmInteractivePlayground() {
         <div className="pour-head flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5" /> Interactive Live Sandbox
+              <Sparkles className="w-3.5 h-3.5" /> Interactive Product Simulation
             </span>
             <h2 id="farm-playground-heading" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Test Bigha Billing, Hinglish Voice &amp; FIFO Math Live
+              Preview Bigha Billing, Hinglish Voice &amp; FIFO Math
             </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 max-w-2xl">
+              Browser-based simulation of Farm Mitra&apos;s Android ledger calculations. Download the APK above to run it offline on your device.
+            </p>
           </div>
 
           <div

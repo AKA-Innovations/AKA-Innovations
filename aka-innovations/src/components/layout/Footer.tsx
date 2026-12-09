@@ -90,64 +90,25 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Products (with Indented Sub-Links under School ERP) */}
+          {/* Column 3: Products */}
           <div>
             <h3 className="font-semibold text-sm text-slate-900 dark:text-white mb-4">Products</h3>
             <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
-
-              {/* Product 1: School ERP with Indented Sub-links */}
               <li>
-                <Link href="/school-erp" className="font-bold text-slate-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                  🎓 School ERP Ecosystem
+                <Link href="/products" className="font-semibold text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors block">
+                  All Products Overview
                 </Link>
+              </li>
 
-                {/* Indented Sub-links Tree */}
-                <ul className="pl-3.5 mt-2 border-l-2 border-slate-300 dark:border-slate-700 space-y-1.5 text-[11px]">
-                  <li>
-                    <Link href="/ai-school-erp" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • AI School ERP
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/agentic-school-erp" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • Agentic AI Engine
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/attendance-management" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • Attendance System
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/examination-management" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • Exam & Grading
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/school-fee-management" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • Fee & Financials
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/parent-app" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • Parent Mobile App
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/principal-dashboard" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • Principal Dashboard
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/school-management-system-india" className="hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
-                      • CBSE / ICSE India ERP
-                    </Link>
-                  </li>
-                </ul>
+              {/* Product 1: School Operating System */}
+              <li className="pt-1.5">
+                <Link href="/school-erp" className="font-bold text-slate-900 dark:text-white hover:text-amber-600 dark:hover:text-amber-400 transition-colors block">
+                  🎓 School Operating System
+                </Link>
               </li>
 
               {/* Product 2: Health-Connect */}
-              <li className="pt-2">
+              <li className="pt-1">
                 <Link href="/producthealth" className="font-bold text-blue-600 dark:text-blue-400 hover:underline transition-colors block">
                   🏥 Health-Connect App
                 </Link>

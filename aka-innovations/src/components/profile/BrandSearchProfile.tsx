@@ -185,10 +185,10 @@ export function BrandSearchProfile({
                   {general.agencyName || "AKA Innovations"}
                 </h1>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-1">
-                  {general.tagline || "Software products and engineering for real-world operations."}
+                  {general.tagline || "Custom Software Engineering & Digital Products."}
                 </p>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-xl leading-relaxed">
-                  We build and support software for schools and businesses, from school operations platforms to custom product engineering. Meet the team, explore our products, or talk with us about a project.
+                  We partner with organizations to engineer custom web, mobile, and AI-enabled systems—and publish standalone products including School OS, Farm Mitra, and Health Connect.
                 </p>
               </div>
             </div>
@@ -225,17 +225,17 @@ export function BrandSearchProfile({
           {/* Primary Actions */}
           <div className="pour-item mt-6 flex flex-wrap items-center gap-3">
             <Link
-              href="/school-erp"
+              href="/contact?subject=Custom+Software+Project"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity"
             >
-              Explore School ERP
+              Discuss a project
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/contact?subject=Custom+Software+Project"
+              href="/products"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors"
             >
-              Talk to the team
+              Explore our products
             </Link>
           </div>
 

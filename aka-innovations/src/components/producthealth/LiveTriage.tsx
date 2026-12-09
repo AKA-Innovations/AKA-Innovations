@@ -66,14 +66,14 @@ export const LiveTriage = () => {
       <div className="container mx-auto px-4 lg:px-8">
         
         <div className="pour-head max-w-3xl mx-auto text-center mb-12">
-          <span className="font-doctor text-2xl text-cyan-600 dark:text-cyan-300 block mb-2 font-bold -rotate-1">
-            🩺 Test live clinical tele-triage routing!
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3">
+            Interactive Workflow Simulation
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4">
-            Interactive Triage Simulator
+            Triage Routing Simulator
           </h2>
           <p className="text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
-            Click any clinical scenario below to see how Health-Connect PaaS parses patient telemetry, evaluates threshold rules, and routes alerts in real time.
+            Sample preset scenarios illustrating how Health Connect evaluates configurable threshold rules and routes alerts. Pilot deployments are tailored to clinical partner requirements.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export const LiveTriage = () => {
           <div className="px-6 py-4 bg-slate-100 dark:bg-[#050811] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-extrabold text-slate-900 dark:text-white">
               <HeartPulse className="w-4 h-4 text-cyan-500 animate-pulse" />
-              <span>Health-Connect Triage Console --live</span>
+              <span>Health Connect Triage Simulation (Sample Presets)</span>
             </div>
             <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-500/30">
               HL7 Interoperability Active

@@ -392,6 +392,27 @@ export function ContactClient() {
                                     </button>
                                 </div>
                             </div>
+
+                            {/* Post-submission expectations */}
+                            <div className="pt-4 border-t border-gray-200 dark:border-gray-700/60">
+                                <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">
+                                    What happens next
+                                </p>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-gray-600 dark:text-gray-300">
+                                    <div className="flex items-start gap-1.5">
+                                        <span className="font-bold text-gray-900 dark:text-white">1.</span>
+                                        <span>An engineer reviews your scope &amp; product context.</span>
+                                    </div>
+                                    <div className="flex items-start gap-1.5">
+                                        <span className="font-bold text-gray-900 dark:text-white">2.</span>
+                                        <span>Direct email reply within 1 business day.</span>
+                                    </div>
+                                    <div className="flex items-start gap-1.5">
+                                        <span className="font-bold text-gray-900 dark:text-white">3.</span>
+                                        <span>Optional 20-min technical walkthrough or demo.</span>
+                                    </div>
+                                </div>
+                            </div>
                         </form>
                     </div>
                 </div>
