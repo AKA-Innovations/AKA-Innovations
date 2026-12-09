@@ -176,6 +176,11 @@ const FARM_MITRA_PAGE_FIELDS: SettingsField[] = [
   { name: "ctaSubtitle", label: "Bottom CTA subtitle", type: "textarea" },
   { name: "ctaPrimaryText", label: "CTA primary button" },
   { name: "ctaPrimaryUrl", label: "CTA primary URL" },
+  { name: "apkUrl", label: "Android APK download URL" },
+  { name: "apkVersion", label: "Android APK version tag" },
+  { name: "apkSize", label: "Android APK size label" },
+  { name: "syncTitle", label: "Multi-device sync headline" },
+  { name: "syncSubtitle", label: "Multi-device sync subtitle", type: "textarea" },
 ];
 
 export default async function AdminPagesEditorPage() {

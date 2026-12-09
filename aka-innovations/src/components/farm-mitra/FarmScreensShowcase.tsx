@@ -386,13 +386,19 @@ export function FarmScreensShowcase() {
         <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-teal-700 dark:text-emerald-400">
           <Smartphone className="w-3.5 h-3.5" /> Interactive App View
         </span>
-        <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 text-[11px] font-semibold">
+        <div
+          role="tablist"
+          aria-label="App Preview Language"
+          className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-800 text-[11px] font-semibold"
+        >
           {(["hinglish", "hindi", "english"] as FarmLang[]).map((l) => (
             <button
               key={l}
               type="button"
+              role="tab"
+              aria-selected={lang === l}
               onClick={() => setLang(l)}
-              className={`px-2.5 py-1 rounded-md transition-colors ${
+              className={`px-2.5 py-1 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                 lang === l
                   ? "bg-[#0f766e] text-white shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -405,15 +411,17 @@ export function FarmScreensShowcase() {
       </div>
 
       {/* Screen Switch Pills */}
-      <div className="grid grid-cols-4 gap-1.5 mb-3">
+      <div role="tablist" aria-label="Farm Mitra App Screens" className="grid grid-cols-4 gap-1.5 mb-3">
         {FARM_SCREENS.map((scr) => {
           const active = activeScreen === scr.id;
           return (
             <button
               key={scr.id}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => setActiveScreen(scr.id)}
-              className={`py-1.5 px-1.5 rounded-lg text-[10px] font-bold border transition-all truncate ${
+              className={`py-1.5 px-1.5 rounded-lg text-[10px] font-bold border transition-all truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                 active
                   ? "bg-teal-50 dark:bg-emerald-950/60 border-teal-500 text-teal-800 dark:text-emerald-300"
                   : "bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-teal-300"
@@ -466,7 +474,7 @@ export function FarmScreensGallery({
             <IndianRupee className="w-3.5 h-3.5" />
             {badge || "Real Mobile & PWA Views"}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+          <h2 id="farm-screens-heading" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
             {title || "Designed for Sunny Fields & Zero-Typing Speed"}
           </h2>
           <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">

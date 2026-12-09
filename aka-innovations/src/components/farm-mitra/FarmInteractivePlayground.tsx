@@ -101,6 +101,7 @@ export function FarmInteractivePlayground() {
   return (
     <PourSection
       id="farm-playground"
+      aria-labelledby="farm-playground-heading"
       className="py-20 bg-white dark:bg-[#061311] text-slate-900 dark:text-slate-100 font-geist border-y border-slate-200 dark:border-emerald-950/60 transition-colors duration-300"
     >
       <div className="container mx-auto px-4 lg:px-8 max-w-6xl">
@@ -109,16 +110,22 @@ export function FarmInteractivePlayground() {
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-700 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
               <Sparkles className="w-3.5 h-3.5" /> Interactive Live Sandbox
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h2 id="farm-playground-heading" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Test Bigha Billing, Hinglish Voice &amp; FIFO Math Live
             </h2>
           </div>
 
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800 self-start">
+          <div
+            role="tablist"
+            aria-label="Interactive Simulator Modes"
+            className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-800 self-start"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={tab === "voice"}
               onClick={() => setTab("voice")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                 tab === "voice"
                   ? "bg-[#0f766e] text-white shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -128,8 +135,10 @@ export function FarmInteractivePlayground() {
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={tab === "fifo"}
               onClick={() => setTab("fifo")}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
                 tab === "fifo"
                   ? "bg-[#0f766e] text-white shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -309,6 +318,8 @@ export function FarmInteractivePlayground() {
                   </span>
                 </div>
                 <input
+                  id="farm-fifo-payment-range"
+                  aria-label="Simulated Cash or UPI Payment Amount"
                   type="range"
                   min="0"
                   max="3500"

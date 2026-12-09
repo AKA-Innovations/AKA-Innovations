@@ -230,6 +230,13 @@ export const settingsSchemas = {
     ),
     ctaPrimaryText: text.default("Request Farm Mitra Demo"),
     ctaPrimaryUrl: url.default("/contact?subject=Farm+Mitra+Demo"),
+    apkUrl: url.default("/downloads/FarmMitra-v1.5.0.apk"),
+    apkVersion: text.default("v1.5.0"),
+    apkSize: text.default("56 MB"),
+    syncTitle: text.default("Log In Anywhere. Multi-Device Cloud Sync Built In."),
+    syncSubtitle: longText.default(
+      "Record Bigha work offline on a field Android phone—automatically reconcile & sync live across your owner phone, tablet, and Web PWA using your 4-digit PIN.",
+    ),
   }),
 } as const;
 
