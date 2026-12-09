@@ -2,11 +2,11 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, Instagram, Linkedin } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GooglePreferredSourceButton } from "@/components/ui/GooglePreferredSourceButton";
+import { AkaLogo3D } from "@/components/layout/AkaLogo3D";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -73,11 +73,11 @@ export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
   const wineCurtainRef = useRef<HTMLDivElement>(null);
   const wineWaveRef = useRef<SVGSVGElement>(null);
-  const logo3dRef = useRef<HTMLDivElement>(null);
   const wordmarkRef = useRef<HTMLDivElement>(null);
+  const pointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const istTime = useIstClock();
 
-  // GSAP "Wine Pour-Down" scroll reveal + 3D perspective entrance
+  // GSAP "Wine Pour-Down" scroll reveal
   useEffect(() => {
     const root = footerRef.current;
     if (!root) return;
@@ -103,7 +103,7 @@ export function Footer() {
         },
       });
 
-      // 1. Wine curtain pours smoothly from top (0% visible) down to full (100%)
+      // 1. Liquid curtain pours smoothly from top down to bottom
       if (wineCurtainRef.current) {
         tl.fromTo(
           wineCurtainRef.current,
@@ -117,7 +117,7 @@ export function Footer() {
         );
       }
 
-      // 2. Liquid meniscus wave glides down with the pour and fades out at bottom
+      // 2. Liquid meniscus wave glides down with the pour
       if (wineWaveRef.current) {
         tl.fromTo(
           wineWaveRef.current,
@@ -132,7 +132,7 @@ export function Footer() {
         );
       }
 
-      // 3. Content blocks cascade downward like poured liquid settling in 3D space
+      // 3. Content blocks cascade downward into place
       const pourBlocks = root.querySelectorAll(".footer-pour-block");
       if (pourBlocks.length > 0) {
         tl.fromTo(
@@ -149,24 +149,12 @@ export function Footer() {
           0.18
         );
       }
-
-      // 4. Tinted 3D background logo gentle ambient float
-      if (logo3dRef.current) {
-        gsap.to(logo3dRef.current, {
-          y: -14,
-          rotateZ: 2,
-          duration: 6,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-      }
     }, root);
 
     return () => ctx.revert();
   }, []);
 
-  // Interactive 3D mouse-tilt for the tinted background logo & bottom scanline wordmark
+  // Pointer tracking for the 3D WebGL logo model and bottom scanline wordmark
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const root = footerRef.current;
     if (!root) return;
@@ -174,15 +162,8 @@ export function Footer() {
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
-    if (logo3dRef.current) {
-      gsap.to(logo3dRef.current, {
-        rotateY: nx * 18,
-        rotateX: -ny * 14,
-        x: nx * 24,
-        duration: 0.9,
-        ease: "power2.out",
-      });
-    }
+    pointerRef.current.x = nx;
+    pointerRef.current.y = ny;
 
     if (wordmarkRef.current) {
       gsap.to(wordmarkRef.current, {
@@ -195,15 +176,8 @@ export function Footer() {
   };
 
   const handleMouseLeave = () => {
-    if (logo3dRef.current) {
-      gsap.to(logo3dRef.current, {
-        rotateY: 0,
-        rotateX: 0,
-        x: 0,
-        duration: 1.1,
-        ease: "power3.out",
-      });
-    }
+    pointerRef.current.x = 0;
+    pointerRef.current.y = 0;
     if (wordmarkRef.current) {
       gsap.to(wordmarkRef.current, {
         rotateY: 0,
@@ -219,26 +193,21 @@ export function Footer() {
       ref={footerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[88vh] bg-[#04050a] text-slate-200 overflow-hidden font-geist border-t border-white/10 select-none"
+      className="relative w-full min-h-[88vh] bg-[#050608] text-slate-200 overflow-hidden font-geist border-t border-white/10 select-none"
       style={{ perspective: "1400px" }}
     >
-      {/* Liquid Wine Pour-Down Curtain Wrapper */}
+      {/* Liquid Wine Pour-Down Curtain Wrapper — Pure Neutral Dark Surface */}
       <div
         ref={wineCurtainRef}
-        className="relative w-full min-h-[88vh] flex flex-col justify-between bg-gradient-to-b from-[#070912] via-[#05060c] to-[#020307]"
+        className="relative w-full min-h-[88vh] flex flex-col justify-between bg-[#050608]"
       >
-        {/* Subtle Wine / Indigo-Violet Atmospheric Glow + Tinted 3D Logo Backdrop */}
+        {/* Architectural Hairline Grid + Real 3D Extruded AKA Logo Model */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden flex items-center justify-center"
         >
-          {/* Ambient tinted radial aura */}
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[75vw] h-[420px] rounded-full bg-gradient-to-b from-[#4f1d3f]/25 via-[#374af2]/15 to-transparent blur-[120px]" />
-          <div className="absolute bottom-0 right-1/4 w-[48vw] h-[360px] rounded-full bg-[#7861b5]/15 blur-[130px]" />
-
-          {/* Perspective architectural hairline grid (Thayon-inspired) */}
           <svg
-            className="absolute inset-0 w-full h-full opacity-[0.07]"
+            className="absolute inset-0 w-full h-full opacity-[0.05]"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
@@ -264,23 +233,14 @@ export function Footer() {
             <rect width="100%" height="100%" fill="url(#footer-arch-grid)" />
           </svg>
 
-          {/* Tinted 3D Floating Company Logo Watermark */}
-          <div
-            ref={logo3dRef}
-            className="relative w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] opacity-[0.08] will-change-transform"
-            style={{ transformStyle: "preserve-3d" }}
-          >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#374af2]/40 via-[#7861b5]/30 to-[#a8325a]/30 blur-3xl scale-110" />
-            <Image
-              src="/logo.svg"
-              alt=""
-              fill
-              className="object-contain drop-shadow-[0_25px_60px_rgba(120,97,181,0.45)] brightness-150 saturate-150"
-            />
-          </div>
+          {/* Real-time WebGL 3D Extruded AKA Monogram (transparent background, no glow blobs) */}
+          <AkaLogo3D
+            pointerRef={pointerRef}
+            className="w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] opacity-65"
+          />
         </div>
 
-        {/* Liquid Wine Meniscus Wave sweeping down during reveal */}
+        {/* Liquid Meniscus Wave sweeping down during reveal */}
         <svg
           ref={wineWaveRef}
           aria-hidden="true"
@@ -294,9 +254,9 @@ export function Footer() {
           />
           <defs>
             <linearGradient id="wine-pour-gradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#6b1d45" stopOpacity="0.55" />
-              <stop offset="50%" stopColor="#374af2" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#7861b5" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
+              <stop offset="50%" stopColor="#94a3b8" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.16" />
             </linearGradient>
           </defs>
         </svg>
@@ -306,7 +266,7 @@ export function Footer() {
           {/* Top Architectural Meta Bar */}
           <div className="footer-pour-block flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
             <div className="flex items-center gap-3">
-              <span className="inline-block w-2 h-2 rounded-full bg-gradient-to-r from-[#a8325a] to-[#374af2]" />
+              <span className="inline-block w-2 h-2 rounded-full bg-white/70" />
               <span>Let&apos;s build software that lasts.</span>
             </div>
             <div className="flex items-center gap-4">
@@ -324,7 +284,7 @@ export function Footer() {
             <div className="lg:col-span-8">
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05]">
                 Ready to build{" "}
-                <span className="block bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                <span className="block text-slate-300">
                   something bold?
                 </span>
               </h2>
@@ -358,7 +318,7 @@ export function Footer() {
               <div className="space-y-2 text-sm">
                 <a
                   href="mailto:admin@akainnovations.com"
-                  className="block font-medium text-white hover:text-cyan-400 transition-colors"
+                  className="block font-medium text-white hover:text-slate-300 transition-colors"
                 >
                   E. admin@akainnovations.com
                 </a>
@@ -489,7 +449,7 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Giant Interactive 3D Scanline Wordmark (TRIONN-inspired) */}
+            {/* Giant Interactive 3D Scanline Wordmark (Monochrome) */}
             <div
               ref={wordmarkRef}
               className="relative w-full overflow-hidden pt-2 will-change-transform"
@@ -518,17 +478,6 @@ export function Footer() {
                       strokeWidth="1.8"
                     />
                   </pattern>
-                  <linearGradient
-                    id="aka-wordmark-tint"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop offset="0%" stopColor="rgba(168,50,90,0.45)" />
-                    <stop offset="50%" stopColor="rgba(255,255,255,0.35)" />
-                    <stop offset="100%" stopColor="rgba(55,74,242,0.45)" />
-                  </linearGradient>
                   <mask id="aka-wordmark-mask">
                     <text
                       x="50%"
@@ -545,12 +494,11 @@ export function Footer() {
                   </mask>
                 </defs>
 
-                {/* Base subtle tinted fill */}
+                {/* Base subtle monochrome fill */}
                 <rect
                   width="1200"
                   height="175"
-                  fill="url(#aka-wordmark-tint)"
-                  opacity="0.35"
+                  fill="rgba(255,255,255,0.08)"
                   mask="url(#aka-wordmark-mask)"
                 />
                 {/* Crisp horizontal scanlines */}
