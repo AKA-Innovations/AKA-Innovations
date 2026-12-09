@@ -15,6 +15,7 @@ import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PourSection } from "@/components/ui/PourSection";
+import { LiquidPourSection } from "@/components/ui/LiquidPourSection";
 import {
   CmsWebArchitectureVector,
   ClinicalTelemetryVector,
@@ -155,39 +156,44 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
   const headingWords = (content?.heroHeading || "Software Built for Real Operations").split(" ");
 
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC] dark:bg-[#0a0a0a] overflow-hidden transition-colors duration-500">
+    <div className="relative min-h-screen bg-[#F8FAFC] dark:bg-[#0a0a0a] overflow-x-clip transition-colors duration-500">
       <Header />
-      <div className="absolute inset-0 opacity-40">
+      <div className="absolute inset-0 opacity-40 pointer-events-none">
         <AmbientBackground />
       </div>
 
-      <section className="relative pt-32 pb-14 px-6 sm:px-12 max-w-7xl mx-auto z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md mb-8 shadow-sm"
-        >
-          <LayoutDashboard className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-          <span className="text-slate-600 dark:text-slate-300 text-sm font-medium tracking-wide">
-            {content?.heroBadge || "Product Directory"}
-          </span>
-        </motion.div>
-
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 dark:text-white mb-5 tracking-tight leading-tight flex flex-wrap justify-center gap-x-3">
-          {headingWords.map((word, wIdx) => (
-            <span key={wIdx} className="inline-block py-0.5">
-              {word}
+      <div className="sticky top-0 z-0 pb-12">
+        <section className="relative pt-32 pb-14 px-6 sm:px-12 max-w-7xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md mb-8 shadow-sm"
+          >
+            <LayoutDashboard className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+            <span className="text-slate-600 dark:text-slate-300 text-sm font-medium tracking-wide">
+              {content?.heroBadge || "Product Directory"}
             </span>
-          ))}
-        </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-          Flagship School ERP leads our suite today, supported by specialized products for rural agri-services and digital care workflows. All specs and capabilities are shown directly below.
-        </p>
-      </section>
+          </motion.div>
 
-      {/* Always-Readable Product Cards (No Hover Required) */}
-      <PourSection className="relative px-6 sm:px-12 pb-20 max-w-7xl mx-auto z-10">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 dark:text-white mb-5 tracking-tight leading-tight flex flex-wrap justify-center gap-x-3">
+            {headingWords.map((word, wIdx) => (
+              <span key={wIdx} className="inline-block py-0.5">
+                {word}
+              </span>
+            ))}
+          </h1>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            Flagship School ERP leads our suite today, supported by specialized products for rural agri-services and digital care workflows. All specs and capabilities are shown directly below.
+          </p>
+        </section>
+      </div>
+
+      {/* Rising Emerald Liquid Pour over Sticky Hero */}
+      <div className="relative z-10">
+        <LiquidPourSection theme="products" contentClassName="pt-28 pb-10">
+          {/* Always-Readable Product Cards (No Hover Required) */}
+          <PourSection className="relative px-6 sm:px-12 pb-12 max-w-7xl mx-auto z-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {products.map((product) => {
             const VectorScene = product.Vector;
@@ -257,9 +263,11 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
           })}
         </div>
       </PourSection>
+        </LiquidPourSection>
 
+        <div className="bg-[#F8FAFC] dark:bg-[#0a0a0a]">
       {/* Interactive Flat-Vector Ecosystem Modules */}
-      <PourSection className="relative px-6 sm:px-12 pb-28 max-w-7xl mx-auto z-10">
+      <PourSection className="relative px-6 sm:px-12 pb-28 pt-10 max-w-7xl mx-auto z-10">
         <div className="pour-head text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold block mb-2">
             {content?.modulesEyebrow || "Explore Specialized Modules"}
@@ -298,6 +306,8 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
         </div>
       </PourSection>
       <Footer />
+        </div>
+      </div>
     </div>
   );
 }

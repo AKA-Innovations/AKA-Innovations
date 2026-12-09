@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { LiquidPourSection } from "@/components/ui/LiquidPourSection";
 import { getPublishedFaqs, getPublishedServices, getSetting } from "@/lib/cms";
 
 // Redesigned Commercial & Business-Problem Services Components
@@ -101,37 +102,45 @@ export default async function ServicesPage() {
       />
       <Header />
       
-      {/* 1. Hero: We Build the Systems Your Business Runs On */}
-      <ServicesHero content={servicesPage} />
+      {/* 1. Hero: Sticky behind the rising cyan liquid pour */}
+      <div className="sticky top-0 z-0">
+        <ServicesHero content={servicesPage} />
+      </div>
 
-      {/* 2. What We Build: 6 Clear System Categories */}
-      <WhatWeBuild content={servicesPage} />
+      {/* 2. What We Build: Rises with themed cyan liquid pour over the hero */}
+      <div className="relative z-10">
+        <LiquidPourSection theme="services" contentClassName="pt-24 pb-0">
+          <WhatWeBuild content={servicesPage} />
+        </LiquidPourSection>
 
-      {/* 3. Problems We Solve: Hard Bottlenecks We Resolve */}
-      <ProblemsWeSolve />
+        <div className="bg-white dark:bg-[#070d18]">
+          {/* 3. Problems We Solve: Hard Bottlenecks We Resolve */}
+          <ProblemsWeSolve />
 
-      {/* 4. Core Engineering Capabilities: 5 Disciplines answering 4 Core Questions */}
-      <ServicesStoryline services={services} content={servicesPage} />
+          {/* 4. Core Engineering Capabilities: 5 Disciplines answering 4 Core Questions */}
+          <ServicesStoryline services={services} content={servicesPage} />
 
-      {/* 5. Selected Work: Built for Real Operations (School ERP, Attendance, Parent App, Exams) */}
-      <BuiltForOperations />
+          {/* 5. Selected Work: Built for Real Operations (School ERP, Attendance, Parent App, Exams) */}
+          <BuiltForOperations />
 
-      {/* 6. How We Work: 6-Stage Problem → Production Pipeline */}
-      <DeliveryMethodology />
+          {/* 6. How We Work: 6-Stage Problem → Production Pipeline */}
+          <DeliveryMethodology />
 
-      {/* 7. Engagement Models: 4 Ways to Work With AKA */}
-      <EngagementModels />
+          {/* 7. Engagement Models: 4 Ways to Work With AKA */}
+          <EngagementModels />
 
-      {/* 8. Engineering Standards & Technology Stack (Credible Rigor & Organized Tech) */}
-      <ServicesTrust />
+          {/* 8. Engineering Standards & Technology Stack (Credible Rigor & Organized Tech) */}
+          <ServicesTrust />
 
-      {/* 9. Frequently Asked Questions */}
-      <ServicesFaq faqs={faqs} content={servicesPage} />
+          {/* 9. Frequently Asked Questions */}
+          <ServicesFaq faqs={faqs} content={servicesPage} />
 
-      {/* 10. Conversational CTA: Direct Access to Engineers */}
-      <ServicesCTA content={servicesPage} />
+          {/* 10. Conversational CTA: Direct Access to Engineers */}
+          <ServicesCTA content={servicesPage} />
 
-      <Footer />
+          <Footer />
+        </div>
+      </div>
     </main>
   );
 }
