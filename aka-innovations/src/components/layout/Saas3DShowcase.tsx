@@ -120,57 +120,37 @@ export function Saas3DShowcase() {
     WORKSPACE_TABS.find((t) => t.id === activeId) ?? WORKSPACE_TABS[0];
   const ActiveIcon = activeTab.icon;
 
-  // GSAP "Bucket Fill / Pour-Up" scroll reveal + 3D perspective stage scrub
+  // GSAP 3D perspective stage scrub + subtle liquid wave crest motion as section slides over sticky Hero
   useGsapContext(
     ({ gsap, reduced }) => {
       if (reduced || !sectionRef.current) return;
 
-      // 1. Liquid rises from the bottom of the screen like water filling a bucket
-      if (pourCurtainRef.current) {
-        gsap.fromTo(
-          pourCurtainRef.current,
-          { clipPath: "inset(92% 0% 0% 0%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 95%",
-              end: "top 25%",
-              scrub: 0.55,
-            },
-          }
-        );
-      }
-
-      // 2. Animated liquid meniscus wave cresting at the rising edge
+      // Liquid meniscus wave ripples gently along the top edge as the screen slides up
       if (pourWaveRef.current) {
         gsap.fromTo(
           pourWaveRef.current,
-          { yPercent: 120, opacity: 0.95 },
+          { xPercent: -4 },
           {
-            yPercent: -100,
-            opacity: 0,
+            xPercent: 4,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 95%",
-              end: "top 25%",
-              scrub: 0.55,
+              start: "top bottom",
+              end: "top top",
+              scrub: 0.4,
             },
           }
         );
       }
 
-      // 3. 3D SaaS workspace tilts from angled perspective into flat focus
+      // 3D SaaS workspace tilts from angled perspective into flat focus as it rises over Hero
       if (stageRef.current) {
         gsap.fromTo(
           stageRef.current,
           {
-            rotateX: 18,
-            scale: 0.9,
-            y: 48,
-            opacity: 0.85,
+            rotateX: 16,
+            scale: 0.92,
+            y: 36,
             transformPerspective: 1400,
             transformOrigin: "center top",
           },
@@ -178,7 +158,6 @@ export function Saas3DShowcase() {
             rotateX: 0,
             scale: 1,
             y: 0,
-            opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -247,33 +226,41 @@ export function Saas3DShowcase() {
     <section
       ref={sectionRef}
       aria-labelledby="saas-3d-heading"
-      className="relative overflow-hidden font-geist"
+      className="relative -mt-14 pt-14 overflow-visible font-geist"
     >
-      {/* Rising Liquid Meniscus Wave Crest */}
-      <svg
-        ref={pourWaveRef}
-        aria-hidden="true"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute top-0 left-0 w-full h-24 z-30"
-      >
-        <path
-          d="M0,70 C240,15 480,115 720,55 C960,0 1200,95 1440,45 L1440,120 L0,120 Z"
-          fill="url(#bucket-pour-wave)"
-        />
-        <defs>
-          <linearGradient id="bucket-pour-wave" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#374af2" stopOpacity="0.28" />
-            <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#7861b5" stopOpacity="0.28" />
-          </linearGradient>
-        </defs>
-      </svg>
+      {/* Rising Liquid Wave Crest attached to the top edge sliding over the sticky Hero */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-14 overflow-hidden z-20">
+        <svg
+          ref={pourWaveRef}
+          aria-hidden="true"
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="w-[110%] -ml-[5%] h-full block"
+        >
+          <path
+            d="M0,45 C240,5 480,75 720,38 C960,0 1200,70 1440,32 L1440,80 L0,80 Z"
+            className="fill-white dark:fill-[#080c17]"
+          />
+          <path
+            d="M0,45 C240,5 480,75 720,38 C960,0 1200,70 1440,32"
+            fill="none"
+            stroke="url(#bucket-pour-wave)"
+            strokeWidth="3"
+          />
+          <defs>
+            <linearGradient id="bucket-pour-wave" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#374af2" stopOpacity="0.65" />
+              <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#7861b5" stopOpacity="0.65" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
 
-      {/* Pour-Up Rising Screen Container */}
+      {/* Solid Rising Screen Container sliding over the sticky Hero */}
       <div
         ref={pourCurtainRef}
-        className="relative py-20 sm:py-24 px-4 lg:px-8 bg-white/75 dark:bg-[#080c17]/90 border-t border-slate-200/80 dark:border-white/10"
+        className="relative py-20 sm:py-24 px-4 lg:px-8 bg-white dark:bg-[#080c17] shadow-[0_-24px_70px_rgba(15,23,42,0.18)] dark:shadow-[0_-24px_80px_rgba(0,0,0,0.75)]"
       >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}

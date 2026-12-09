@@ -60,15 +60,21 @@ export default async function Home() {
       />
       <AmbientBackground />
       <Header />
-      <Hero settings={heroSettings} />
-      <Saas3DShowcase />
-      <HowWeWork processSteps={processSteps} />
-      <ConceptBuilds projects={projects} />
-      <FeaturedSolutions />
-      <Services services={services} />
-      <Team teamMembers={teamMembers} />
-      <Contact />
-      <Footer />
+      <div className="sticky top-0 z-0">
+        <Hero settings={heroSettings} />
+      </div>
+      <div className="relative z-10">
+        <Saas3DShowcase />
+        <div className="bg-slate-50 dark:bg-[#05060b]">
+          <HowWeWork processSteps={processSteps} />
+          <ConceptBuilds projects={projects} />
+          <FeaturedSolutions />
+          <Services services={services} />
+          <Team teamMembers={teamMembers} />
+          <Contact />
+          <Footer />
+        </div>
+      </div>
     </div>
   );
 }

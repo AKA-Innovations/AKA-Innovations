@@ -117,16 +117,16 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
 
       if (contentRef.current) {
         gsap.to(contentRef.current, {
-          y: -36,
-          rotateX: 7,
-          scale: 0.96,
-          opacity: 0.82,
+          y: -40,
+          rotateX: 8,
+          scale: 0.94,
+          opacity: 0,
           transformPerspective: 1200,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "20% top",
-            end: "bottom top",
+            start: "15% top",
+            end: "82% top",
             scrub: true,
           },
         });
@@ -134,14 +134,15 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
 
       if (pillarsRef.current) {
         gsap.to(pillarsRef.current, {
-          y: -18,
+          y: -20,
           rotateX: 4,
+          opacity: 0,
           transformPerspective: 1200,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "30% top",
-            end: "bottom top",
+            start: "25% top",
+            end: "85% top",
             scrub: true,
           },
         });
