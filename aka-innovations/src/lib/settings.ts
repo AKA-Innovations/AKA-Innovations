@@ -31,6 +31,8 @@ export const settingsSchemas = {
     bookingUrl: url,
   }),
   social: z.object({
+    handle: text.default("@akainnovations"),
+    googleSearchProfile: url,
     linkedin: url,
     github: url,
     instagram: url,

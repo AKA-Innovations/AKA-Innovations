@@ -27,6 +27,8 @@ const CONTACT: SettingsField[] = [
   { name: "bookingUrl", label: "Other booking URL" },
 ];
 const SOCIAL: SettingsField[] = [
+  { name: "handle", label: "Brand handle", hint: "Consistent handle across Google & socials, e.g. @akainnovations" },
+  { name: "googleSearchProfile", label: "Google Search Profile URL", hint: "Once granted at profile.google.com, paste https://profile.google.com/@akainnovations" },
   { name: "linkedin", label: "LinkedIn" },
   { name: "github", label: "GitHub" },
   { name: "instagram", label: "Instagram" },

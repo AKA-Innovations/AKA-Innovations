@@ -94,7 +94,9 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://www.akainnovations.com/#organization",
         "name": "AKA Innovations",
+        "alternateName": "@akainnovations",
         "url": "https://www.akainnovations.com",
         "logo": {
           "@type": "ImageObject",
@@ -108,7 +110,13 @@ export default function RootLayout({
           "addressCountry": "IN"
         },
         "areaServed": ["IN", "US", "Global"],
+        "founder": [
+          { "@type": "Person", "name": "Aditya Kumar", "url": "https://www.akainnovations.com/team/aditya-kumar" },
+          { "@type": "Person", "name": "Karan Gangwar", "url": "https://www.akainnovations.com/team/karan-gangwar" },
+          { "@type": "Person", "name": "Ayush Sahu", "url": "https://www.akainnovations.com/team/ayush-sahu" }
+        ],
         "sameAs": [
+          "https://www.akainnovations.com/profile",
           "https://www.linkedin.com/company/akainnovations.com"
         ],
         "contactPoint": {
@@ -124,30 +132,36 @@ export default function RootLayout({
           {
             "@type": "SiteNavigationElement",
             "position": 1,
-            "name": "About Us",
-            "url": "https://www.akainnovations.com/#team"
-          },
-          {
-            "@type": "SiteNavigationElement",
-            "position": 2,
             "name": "Services",
             "url": "https://www.akainnovations.com/services"
           },
           {
             "@type": "SiteNavigationElement",
-            "position": 3,
+            "position": 2,
             "name": "School ERP",
             "url": "https://www.akainnovations.com/school-erp"
           },
           {
             "@type": "SiteNavigationElement",
+            "position": 3,
+            "name": "Farm Mitra",
+            "url": "https://www.akainnovations.com/farm-mitra"
+          },
+          {
+            "@type": "SiteNavigationElement",
             "position": 4,
-            "name": "Solutions",
+            "name": "Health Connect",
             "url": "https://www.akainnovations.com/producthealth"
           },
           {
             "@type": "SiteNavigationElement",
             "position": 5,
+            "name": "Brand Profile",
+            "url": "https://www.akainnovations.com/profile"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "position": 6,
             "name": "Contact Us",
             "url": "https://www.akainnovations.com/contact"
           }

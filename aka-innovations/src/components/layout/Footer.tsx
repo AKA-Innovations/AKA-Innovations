@@ -89,6 +89,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/profile" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  Brand &amp; Search Profile
+                </Link>
+              </li>
+              <li>
                 <Link href="/#features" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                   Why us
                 </Link>
