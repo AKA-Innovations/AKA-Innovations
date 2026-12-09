@@ -1,115 +1,101 @@
-"use client";
+import type { Metadata } from "next";
+import { LegalDocumentLayout, type LegalSection } from "@/components/ui/LegalDocumentLayout";
 
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { LegalBinder } from "@/components/ui/LegalBinder";
-
-const termsContent = {
-    title: "Terms & Conditions",
-    lastUpdated: "January 13, 2026",
-    sections: [
-        {
-            id: "agreement",
-            title: "1. Agreement to Terms",
-            type: "text",
-            content: [
-                'These Terms and Conditions constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and <strong class="font-bold">AKA Innovations</strong> ("we," "us" or "our"), concerning your access to and use of our website and services.',
-                'You agree that by accessing the Site, you have read, understood, and agreed to be bound by all of these Terms and Conditions. IF YOU DO NOT AGREE WITH ALL OF THESE TERMS AND CONDITIONS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SITE AND YOU MUST DISCONTINUE USE IMMEDIATELY.'
-            ]
-        },
-        {
-            id: "ip",
-            title: "2. Intellectual Property Rights",
-            type: "text",
-            content: [
-                'Unless otherwise indicated, the Site is our proprietary property and all source code, databases, functionality, software, website designs, audio, video, text, photographs, and graphics on the Site (collectively, the "Content") and the trademarks, service marks, and logos contained therein (the "Marks") are owned or controlled by us or licensed to us, and are protected by copyright and trademark laws and various other intellectual property rights and unfair competition laws of the United States, international copyright laws, and international conventions.'
-            ]
-        },
-        {
-            id: "reps",
-            title: "3. User Representations",
-            type: "list",
-            content: [
-                'By using the Site, you represent and warrant that:'
-            ],
-            listItems: [
-                '(1) all registration information you submit will be true, accurate, current, and complete;',
-                '(2) you will maintain the accuracy of such information and promptly update such registration information as necessary;',
-                '(3) you have the legal capacity and you agree to comply with these Terms of Use;',
-                '(4) you are not a minor in the jurisdiction in which you reside;'
-            ]
-        },
-        {
-            id: "prohibited",
-            title: "4. Prohibited Activities",
-            type: "list",
-            content: [
-                'You may not access or use the Site for any purpose other than that for which we make the Site available. The Site may not be used in connection with any commercial endeavors except those that are specifically endorsed or approved by us.',
-                'As a user of the Site, you agree not to:'
-            ],
-            listItems: [
-                'Systematically retrieve data or other content from the Site to create or compile, directly or indirectly, a collection, compilation, database, or directory without written permission from us.',
-                'Make any unauthorized use of the Site, including collecting usernames and/or email addresses of users by electronic or other means for the purpose of sending unsolicited email.'
-            ]
-        },
-        {
-            id: "disclaimer",
-            title: "5. Disclaimer",
-            type: "text",
-            content: [
-                'THE SITE IS PROVIDED ON AN AS-IS AND AS-AVAILABLE BASIS. YOU AGREE THAT YOUR USE OF THE SITE AND OUR SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, IN CONNECTION WITH THE SITE AND YOUR USE THEREOF.'
-            ]
-        }
-    ],
-    contact: {
-        title: "6. Contact Us",
-        company: "AKA Innovations",
-        addressLine1: "Lucknow, Uttar Pradesh",
-        addressLine2: "India",
-        addressLine3: "admin@akainnovations.com"
-    }
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description:
+    "Terms and conditions governing access to akainnovations.com, custom software services, and standalone products offered by AKA Innovations.",
+  alternates: {
+    canonical: "https://www.akainnovations.com/terms-conditions",
+  },
 };
 
+const termsSections: LegalSection[] = [
+  {
+    id: "acceptance",
+    title: "1. Acceptance of Terms",
+    body: (
+      <p>
+        These Terms and Conditions govern your access to and use of{" "}
+        <span className="font-medium text-slate-900 dark:text-white">akainnovations.com</span> and any publicly available materials, demos, or downloads provided by <strong>AKA Innovations</strong> (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). By accessing or using this website, you agree to be bound by these terms. If you do not agree, please discontinue use of the site.
+      </p>
+    ),
+  },
+  {
+    id: "services-scope",
+    title: "2. Services and Product Agreements",
+    body: (
+      <p>
+        Information on this website—including service descriptions, interactive simulations, and product overviews for School Operating System, Farm Mitra, and Health Connect—is provided for general informational purposes. Custom software engineering engagements and enterprise product deployments are governed by separate written Statements of Work (SOW), master service agreements, or product-specific licenses executed between AKA Innovations and the client.
+      </p>
+    ),
+  },
+  {
+    id: "intellectual-property",
+    title: "3. Intellectual Property",
+    body: (
+      <p>
+        All website content, software code, visual designs, trademarks, logos, and documentation published on this site are the property of AKA Innovations or its licensors and are protected under applicable copyright and intellectual property laws. You may not reproduce, redistribute, scrape, or create derivative works from site materials without prior written permission.
+      </p>
+    ),
+  },
+  {
+    id: "acceptable-use",
+    title: "4. Acceptable Use",
+    body: (
+      <>
+        <p>When using our website or interactive demos, you agree not to:</p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>Attempt to gain unauthorized access to our servers, databases, or administrative routes.</li>
+          <li>Use automated scraping, harvesting, or stress-testing tools to extract data or disrupt service availability.</li>
+          <li>Submit false, misleading, or unlawful information through contact or inquiry forms.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "disclaimers",
+    title: "5. Disclaimers and Limitation of Liability",
+    body: (
+      <>
+        <p>
+          This website and its public interactive previews are provided on an &quot;as-is&quot; and &quot;as-available&quot; basis without warranties of any kind, express or implied. While we strive for accuracy, we do not warrant that website content or simulations are error-free or uninterrupted.
+        </p>
+        <p>
+          To the fullest extent permitted by applicable law, AKA Innovations shall not be liable for any indirect, incidental, or consequential damages arising from your use of, or inability to use, this website.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "governing-law",
+    title: "6. Governing Law",
+    body: (
+      <p>
+        These Terms and Conditions are governed by and construed in accordance with the laws of India. Any disputes arising in connection with these terms shall be subject to the exclusive jurisdiction of the competent courts in Lucknow, Uttar Pradesh, India.
+      </p>
+    ),
+  },
+  {
+    id: "updates",
+    title: "7. Changes to These Terms",
+    body: (
+      <p>
+        We may update these Terms and Conditions from time to time. Continued use of the website after updates are posted constitutes acceptance of the revised terms.
+      </p>
+    ),
+  },
+];
+
 export default function TermsConditionsPage() {
-    const pages = termsContent.sections.map((section) => (
-        <div key={section.id} className="space-y-6">
-            <h2 className="text-2xl font-bold font-syne uppercase mb-4">{section.title}</h2>
-            {section.content.map((paragraph, idx) => (
-                <p key={idx} className="font-dm-sans" dangerouslySetInnerHTML={{ __html: paragraph }} />
-            ))}
-            {section.type === "list" && section.listItems && (
-                <ul className="list-disc pl-6 space-y-2 font-dm-sans">
-                    {section.listItems.map((item, idx) => (
-                        <li key={idx} dangerouslySetInnerHTML={{ __html: item }} />
-                    ))}
-                </ul>
-            )}
-
-            {section.id === "disclaimer" && (
-                <>
-                    <h2 className="text-2xl font-bold font-syne uppercase mb-4 mt-8">{termsContent.contact.title}</h2>
-                    <address className="not-italic mt-4 bg-gray-50 p-6 rounded-lg border border-gray-100 uppercase font-dm-sans">
-                        <strong>{termsContent.contact.company}</strong><br />
-                        {termsContent.contact.addressLine1}<br />
-                        {termsContent.contact.addressLine2}<br />
-                        {termsContent.contact.addressLine3}
-                    </address>
-                </>
-            )}
-        </div>
-    ));
-
-    return (
-        <div className="min-h-screen w-full flex flex-col bg-[#e6e8eb]">
-            <Header />
-            <main className="grow pt-20">
-                <LegalBinder
-                    title={termsContent.title}
-                    lastUpdated={termsContent.lastUpdated}
-                    pages={pages}
-                />
-            </main>
-            <Footer />
-        </div>
-    );
+  return (
+    <LegalDocumentLayout
+      badge="Legal"
+      title="Terms & Conditions"
+      effectiveDate="January 13, 2026"
+      lastUpdated="December 9, 2026"
+      summary="These terms outline the rules for using the AKA Innovations website, public product previews, and downloadable materials."
+      sections={termsSections}
+    />
+  );
 }

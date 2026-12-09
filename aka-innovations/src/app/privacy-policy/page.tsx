@@ -1,90 +1,123 @@
-"use client";
+import type { Metadata } from "next";
+import { LegalDocumentLayout, type LegalSection } from "@/components/ui/LegalDocumentLayout";
 
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { LegalBinder } from "@/components/ui/LegalBinder";
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How AKA Innovations collects, uses, stores, and protects personal information across akainnovations.com and our software products.",
+  alternates: {
+    canonical: "https://www.akainnovations.com/privacy-policy",
+  },
+};
+
+const privacySections: LegalSection[] = [
+  {
+    id: "scope",
+    title: "1. Scope and Overview",
+    body: (
+      <>
+        <p>
+          This Privacy Policy explains how <strong>AKA Innovations</strong> (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) collects, uses, and protects personal information when you visit{" "}
+          <span className="font-medium text-slate-900 dark:text-white">akainnovations.com</span>, submit an inquiry, or use our software products and services, including School Operating System, Farm Mitra, and Health Connect (collectively, the &quot;Services&quot;).
+        </p>
+        <p>
+          By accessing our website or submitting information to us, you acknowledge the practices described in this policy.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "information-collected",
+    title: "2. Information We Collect",
+    body: (
+      <>
+        <p>We collect only the information necessary to respond to your inquiries, deliver our services, and maintain website reliability:</p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Contact &amp; Inquiry Details:</strong> Name, email address, phone number, organization name, and project or product requirements that you voluntarily submit through our contact forms or direct email.
+          </li>
+          <li>
+            <strong>Account &amp; Service Data:</strong> Where you hold an account for an AKA Innovations application or administrative workspace, we process authentication credentials and role-based access records required for operation.
+          </li>
+          <li>
+            <strong>Technical &amp; Usage Data:</strong> Standard server logs and basic diagnostic telemetry (such as browser type, device category, and requested URLs) used to keep the website secure and functional.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "how-we-use",
+    title: "3. How We Use Information",
+    body: (
+      <>
+        <p>We use the information we collect for clear, legitimate business purposes:</p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>To respond to project inquiries, product demo requests, and technical support messages.</li>
+          <li>To deliver, maintain, and improve our custom software engineering engagements and standalone software products.</li>
+          <li>To protect against unauthorized access, abuse, or security incidents.</li>
+          <li>To comply with applicable legal and regulatory obligations.</li>
+        </ul>
+        <p>
+          We do not sell your personal information to third parties.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "data-sharing",
+    title: "4. Data Sharing and Third-Party Processors",
+    body: (
+      <p>
+        We may share limited information with trusted infrastructure and hosting providers (such as cloud hosting, database, and transactional email services) strictly to operate our website and deliver requested services. All such providers are bound by confidentiality and security obligations. We may also disclose information where required by law or valid legal process.
+      </p>
+    ),
+  },
+  {
+    id: "security-retention",
+    title: "5. Data Security and Retention",
+    body: (
+      <p>
+        We apply industry-standard technical and organizational safeguards—including encrypted transport (HTTPS/TLS), access controls, and least-privilege credentials—to protect personal information. We retain personal data only for as long as necessary to fulfill the purpose for which it was collected, support active client relationships, or meet legal requirements.
+      </p>
+    ),
+  },
+  {
+    id: "your-rights",
+    title: "6. Your Rights",
+    body: (
+      <p>
+        You may request access to, correction of, or deletion of the personal information we hold about you by emailing{" "}
+        <a
+          href="mailto:admin@akainnovations.com"
+          className="text-cyan-700 dark:text-cyan-400 hover:underline font-medium"
+        >
+          admin@akainnovations.com
+        </a>
+        . We will review and respond to verified requests within a reasonable timeframe.
+      </p>
+    ),
+  },
+  {
+    id: "changes",
+    title: "7. Updates to This Policy",
+    body: (
+      <p>
+        We may update this Privacy Policy periodically to reflect changes in our practices or legal requirements. When we do, we will revise the &quot;Last Updated&quot; date at the top of this page.
+      </p>
+    ),
+  },
+];
 
 export default function PrivacyPolicyPage() {
-    const pages = [
-        // Page 1: Intro
-        <div key="intro" className="space-y-6">
-            <h2 className="text-2xl font-bold uppercase mb-4">1. Introduction</h2>
-            <p>
-                Welcome to AKA Innovations (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regards to your personal information, please contact us.
-            </p>
-            <p>
-                This Privacy Policy applies to all information collected through our website (such as akainnovations.com), and/or any related services, sales, marketing or events (we refer to them collectively in this Privacy Policy as the &quot;Services&quot;).
-            </p>
-            <p>
-                Please read this privacy notice carefully as it will help you better understand what we do with the information that we collect.
-            </p>
-        </div>,
-
-        // Page 2: Information We Collect
-        <div key="collection" className="space-y-6">
-            <h2 className="text-2xl font-bold uppercase mb-4">2. Information We Collect</h2>
-            <p>
-                We collect personal information that you voluntarily provide to us when you register on the website, express an interest in obtaining information about us or our products and services, when you participate in activities on the website, or otherwise when you contact us.
-            </p>
-            <p>The personal information that we collect depends on the context of your interactions with us and the Services, the choices you make and the products and features you use. The personal information we collect may include the following:</p>
-            <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Name and Contact Data:</strong> We collect your first and last name, email address, postal address, phone number, and other similar contact data.</li>
-                <li><strong>Credentials:</strong> We collect passwords, password hints, and similar security information used for authentication and account access.</li>
-            </ul>
-        </div>,
-
-        // Page 3: How We Use Information
-        <div key="use" className="space-y-6">
-            <h2 className="text-2xl font-bold uppercase mb-4">3. How We Use Your Information</h2>
-            <p>
-                We use personal information collected via our website for a variety of business purposes described below. We process your personal information for these purposes in reliance on our legitimate business interests, in order to enter into or perform a contract with you, with your consent, and/or for compliance with our legal obligations.
-            </p>
-            <p>We use the information we collect or receive:</p>
-            <ul className="list-disc pl-6 space-y-2">
-                <li>To facilitate account creation and logon process.</li>
-                <li>To send you marketing and promotional communications.</li>
-                <li>To send administrative information to you.</li>
-                <li>To fulfill and manage your orders.</li>
-                <li>To enforce our terms, conditions and policies for business purposes, to comply with legal and regulatory requirements or in connection with our contract.</li>
-            </ul>
-        </div>,
-
-        // Page 4: Data Security
-        <div key="security" className="space-y-6">
-            <h2 className="text-2xl font-bold uppercase mb-4">4. Data Security</h2>
-            <p>
-                We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure.
-            </p>
-            <p>
-                You should only access the services within a secure environment.
-            </p>
-        </div>,
-
-        // Page 5: Contact
-        <div key="contact" className="space-y-6">
-            <h2 className="text-2xl font-bold uppercase mb-4">5. Contact Us</h2>
-            <p>
-                If you have questions or comments about this policy, you may contact us via the Contact page or by post to:
-            </p>
-            <div className="mt-8 p-6 border border-gray-900 bg-gray-50/50 text-sm">
-                <p className="font-bold uppercase tracking-wider mb-2">AKA Innovations</p>
-                <p>Lucknow, Uttar Pradesh, India</p>
-                <p>admin@akainnovations.com</p>
-            </div>
-        </div>
-    ];
-
-    return (
-        <div className="min-h-screen w-full flex flex-col bg-[#e6e8eb]">
-            <Header />
-            <main className="grow pt-20">
-                <LegalBinder
-                    title="Privacy Policy"
-                    lastUpdated="January 13, 2026"
-                    pages={pages}
-                />
-            </main>
-            <Footer />
-        </div>
-    );
+  return (
+    <LegalDocumentLayout
+      badge="Legal"
+      title="Privacy Policy"
+      effectiveDate="January 13, 2026"
+      lastUpdated="December 9, 2026"
+      summary="AKA Innovations is committed to handling personal and organizational information transparently, securely, and only for legitimate operational purposes."
+      sections={privacySections}
+    />
+  );
 }
