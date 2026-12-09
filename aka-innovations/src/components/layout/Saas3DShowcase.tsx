@@ -208,7 +208,7 @@ export function Saas3DShowcase() {
       theme="saas"
       ariaLabelledBy="saas-3d-heading"
       className="font-geist"
-      contentClassName="pb-20 sm:pb-24 px-4 lg:px-8"
+      contentClassName="pb-12 sm:pb-24 px-3 sm:px-4 lg:px-8"
     >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}

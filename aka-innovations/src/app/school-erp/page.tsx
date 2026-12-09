@@ -95,11 +95,15 @@ export default async function SchoolERPPage() {
                 </LiquidPourSection>
 
                 <div className="bg-white dark:bg-[#090d16]">
-                    <DualEngine />
-                    <AgentWorkforce content={pageContent} />
+                    <div className="hidden md:block">
+                        <DualEngine />
+                        <AgentWorkforce content={pageContent} />
+                    </div>
                     <ModuleGrid content={pageContent} />
                     <LiveDemo />
-                    <SocialProof />
+                    <div className="hidden md:block">
+                        <SocialProof />
+                    </div>
                     <FAQ faqs={faqs} content={pageContent} />
                     <FinalCTA content={pageContent} />
                     <Footer />

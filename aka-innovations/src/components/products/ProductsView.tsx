@@ -191,10 +191,10 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
 
       {/* Rising Emerald Liquid Pour over Sticky Hero */}
       <div className="relative z-10">
-        <LiquidPourSection theme="products" contentClassName="pt-28 pb-10">
-          {/* Always-Readable Product Cards (No Hover Required) */}
-          <PourSection className="relative px-6 sm:px-12 pb-12 max-w-7xl mx-auto z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <LiquidPourSection theme="products" contentClassName="pt-24 sm:pt-28 pb-8 sm:pb-10">
+          {/* Always-Readable Product Cards — horizontal swipe on mobile, 3-col grid on lg+ */}
+          <PourSection className="relative px-3 sm:px-12 pb-8 sm:pb-12 max-w-7xl mx-auto z-10">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible [&>*]:min-w-[85vw] sm:[&>*]:min-w-[360px] lg:[&>*]:min-w-0 [&>*]:snap-start">
           {products.map((product) => {
             const VectorScene = product.Vector;
             const Icon = product.icon;
@@ -266,8 +266,8 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
         </LiquidPourSection>
 
         <div className="bg-[#F8FAFC] dark:bg-[#0a0a0a]">
-      {/* Interactive Flat-Vector Ecosystem Modules */}
-      <PourSection className="relative px-6 sm:px-12 pb-28 pt-10 max-w-7xl mx-auto z-10">
+      {/* Interactive Flat-Vector Ecosystem Modules — desktop md+ */}
+      <PourSection className="hidden md:block relative px-6 sm:px-12 pb-28 pt-10 max-w-7xl mx-auto z-10">
         <div className="pour-head text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-bold block mb-2">
             {content?.modulesEyebrow || "Explore Specialized Modules"}

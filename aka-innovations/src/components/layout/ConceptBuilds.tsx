@@ -166,8 +166,8 @@ export function ConceptBuilds({ projects: rawProjects }: ConceptBuildsProps) {
           </Link>
         </div>
 
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {/* Cards — horizontal snap-scroll on mobile, grid on md+ */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-10 md:overflow-visible [&>*]:min-w-[84vw] sm:[&>*]:min-w-[320px] md:[&>*]:min-w-0 [&>*]:snap-start">
           {displayProjects.map((project) => (
             <ConceptCard key={project.id} project={project} />
           ))}

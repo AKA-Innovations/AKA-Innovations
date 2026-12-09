@@ -78,25 +78,25 @@ export function Team({ teamMembers: rawMembers }: TeamProps) {
   const activeMember = displayMembers[getWrappedIndex(currentIndex)];
 
   return (
-    <section id="team" className="relative min-h-[70vh] w-full flex flex-col items-center justify-center py-24 px-4 overflow-hidden">
-      {/* Small Team Disclaimer */}
-      <div className="mb-16 text-center max-w-2xl mx-auto bg-blue-50/50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 p-6 rounded-2xl backdrop-blur-sm">
+    <section id="team" className="relative min-h-0 md:min-h-[70vh] w-full flex flex-col items-center justify-center py-12 md:py-24 px-3 sm:px-4 overflow-hidden">
+      {/* Small Team Disclaimer — hidden on mobile to keep scroll compact */}
+      <div className="hidden md:block mb-16 text-center max-w-2xl mx-auto bg-blue-50/50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 p-6 rounded-2xl backdrop-blur-sm">
         <p className="text-gray-800 dark:text-gray-200 font-medium text-lg leading-relaxed">
           &ldquo;We are a focused engineering team that works directly with founders and decision-makers — no handoffs, no middle layers.&rdquo;
         </p>
       </div>
 
-      <div className="text-center mb-8">
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+      <div className="text-center mb-6 md:mb-8">
+        <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-2 md:mb-4">
           Who We Are
         </h2>
-        <p className="text-gray-600 dark:text-gray-400 text-lg">
+        <p className="text-gray-600 dark:text-gray-400 text-sm md:text-lg">
           Meet the engineers building your product.
         </p>
       </div>
 
       {/* Description Card */}
-      <div className="relative w-full max-w-3xl mb-16 h-[380px] md:h-[320px]">
+      <div className="relative w-full max-w-3xl mb-10 md:mb-16 h-[320px] md:h-[320px]">
         <AnimatePresence initial={false} custom={direction}>
           <motion.div
             key={currentIndex}

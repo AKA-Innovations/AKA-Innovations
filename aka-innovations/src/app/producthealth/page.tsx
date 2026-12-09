@@ -83,11 +83,15 @@ export default async function HealthConnectPage() {
                 </LiquidPourSection>
 
                 <div className="bg-white dark:bg-[#07111f]">
-                    <DifferenceSection />
+                    <div className="hidden md:block">
+                        <DifferenceSection />
+                    </div>
                     <FeaturesSection content={pageContent} />
                     <LiveTriage />
-                    <TargetAudienceSection content={pageContent} />
-                    <TrustSection />
+                    <div className="hidden md:block">
+                        <TargetAudienceSection content={pageContent} />
+                        <TrustSection />
+                    </div>
                     <FinalCTA content={pageContent} />
                     <Footer />
                 </div>

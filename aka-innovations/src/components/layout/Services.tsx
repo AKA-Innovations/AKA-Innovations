@@ -147,17 +147,17 @@ export function Services({ services }: ServicesProps) {
   }
 
   return (
-    <section ref={sectionRef} className="relative py-20 px-6 max-w-7xl mx-auto overflow-hidden">
-      <div className="text-center space-y-3 mb-14">
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
-          Disciplines & Solutions
+    <section ref={sectionRef} className="relative py-12 md:py-20 px-3 sm:px-6 max-w-7xl mx-auto overflow-hidden">
+      <div className="text-center space-y-2 mb-8 md:mb-14">
+        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+          Disciplines &amp; Solutions
         </h2>
-        <p className="text-gray-600 dark:text-gray-400 text-sm max-w-xl mx-auto">
+        <p className="hidden sm:block text-gray-600 dark:text-gray-400 text-sm max-w-xl mx-auto">
           Tailored engineering capabilities managed directly from our core CMS platform.
         </p>
       </div>
 
-      <div className="flex flex-wrap justify-center gap-6 lg:gap-8">
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 md:flex-wrap md:justify-center md:gap-6 lg:gap-8 md:overflow-visible [&>*]:min-w-[78vw] sm:[&>*]:min-w-[280px] md:[&>*]:min-w-0 [&>*]:snap-start">
         {displayServices.map((ind) => (
           <TiltCard key={ind.id} industry={ind} />
         ))}

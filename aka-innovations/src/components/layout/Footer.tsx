@@ -193,13 +193,13 @@ export function Footer() {
       ref={footerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[88vh] bg-[#0a0d14] text-slate-200 overflow-hidden font-geist border-t border-white/10 select-none"
+      className="relative w-full min-h-0 lg:min-h-[88vh] bg-[#0a0d14] text-slate-200 overflow-hidden font-geist border-t border-white/10 select-none"
       style={{ perspective: "1400px" }}
     >
       {/* Liquid Wine Pour-Down Curtain Wrapper — Balanced Dark Surface */}
       <div
         ref={wineCurtainRef}
-        className="relative w-full min-h-[88vh] flex flex-col justify-between bg-[#0a0d14]"
+        className="relative w-full min-h-0 lg:min-h-[88vh] flex flex-col justify-between bg-[#0a0d14]"
       >
         {/* Architectural Hairline Grid + Softened, Dormant 3D Extruded AKA Logo Model */}
         <div
@@ -207,7 +207,7 @@ export function Footer() {
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden flex items-center justify-center"
         >
           <svg
-            className="absolute inset-0 w-full h-full opacity-[0.04]"
+            className="hidden md:block absolute inset-0 w-full h-full opacity-[0.04]"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
@@ -263,7 +263,7 @@ export function Footer() {
         </svg>
 
         {/* Main Content Container */}
-        <div className="relative z-20 container mx-auto px-5 sm:px-8 lg:px-12 max-w-7xl pt-12 pb-8 flex-1 flex flex-col justify-between gap-12">
+        <div className="relative z-20 container mx-auto px-4 sm:px-8 lg:px-12 max-w-7xl pt-8 pb-6 lg:pt-12 lg:pb-8 flex-1 flex flex-col justify-between gap-8 lg:gap-12">
           {/* Top Architectural Meta Bar */}
           <div className="footer-pour-block flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/15 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-200">
             <div className="flex items-center gap-3">
@@ -289,7 +289,7 @@ export function Footer() {
                   something bold?
                 </span>
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+              <p className="hidden sm:block mt-4 text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
                 Custom web platforms, mobile apps, and AI-enabled workflows—engineered alongside standalone products including School Operating System, Farm Mitra, and Health Connect.
               </p>
             </div>

@@ -114,26 +114,31 @@ export default async function ServicesPage() {
         </LiquidPourSection>
 
         <div className="bg-white dark:bg-[#070d18]">
-          {/* 3. Problems We Solve: Hard Bottlenecks We Resolve */}
-          <ProblemsWeSolve />
+          {/* Elaborated sections shown on md+ desktop; condensed on mobile for fast navigation */}
+          <div className="hidden md:block">
+            {/* 3. Problems We Solve: Hard Bottlenecks We Resolve */}
+            <ProblemsWeSolve />
 
-          {/* 4. Core Engineering Capabilities: 5 Disciplines answering 4 Core Questions */}
-          <ServicesStoryline services={services} content={servicesPage} />
+            {/* 4. Core Engineering Capabilities: 5 Disciplines answering 4 Core Questions */}
+            <ServicesStoryline services={services} content={servicesPage} />
 
-          {/* 5. Selected Work: Built for Real Operations (School ERP, Attendance, Parent App, Exams) */}
-          <BuiltForOperations />
+            {/* 5. Selected Work: Built for Real Operations (School ERP, Attendance, Parent App, Exams) */}
+            <BuiltForOperations />
+          </div>
 
           {/* 6. How We Work: 6-Stage Problem → Production Pipeline */}
           <DeliveryMethodology />
 
-          {/* 7. Engagement Models: 4 Ways to Work With AKA */}
-          <EngagementModels />
+          <div className="hidden md:block">
+            {/* 7. Engagement Models: 4 Ways to Work With AKA */}
+            <EngagementModels />
 
-          {/* 8. Engineering Standards & Technology Stack (Credible Rigor & Organized Tech) */}
-          <ServicesTrust />
+            {/* 8. Engineering Standards & Technology Stack (Credible Rigor & Organized Tech) */}
+            <ServicesTrust />
 
-          {/* 9. Frequently Asked Questions */}
-          <ServicesFaq faqs={faqs} content={servicesPage} />
+            {/* 9. Frequently Asked Questions */}
+            <ServicesFaq faqs={faqs} content={servicesPage} />
+          </div>
 
           {/* 10. Conversational CTA: Direct Access to Engineers */}
           <ServicesCTA content={servicesPage} />
