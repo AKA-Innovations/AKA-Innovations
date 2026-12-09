@@ -124,7 +124,10 @@ export function pourSectionReveal(
     gsap.set(items, {
       opacity: 0,
       y,
-      scale: 0.985,
+      scale: 0.97,
+      rotateX: 8,
+      transformPerspective: 1100,
+      transformOrigin: "center top",
       clipPath: "inset(0% 0% 10% 0%)",
     });
     ScrollTrigger.batch(items, {
@@ -135,6 +138,7 @@ export function pourSectionReveal(
           opacity: 1,
           y: 0,
           scale: 1,
+          rotateX: 0,
           clipPath: "inset(0% 0% 0% 0%)",
           duration,
           stagger,

@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/layout/Hero";
+import { Saas3DShowcase } from "@/components/layout/Saas3DShowcase";
 import { FeaturedSolutions } from "@/components/layout/FeaturedSolutions";
 import { Services } from "@/components/layout/Services";
 import { Contact } from "@/components/layout/Contact";
@@ -60,6 +61,7 @@ export default async function Home() {
       <AmbientBackground />
       <Header />
       <Hero settings={heroSettings} />
+      <Saas3DShowcase />
       <HowWeWork processSteps={processSteps} />
       <ConceptBuilds projects={projects} />
       <FeaturedSolutions />

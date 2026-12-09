@@ -9,9 +9,42 @@ interface AkaLogo3DProps {
 }
 
 /**
+ * Applies a vertical linear vertex-color gradient across an extruded geometry
+ * matching the exact cyan (#29D6F6) <-> royal blue (#2D71E6) stops in /public/logo.svg.
+ */
+function applyVerticalGradient(
+  geom: THREE.BufferGeometry,
+  topHex: string,
+  bottomHex: string
+) {
+  geom.computeBoundingBox();
+  const bbox = geom.boundingBox;
+  const pos = geom.attributes.position;
+  const count = pos.count;
+  const colors = new Float32Array(count * 3);
+
+  const topColor = new THREE.Color(topHex);
+  const bottomColor = new THREE.Color(bottomHex);
+  const minY = bbox ? bbox.min.y : -1.6;
+  const maxY = bbox ? bbox.max.y : 1.6;
+  const span = Math.max(maxY - minY, 0.001);
+  const c = new THREE.Color();
+
+  for (let i = 0; i < count; i++) {
+    const y = pos.getY(i);
+    const t = THREE.MathUtils.clamp((y - minY) / span, 0, 1);
+    c.copy(bottomColor).lerp(topColor, t);
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+  }
+
+  geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+}
+
+/**
  * Builds the 7 exact extruded 3D parts of the AKA Innovations monogram
- * matching /public/logo.svg without any background circle.
- * SVG coordinate space: x in [75, 433], y in [129.5, 406.5], center (254, 268).
+ * matching /public/logo.svg geometry & exact cyan-blue gradients without any background circle.
  */
 function buildAkaLogoGroup(): THREE.Group {
   const group = new THREE.Group();
@@ -22,42 +55,35 @@ function buildAkaLogoGroup(): THREE.Group {
   const toY = (y: number) => (cy - y) * scale;
 
   const extrudeSettings: THREE.ExtrudeGeometryOptions = {
-    depth: 0.48,
+    depth: 0.46,
     bevelEnabled: true,
     bevelSegments: 5,
     steps: 1,
-    bevelSize: 0.045,
-    bevelThickness: 0.065,
+    bevelSize: 0.04,
+    bevelThickness: 0.06,
     curveSegments: 32,
   };
 
-  // Brushed dark titanium / obsidian studio finish with subtle rim catchlights
-  const primaryMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#262b36"),
-    metalness: 0.88,
-    roughness: 0.24,
-    clearcoat: 0.85,
-    clearcoatRoughness: 0.16,
-    reflectivity: 0.9,
-  });
-
-  const secondaryMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#1b1f29"),
-    metalness: 0.9,
-    roughness: 0.28,
-    clearcoat: 0.8,
-    clearcoatRoughness: 0.2,
+  // Glossy anodized finish using exact vertex colors from /public/logo.svg
+  const logoMat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    metalness: 0.25,
+    roughness: 0.22,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.14,
     reflectivity: 0.85,
   });
 
   const addShape = (
     shape: THREE.Shape,
-    mat: THREE.Material,
+    topHex: string,
+    bottomHex: string,
     zOffset = 0
   ) => {
     const geom = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-    geom.translate(0, 0, -0.24 + zOffset);
-    const mesh = new THREE.Mesh(geom, mat);
+    geom.translate(0, 0, -0.23 + zOffset);
+    applyVerticalGradient(geom, topHex, bottomHex);
+    const mesh = new THREE.Mesh(geom, logoMat);
     group.add(mesh);
   };
 
@@ -68,7 +94,7 @@ function buildAkaLogoGroup(): THREE.Group {
     const rCap = 25.5;
     const rArch = 51;
 
-    // Left bar: outer top arch + bottom rounded cap
+    // Left bar: #29D6F6 (top) -> #2D71E6 (bottom)
     const left = new THREE.Shape();
     left.moveTo(toX(xStart), toY(381));
     left.lineTo(toX(xStart), toY(180.5));
@@ -89,9 +115,9 @@ function buildAkaLogoGroup(): THREE.Group {
       Math.PI,
       true
     );
-    addShape(left, primaryMat, 0.02);
+    addShape(left, "#29D6F6", "#2D71E6", 0.02);
 
-    // Right bar: outer top arch + bottom rounded cap
+    // Right bar: #2C70E5 (top) -> #28D5F5 (bottom)
     const right = new THREE.Shape();
     right.moveTo(toX(xMid), toY(381));
     right.lineTo(toX(xMid), toY(129.5));
@@ -112,38 +138,38 @@ function buildAkaLogoGroup(): THREE.Group {
       Math.PI,
       true
     );
-    addShape(right, secondaryMat, -0.02);
+    addShape(right, "#2C70E5", "#28D5F5", -0.02);
   };
 
   // 1 & 2: Left "A"
   addArchPillarPair(75);
 
-  // 3: Center "K" vertical capsule (x: 203..254, y: 129.5..406.5)
+  // 3: Center "K" vertical capsule: #29D6F6 (top) -> #2D71E6 (bottom)
   const kStem = new THREE.Shape();
   kStem.moveTo(toX(203), toY(381));
   kStem.lineTo(toX(203), toY(155));
   kStem.absarc(toX(228.5), toY(155), 25.5 * scale, Math.PI, 0, true);
   kStem.lineTo(toX(254), toY(381));
   kStem.absarc(toX(228.5), toY(381), 25.5 * scale, 0, Math.PI, true);
-  addShape(kStem, primaryMat, 0.04);
+  addShape(kStem, "#29D6F6", "#2D71E6", 0.03);
 
-  // 4: Center "K" upper wing (x: 254..305, y: 129.5..268)
+  // 4: Center "K" upper wing: #2D71E6 (top) -> #29D6F6 (bottom)
   const kUpper = new THREE.Shape();
   kUpper.moveTo(toX(254), toY(268));
   kUpper.lineTo(toX(254), toY(155));
   kUpper.absarc(toX(279.5), toY(155), 25.5 * scale, Math.PI, 0, true);
   kUpper.lineTo(toX(305), toY(217));
   kUpper.absarc(toX(254), toY(217), 51 * scale, 0, -Math.PI / 2, true);
-  addShape(kUpper, secondaryMat, -0.02);
+  addShape(kUpper, "#2D71E6", "#29D6F6", -0.02);
 
-  // 5: Center "K" lower wing (x: 254..305, y: 267.5..406)
+  // 5: Center "K" lower wing: #2C70E5 (top) -> #28D5F5 (bottom)
   const kLower = new THREE.Shape();
   kLower.moveTo(toX(254), toY(380.5));
   kLower.lineTo(toX(254), toY(267.5));
   kLower.absarc(toX(254), toY(318.5), 51 * scale, Math.PI / 2, 0, true);
   kLower.lineTo(toX(305), toY(380.5));
   kLower.absarc(toX(279.5), toY(380.5), 25.5 * scale, 0, Math.PI, true);
-  addShape(kLower, secondaryMat, -0.02);
+  addShape(kLower, "#2C70E5", "#28D5F5", -0.02);
 
   // 6 & 7: Right "A"
   addArchPillarPair(331);
@@ -176,7 +202,7 @@ export function AkaLogo3D({ pointerRef, className = "" }: AkaLogo3DProps) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.15;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
@@ -187,25 +213,24 @@ export function AkaLogo3D({ pointerRef, className = "" }: AkaLogo3DProps) {
     );
     camera.position.set(0, 0, 8.2);
 
-    // Studio monochrome key, rim, and fill lights (no colored background glow)
-    const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+    // Balanced neutral studio lights so the exact #29D6F6 <-> #2D71E6 logo colors stay true
+    const ambient = new THREE.AmbientLight(0xffffff, 1.45);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
     keyLight.position.set(4, 5, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xe2e8f0, 2.2);
-    rimLight.position.set(-5, -3, -4);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    fillLight.position.set(-4, -2, 4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xe0f2fe, 1.3);
+    rimLight.position.set(-4, 4, -5);
     scene.add(rimLight);
 
-    const topRim = new THREE.DirectionalLight(0xffffff, 1.5);
-    topRim.position.set(0, 6, -3);
-    scene.add(topRim);
-
     const logoGroup = buildAkaLogoGroup();
-    // Initial three-quarter 3D angle so depth & bevels are immediately visible
-    logoGroup.rotation.set(0.14, -0.28, 0);
+    logoGroup.rotation.set(0.14, -0.26, 0);
     scene.add(logoGroup);
 
     const resize = () => {

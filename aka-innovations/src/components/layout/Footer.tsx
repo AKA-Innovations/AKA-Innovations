@@ -193,21 +193,21 @@ export function Footer() {
       ref={footerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-[88vh] bg-[#050608] text-slate-200 overflow-hidden font-geist border-t border-white/10 select-none"
+      className="relative w-full min-h-[88vh] bg-[#0a0d14] text-slate-200 overflow-hidden font-geist border-t border-white/10 select-none"
       style={{ perspective: "1400px" }}
     >
-      {/* Liquid Wine Pour-Down Curtain Wrapper — Pure Neutral Dark Surface */}
+      {/* Liquid Wine Pour-Down Curtain Wrapper — Balanced Dark Surface */}
       <div
         ref={wineCurtainRef}
-        className="relative w-full min-h-[88vh] flex flex-col justify-between bg-[#050608]"
+        className="relative w-full min-h-[88vh] flex flex-col justify-between bg-[#0a0d14]"
       >
-        {/* Architectural Hairline Grid + Real 3D Extruded AKA Logo Model */}
+        {/* Architectural Hairline Grid + Softened, Dormant 3D Extruded AKA Logo Model */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden flex items-center justify-center"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden flex items-center justify-center"
         >
           <svg
-            className="absolute inset-0 w-full h-full opacity-[0.05]"
+            className="absolute inset-0 w-full h-full opacity-[0.04]"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
@@ -233,11 +233,12 @@ export function Footer() {
             <rect width="100%" height="100%" fill="url(#footer-arch-grid)" />
           </svg>
 
-          {/* Real-time WebGL 3D Extruded AKA Monogram (transparent background, no glow blobs) */}
+          {/* Dormant, softly blurred WebGL 3D AKA Monogram behind balanced dark scrim */}
           <AkaLogo3D
             pointerRef={pointerRef}
-            className="w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] opacity-65"
+            className="w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] opacity-25 blur-[6px]"
           />
+          <div className="absolute inset-0 bg-[#0a0d14]/40 backdrop-blur-[1px]" />
         </div>
 
         {/* Liquid Meniscus Wave sweeping down during reveal */}
@@ -262,18 +263,18 @@ export function Footer() {
         </svg>
 
         {/* Main Content Container */}
-        <div className="relative z-10 container mx-auto px-5 sm:px-8 lg:px-12 max-w-7xl pt-12 pb-8 flex-1 flex flex-col justify-between gap-12">
+        <div className="relative z-20 container mx-auto px-5 sm:px-8 lg:px-12 max-w-7xl pt-12 pb-8 flex-1 flex flex-col justify-between gap-12">
           {/* Top Architectural Meta Bar */}
-          <div className="footer-pour-block flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 text-[11px] font-mono uppercase tracking-[0.22em] text-slate-400">
+          <div className="footer-pour-block flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/15 text-[11px] font-mono uppercase tracking-[0.2em] text-slate-200">
             <div className="flex items-center gap-3">
-              <span className="inline-block w-2 h-2 rounded-full bg-white/70" />
+              <span className="inline-block w-2 h-2 rounded-full bg-white/80" />
               <span>Let&apos;s build software that lasts.</span>
             </div>
             <div className="flex items-center gap-4">
-              <span className="hidden sm:inline text-slate-500">
+              <span className="hidden sm:inline text-slate-300">
                 Lucknow, Uttar Pradesh, India
               </span>
-              <span className="text-slate-300 font-semibold">
+              <span className="text-white font-semibold">
                 IST &rarr; {istTime}
               </span>
             </div>
@@ -282,13 +283,13 @@ export function Footer() {
           {/* Editorial Hero CTA Row */}
           <div className="footer-pour-block grid grid-cols-1 lg:grid-cols-12 gap-8 items-end py-2">
             <div className="lg:col-span-8">
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.05]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.05]">
                 Ready to build{" "}
-                <span className="block text-slate-300">
+                <span className="block text-slate-200">
                   something bold?
                 </span>
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
                 Custom web platforms, mobile apps, and AI-enabled workflows—engineered alongside standalone products including School Operating System, Farm Mitra, and Health Connect.
               </p>
             </div>
@@ -296,7 +297,7 @@ export function Footer() {
             <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-5">
               <Link
                 href="/contact?subject=Custom+Software+Project"
-                className="group inline-flex items-center justify-between gap-6 pb-3 border-b border-white/30 hover:border-white text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-white transition-all"
+                className="group inline-flex items-center justify-between gap-6 pb-3 border-b border-white/40 hover:border-white text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-white transition-all"
               >
                 <span>Start a Collaboration</span>
                 <ArrowUpRight
@@ -309,20 +310,20 @@ export function Footer() {
           </div>
 
           {/* Navigation & Direct Contact Matrix */}
-          <div className="footer-pour-block grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 py-8 border-y border-white/10 text-xs">
+          <div className="footer-pour-block grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 py-8 border-y border-white/15 text-xs">
             {/* Business Enquiry */}
             <div className="col-span-2 sm:col-span-1 lg:col-span-2 space-y-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
                 Business Enquiry
               </h3>
-              <div className="space-y-2 text-sm">
+              <div className="space-y-1.5 text-sm">
                 <a
                   href="mailto:admin@akainnovations.com"
-                  className="block font-medium text-white hover:text-slate-300 transition-colors"
+                  className="block font-medium text-white hover:text-cyan-300 transition-colors"
                 >
                   E. admin@akainnovations.com
                 </a>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-300">
                   Lucknow, Uttar Pradesh, India
                 </p>
               </div>
@@ -332,7 +333,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-slate-300 hover:text-white hover:border-white/35 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 bg-white/5 text-xs text-slate-200 hover:text-white hover:border-white/45 transition-colors"
                 >
                   <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Instagram</span>
@@ -342,7 +343,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-slate-300 hover:text-white hover:border-white/35 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 bg-white/5 text-xs text-slate-200 hover:text-white hover:border-white/45 transition-colors"
                 >
                   <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>LinkedIn</span>
@@ -352,10 +353,10 @@ export function Footer() {
 
             {/* Company */}
             <div className="space-y-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
                 Company
               </h3>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="space-y-2 text-slate-200">
                 {COMPANY_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
@@ -371,10 +372,10 @@ export function Footer() {
 
             {/* Products */}
             <div className="space-y-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
                 Products
               </h3>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="space-y-2 text-slate-200">
                 {PRODUCT_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
@@ -390,10 +391,10 @@ export function Footer() {
 
             {/* Services */}
             <div className="space-y-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
                 Services
               </h3>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="space-y-2 text-slate-200">
                 {SERVICE_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
@@ -409,10 +410,10 @@ export function Footer() {
 
             {/* Legal & Guides */}
             <div className="space-y-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
+              <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
                 Legal &amp; Guides
               </h3>
-              <ul className="space-y-2 text-slate-400">
+              <ul className="space-y-2 text-slate-200">
                 {LEGAL_GUIDE_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
@@ -429,20 +430,20 @@ export function Footer() {
 
           {/* Bottom Copyright + Interactive 3D Scanline Wordmark */}
           <div className="footer-pour-block space-y-6">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[11px] font-mono text-slate-500">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[11px] font-mono text-slate-300">
               <p>
                 &copy; {new Date().getFullYear()} AKA Innovations. All rights reserved.
               </p>
               <div className="flex items-center gap-6">
                 <Link
                   href="/privacy-policy"
-                  className="hover:text-slate-200 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </Link>
                 <Link
                   href="/terms-conditions"
-                  className="hover:text-slate-200 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Terms of Service
                 </Link>
