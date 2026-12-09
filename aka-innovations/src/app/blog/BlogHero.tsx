@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 
@@ -43,12 +44,12 @@ export function BlogHero() {
             </p>
 
             <div className="mb-8 flex justify-center">
-              <a
+              <Link
                 href="/blog/submit"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 transition-all shadow-md shadow-amber-400/20 active:scale-95"
               >
                 ✍️ Write & Submit Article for Review
-              </a>
+              </Link>
             </div>
 
             <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center gap-6 text-xs text-slate-500 font-mono">
