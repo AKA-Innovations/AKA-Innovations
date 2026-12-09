@@ -65,7 +65,7 @@ export default async function HealthConnectPage() {
     };
 
     return (
-        <main className="min-h-screen bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta selection:bg-cyan-400/20 selection:text-cyan-600 transition-colors duration-300">
+        <main className="min-h-screen overflow-x-clip bg-white dark:bg-[#07111f] text-slate-900 dark:text-slate-100 font-jakarta selection:bg-cyan-400/20 selection:text-cyan-600 transition-colors duration-300">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

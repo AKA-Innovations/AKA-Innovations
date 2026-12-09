@@ -95,7 +95,7 @@ export default async function ServicesPage() {
   ];
 
   return (
-    <main className="min-h-screen w-full flex flex-col bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist selection:bg-cyan-400/20 selection:text-cyan-600 transition-colors duration-300">
+    <main className="min-h-screen w-full flex flex-col overflow-x-clip bg-white dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist selection:bg-cyan-400/20 selection:text-cyan-600 transition-colors duration-300">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

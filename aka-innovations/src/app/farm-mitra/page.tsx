@@ -137,7 +137,7 @@ export default async function FarmMitraPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-white dark:bg-[#061311] text-slate-900 dark:text-slate-100 font-geist selection:bg-emerald-500/20 selection:text-emerald-700 transition-colors duration-300">
+    <main className="min-h-screen overflow-x-clip bg-white dark:bg-[#061311] text-slate-900 dark:text-slate-100 font-geist selection:bg-emerald-500/20 selection:text-emerald-700 transition-colors duration-300">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

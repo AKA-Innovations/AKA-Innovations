@@ -114,7 +114,7 @@ export function FarmHero({ content }: { content?: FarmHeroContent }) {
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>Download Android APK</span>
-                  <span className="text-[11px] font-mono bg-white/20 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-mono bg-white/20 px-2 py-0.5 rounded-md whitespace-nowrap">
                     {apkVersion} · {apkSize}
                   </span>
                 </a>

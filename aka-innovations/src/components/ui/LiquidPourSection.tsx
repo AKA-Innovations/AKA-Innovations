@@ -253,9 +253,10 @@ export function LiquidPourSection({
 
       const rgb = isDark ? palette.darkRgb : palette.lightRgb;
       const grad = ctx.createLinearGradient(0, 0, 0, height);
-      grad.addColorStop(0, `rgba(${rgb}, 0.78)`);
-      grad.addColorStop(0.28, `rgba(${rgb}, 0.93)`);
-      grad.addColorStop(1, `rgba(${rgb}, 0.98)`);
+      grad.addColorStop(0, `rgba(${rgb}, 0.84)`);
+      grad.addColorStop(0.16, `rgba(${rgb}, 0.97)`);
+      grad.addColorStop(0.35, `rgba(${rgb}, 1)`);
+      grad.addColorStop(1, `rgba(${rgb}, 1)`);
       ctx.fillStyle = grad;
       ctx.fill();
 

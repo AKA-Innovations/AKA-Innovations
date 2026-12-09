@@ -73,19 +73,20 @@ export function ContactClient() {
         }
     };
     return (
-        <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center py-16 px-4">
+        <section className="relative min-h-screen w-full overflow-hidden flex items-center justify-center pt-24 pb-16 sm:py-16 px-4">
             {/* Back Button */}
             <motion.button
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
                 onClick={() => router.back()}
-                className="absolute top-6 left-6 md:top-10 md:left-10 z-50 p-3 bg-white/20 dark:bg-slate-900/40 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-full shadow-lg text-gray-900 dark:text-white hover:bg-white/40 dark:hover:bg-slate-800/40 transition-colors"
+                aria-label="Go back"
+                className="absolute top-4 left-4 md:top-10 md:left-10 z-50 p-2.5 sm:p-3 bg-white/30 dark:bg-slate-900/50 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-full shadow-lg text-gray-900 dark:text-white hover:bg-white/40 dark:hover:bg-slate-800/40 transition-colors"
             >
-                <ArrowLeft size={24} />
+                <ArrowLeft size={20} />
             </motion.button>
             {/* Animated Background Orbs */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-40 dark:opacity-35">
                 {/* Top Left Purple Orb */}
                 <motion.div
                     animate={{
@@ -153,8 +154,8 @@ export function ContactClient() {
             {/* Main Container */}
             <div className="relative z-10 w-full max-w-6xl flex flex-col items-center">
                 {/* Page Header */}
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-3">
+                <div className="text-center mb-10 sm:mb-12 px-2">
+                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-3">
                         Contact AKA Innovations
                     </h1>
                     <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mx-auto">

@@ -53,7 +53,7 @@ export default async function Home() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col relative">
+    <div className="min-h-screen w-full flex flex-col relative overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

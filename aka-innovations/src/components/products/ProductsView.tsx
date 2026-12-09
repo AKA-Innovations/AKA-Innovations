@@ -163,20 +163,20 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
       </div>
 
       <div className="sticky top-0 z-0">
-        <section className="relative min-h-screen flex flex-col justify-center pt-28 pb-16 px-6 sm:px-12 max-w-7xl mx-auto text-center">
+        <section className="relative min-h-[80vh] lg:min-h-screen flex flex-col justify-start lg:justify-center pt-28 pb-16 px-4 sm:px-12 max-w-7xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md mb-8 shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md mb-6 sm:mb-8 shadow-sm mx-auto"
           >
             <LayoutDashboard className="w-4 h-4 text-emerald-600" aria-hidden="true" />
-            <span className="text-slate-600 dark:text-slate-300 text-sm font-medium tracking-wide">
+            <span className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-medium tracking-wide">
               {content?.heroBadge || "Product Directory"}
             </span>
           </motion.div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 dark:text-white mb-5 tracking-tight leading-tight flex flex-wrap justify-center gap-x-3">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-slate-900 dark:text-white mb-5 tracking-tight leading-tight flex flex-wrap justify-center gap-x-3">
             {headingWords.map((word, wIdx) => (
               <span key={wIdx} className="inline-block py-0.5">
                 {word}

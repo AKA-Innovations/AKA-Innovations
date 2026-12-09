@@ -458,7 +458,7 @@ export function Footer() {
               aria-hidden="true"
             >
               <svg
-                viewBox="0 0 1200 175"
+                viewBox="0 0 1320 165"
                 className="w-full h-auto block"
                 role="img"
                 aria-label="AKA Innovations"
@@ -482,12 +482,12 @@ export function Footer() {
                   <mask id="aka-wordmark-mask">
                     <text
                       x="50%"
-                      y="138"
+                      y="128"
                       textAnchor="middle"
                       fill="white"
-                      fontSize="124"
+                      fontSize="106"
                       fontWeight="800"
-                      letterSpacing="-3"
+                      letterSpacing="-2"
                       fontFamily="var(--font-geist-sans), system-ui, sans-serif"
                     >
                       AKA INNOVATIONS
@@ -497,15 +497,15 @@ export function Footer() {
 
                 {/* Base subtle monochrome fill */}
                 <rect
-                  width="1200"
-                  height="175"
+                  width="1320"
+                  height="165"
                   fill="rgba(255,255,255,0.08)"
                   mask="url(#aka-wordmark-mask)"
                 />
                 {/* Crisp horizontal scanlines */}
                 <rect
-                  width="1200"
-                  height="175"
+                  width="1320"
+                  height="165"
                   fill="url(#aka-scanlines)"
                   mask="url(#aka-wordmark-mask)"
                 />

@@ -59,14 +59,14 @@ export function WhatsAppButton({
   }
 
   return (
-    <div className={`fixed bottom-6 right-6 z-50 flex flex-col items-end ${className}`}>
+    <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end ${className}`}>
       <AnimatePresence>
         {showTooltip && (
           <motion.div
             initial={{ opacity: 0, y: 10, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
-            className="mb-3 mr-1 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-3.5 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-slate-100 dark:border-slate-800 flex items-center gap-3 max-w-[260px] relative text-sm font-medium"
+            className="hidden sm:flex mb-3 mr-1 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-3.5 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-slate-100 dark:border-slate-800 items-center gap-3 max-w-[260px] relative text-sm font-medium"
           >
             <div className="absolute right-6 bottom-[-6px] w-3 h-3 bg-white dark:bg-slate-900 border-r border-b border-slate-100 dark:border-slate-800 rotate-45" />
             <span>Need help? Chat with us on WhatsApp!</span>
@@ -89,7 +89,7 @@ export function WhatsAppButton({
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={handleOpenWhatsApp}
-        className="relative group flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_24px_rgba(37,211,102,0.6)] transition-all cursor-pointer overflow-visible"
+        className="relative group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] text-white shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:shadow-[0_6px_24px_rgba(37,211,102,0.6)] transition-all cursor-pointer overflow-visible"
         aria-label="Contact us on WhatsApp"
       >
         {/* Pulsing ring */}
