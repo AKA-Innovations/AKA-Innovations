@@ -126,8 +126,10 @@ export default async function ServicesPage() {
             <BuiltForOperations />
           </div>
 
-          {/* 6. How We Work: 6-Stage Problem → Production Pipeline */}
-          <DeliveryMethodology />
+          {/* 6. How We Work: desktop md+ */}
+          <div className="hidden md:block">
+            <DeliveryMethodology />
+          </div>
 
           <div className="hidden md:block">
             {/* 7. Engagement Models: 4 Ways to Work With AKA */}

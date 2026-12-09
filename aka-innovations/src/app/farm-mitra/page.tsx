@@ -165,8 +165,10 @@ export default async function FarmMitraPage() {
         </LiquidPourSection>
 
         <div className="bg-white dark:bg-[#061311]">
-          {/* 3. Live Voice, Bigha Calculator & FIFO Settlement Playground */}
-          <FarmInteractivePlayground />
+          {/* 3. Live Voice, Bigha Calculator & FIFO Settlement Playground (desktop md+) */}
+          <div className="hidden md:block">
+            <FarmInteractivePlayground />
+          </div>
 
           {/* 4 & 5. Features, Multi-Device Sync + APK Card, Khatabook Matrix, FAQ & CTA */}
           <FarmComparisonAndCTA content={pageContent} />

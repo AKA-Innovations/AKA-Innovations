@@ -305,7 +305,9 @@ export function Footer() {
                   aria-hidden="true"
                 />
               </Link>
-              <GooglePreferredSourceButton variant="button" />
+              <div className="hidden sm:block">
+                <GooglePreferredSourceButton variant="button" />
+              </div>
             </div>
           </div>
 
@@ -389,8 +391,8 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Services */}
-            <div className="space-y-3">
+            {/* Services — desktop md+ */}
+            <div className="hidden md:block space-y-3">
               <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
                 Services
               </h3>
@@ -408,8 +410,8 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Legal & Guides */}
-            <div className="space-y-3">
+            {/* Legal & Guides — desktop md+ (Privacy & Terms stay in bottom bar) */}
+            <div className="hidden md:block space-y-3">
               <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300">
                 Legal &amp; Guides
               </h3>

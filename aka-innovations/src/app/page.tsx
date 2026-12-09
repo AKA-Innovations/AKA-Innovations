@@ -66,12 +66,14 @@ export default async function Home() {
       <div className="relative z-10">
         <Saas3DShowcase />
         <div className="bg-slate-50 dark:bg-[#05060b]">
-          <HowWeWork processSteps={processSteps} />
+          <div className="hidden md:block">
+            <HowWeWork processSteps={processSteps} />
+            <FeaturedSolutions />
+            <Team teamMembers={teamMembers} />
+            <Contact />
+          </div>
           <ConceptBuilds projects={projects} />
-          <FeaturedSolutions />
           <Services services={services} />
-          <Team teamMembers={teamMembers} />
-          <Contact />
           <Footer />
         </div>
       </div>

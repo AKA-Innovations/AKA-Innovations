@@ -98,13 +98,13 @@ export default async function SchoolERPPage() {
                     <div className="hidden md:block">
                         <DualEngine />
                         <AgentWorkforce content={pageContent} />
+                        <ModuleGrid content={pageContent} />
                     </div>
-                    <ModuleGrid content={pageContent} />
                     <LiveDemo />
                     <div className="hidden md:block">
                         <SocialProof />
+                        <FAQ faqs={faqs} content={pageContent} />
                     </div>
-                    <FAQ faqs={faqs} content={pageContent} />
                     <FinalCTA content={pageContent} />
                     <Footer />
                 </div>
