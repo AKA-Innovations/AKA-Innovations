@@ -21,6 +21,7 @@ const navItems = [
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [hoveredProduct, setHoveredProduct] = useState(false);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
@@ -92,14 +93,14 @@ export function Header() {
         {/* Left: Brand Mark */}
         <Link
           href="/"
-          className="pointer-events-auto inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/75 dark:bg-[#0b101c]/70 backdrop-blur-xl border border-slate-200/70 dark:border-white/10 shadow-sm text-base lg:text-lg font-bold tracking-tight text-slate-900 dark:text-white shrink-0 whitespace-nowrap hover:border-slate-300 dark:hover:border-white/25 transition-colors"
+          className="pointer-events-auto inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/75 dark:bg-[#0b101c]/70 backdrop-blur-xl border border-slate-200/70 dark:border-white/10 shadow-sm text-sm sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 dark:text-white shrink-0 whitespace-nowrap hover:border-slate-300 dark:hover:border-white/25 transition-colors"
         >
           <Image
             src="/logo.svg"
             alt="AKA Innovations Logo"
             width={32}
             height={32}
-            className="h-7 w-auto shrink-0"
+            className="h-6 sm:h-7 w-auto shrink-0"
           />
           {!isProductPage && <span>AKA Innovations</span>}
           {isHealthPage && (
@@ -371,7 +372,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Glassmorphic Drawer */}
+      {/* Mobile Glassmorphic Drawer — sized to fit viewport & smoothly scrollable */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -379,42 +380,60 @@ export function Header() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto lg:hidden mt-3 mx-auto max-w-2xl rounded-2xl border border-slate-200/90 dark:border-white/15 bg-white/95 dark:bg-[#0b101c]/95 backdrop-blur-2xl shadow-2xl overflow-hidden"
+            className="pointer-events-auto lg:hidden mt-2.5 mx-auto max-w-md max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200/90 dark:border-white/15 bg-white/95 dark:bg-[#0b101c]/95 backdrop-blur-2xl shadow-2xl"
           >
-            <nav className="flex flex-col p-5 gap-1.5 w-full">
+            <nav className="flex flex-col p-4 gap-1 w-full">
               {navItems.map((item) => {
                 if (item.name === "Products") {
                   return (
-                    <div key={item.name} className="flex flex-col gap-1.5 py-1">
-                      <Link
-                        href="/products"
-                        className={cn(
-                          "text-base font-semibold px-3 py-2 rounded-xl transition-colors",
-                          pathname === "/products"
-                            ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300"
-                            : "text-slate-900 dark:text-white"
-                        )}
-                        onClick={() => setIsOpen(false)}
-                      >
-                        Products
-                      </Link>
-                      <div className="pl-4 flex flex-col gap-1 border-l border-slate-200 dark:border-white/10 ml-3">
-                        {productLinks.map((product) => (
-                          <Link
-                            key={product.href}
-                            href={product.href}
+                    <div key={item.name} className="flex flex-col gap-1 py-0.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <Link
+                          href="/products"
+                          className={cn(
+                            "flex-1 text-sm font-semibold px-3 py-2 rounded-xl transition-colors",
+                            pathname === "/products"
+                              ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300"
+                              : "text-slate-900 dark:text-white"
+                          )}
+                          onClick={() => setIsOpen(false)}
+                        >
+                          Products
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileProductsOpen((prev) => !prev)}
+                          aria-expanded={mobileProductsOpen}
+                          aria-label="Toggle product links"
+                          className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        >
+                          <ChevronDown
                             className={cn(
-                              "text-sm font-medium py-1.5 px-3 transition-colors rounded-lg",
-                              pathname === product.href
-                                ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300"
-                                : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
+                              "w-4 h-4 transition-transform duration-200",
+                              mobileProductsOpen ? "rotate-180" : ""
                             )}
-                            onClick={() => setIsOpen(false)}
-                          >
-                            {product.title}
-                          </Link>
-                        ))}
+                          />
+                        </button>
                       </div>
+                      {mobileProductsOpen && (
+                        <div className="pl-3 flex flex-col gap-0.5 border-l border-slate-200 dark:border-white/10 ml-3 pb-1">
+                          {productLinks.map((product) => (
+                            <Link
+                              key={product.href}
+                              href={product.href}
+                              className={cn(
+                                "text-xs font-medium py-1.5 px-2.5 transition-colors rounded-lg",
+                                pathname === product.href
+                                  ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300"
+                                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/5"
+                              )}
+                              onClick={() => setIsOpen(false)}
+                            >
+                              {product.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   );
                 }
@@ -425,7 +444,7 @@ export function Header() {
                     key={item.name}
                     href={item.href}
                     className={cn(
-                      "text-base font-medium py-2 px-3 rounded-xl transition-colors",
+                      "text-sm font-medium py-2 px-3 rounded-xl transition-colors",
                       isActive
                         ? "bg-slate-100 dark:bg-white/10 text-emerald-700 dark:text-lime-300 font-semibold"
                         : "text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5"
@@ -440,7 +459,7 @@ export function Header() {
               <Link
                 href="/contact?subject=Custom+Software+Project"
                 onClick={() => setIsOpen(false)}
-                className="mt-3 inline-flex items-center justify-center gap-2 w-full rounded-xl px-5 py-3 text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity"
+                className="mt-2 inline-flex items-center justify-center gap-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
