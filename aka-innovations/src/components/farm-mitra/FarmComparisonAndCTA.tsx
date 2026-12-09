@@ -365,8 +365,14 @@ export function FarmComparisonAndCTA({
                   <Download className="w-5 h-5" aria-hidden="true" />
                   Download APK Now ({apkVersion})
                 </a>
+                <Link
+                  href="/contact?subject=Farm+Mitra"
+                  className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-bold text-teal-50 bg-black/20 border border-white/20 hover:bg-black/30 transition-colors"
+                >
+                  Need help or co-op setup? Contact Lucknow Team →
+                </Link>
                 <p className="text-[11px] font-mono text-center text-teal-100/80">
-                  Package: com.karangangar.farmmitramobile · Android 8.0+
+                  Built for North India Bigha billing · Local IndexedDB/SQLite backup + Cloud sync · Support: admin@akainnovations.com
                 </p>
               </div>
             </div>
@@ -384,7 +390,7 @@ export function FarmComparisonAndCTA({
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-800 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                {content?.comparisonBadge || "Farm Mitra vs. Generic Khatabook"}
+                {content?.comparisonBadge || "Agri-Native vs. General Ledger Comparison"}
               </span>
               <h2
                 id="farm-compare-heading"

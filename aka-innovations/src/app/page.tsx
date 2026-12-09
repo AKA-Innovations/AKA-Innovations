@@ -21,8 +21,8 @@ import {
 export const revalidate = 60; // Revalidate static ISR cache every 60 seconds
 
 export const metadata: Metadata = {
-  title: "AKA Innovations | Product-First Engineering Team",
-  description: "We are an engineering team helping businesses design, build, and scale custom digital systems like Education Management SaaS, School ERP and Healthcare monitoring systems. No fluff, just shipping.",
+  title: { absolute: "AKA Innovations | Software Products & Custom Engineering" },
+  description: "AKA Innovations builds and supports software for schools and growing businesses—from Agentic School ERP to custom web, mobile, and automation systems.",
   alternates: { canonical: '/' },
 };
 

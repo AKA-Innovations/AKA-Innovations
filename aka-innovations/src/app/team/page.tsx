@@ -8,8 +8,8 @@ import TeamClient from "./TeamClient";
 export const revalidate = 60; // Revalidate dynamic team page every 60s
 
 export const metadata: Metadata = {
-  title: "Engineering Team | AKA Innovations",
-  description: "Meet the product engineers, architects, and technical leads building scalable SaaS, School ERP, and healthcare monitoring platforms at AKA Innovations.",
+  title: "Engineering Team",
+  description: "Meet the builders and engineering leaders behind School ERP, Farm Mitra, and custom software projects at AKA Innovations in Lucknow, Uttar Pradesh.",
   alternates: { canonical: '/team' },
 };
 

@@ -6,10 +6,10 @@ import { pourSectionReveal, useGsapContext } from '@/lib/gsap';
 import { ScrollMetric } from '@/components/ui/ScrollMetric';
 
 const stats = [
-  { value: '99.99%', label: 'Platform Uptime SLA', sub: 'Single-tenant isolated cloud vault' },
-  { value: '250k+', label: 'Active Care Encounters', sub: 'Across 140+ clinical networks' },
-  { value: '< 2s', label: 'Triage Alert Latency', sub: 'Real-time telemetry event bus' },
-  { value: '100%', label: 'HIPAA & GDPR Compliant', sub: 'AES-256 encrypted at rest & transit' }
+  { value: 'Single-Tenant', label: 'Isolated Clinical Vaults', sub: 'Dedicated schema per organization' },
+  { value: 'HL7 / FHIR', label: 'Interoperability Schema', sub: 'Structured clinical data exchange' },
+  { value: 'Event-Driven', label: 'Vitals Telemetry Bus', sub: 'Threshold alerts for care teams' },
+  { value: 'AES-256', label: 'Encryption Architecture', sub: 'At-rest & in-transit security design' }
 ];
 
 export const TrustSection = () => {
@@ -42,6 +42,9 @@ export const TrustSection = () => {
               <p className="text-xs text-slate-500 dark:text-slate-400 font-normal">{st.sub}</p>
             </div>
           ))}
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-8">
+            Note: Health-Connect is offered as customizable healthcare PaaS architecture and pilot software. Regulatory certifications (such as HIPAA BAA or regional clinical approvals) are completed jointly with the deploying healthcare provider.
+          </p>
         </div>
 
         {/* Integration Logo Wall */}

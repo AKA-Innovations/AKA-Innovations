@@ -9,16 +9,8 @@ interface GooglePreferredSourceProps {
   className?: string;
 }
 
-export function GooglePreferredSourceButton({
-  variant = "button",
-  domain = "akainnovations.com",
-  className = "",
-}: GooglePreferredSourceProps) {
-  // Official Google Preferred Sources deeplink URL
-  const googlePreferencesUrl = `https://www.google.com/preferences/source?q=${encodeURIComponent(domain)}`;
-
-  // SVG Google 4-color 'G' icon
-  const GoogleIcon = () => (
+function GoogleIcon() {
+  return (
     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
       <path
         fill="#4285F4"
@@ -38,6 +30,15 @@ export function GooglePreferredSourceButton({
       />
     </svg>
   );
+}
+
+export function GooglePreferredSourceButton({
+  variant = "button",
+  domain = "akainnovations.com",
+  className = "",
+}: GooglePreferredSourceProps) {
+  // Official Google Preferred Sources deeplink URL
+  const googlePreferencesUrl = `https://www.google.com/preferences/source?q=${encodeURIComponent(domain)}`;
 
   // Variant 1: Compact Navbar / Header Badge
   if (variant === "badge") {
@@ -92,10 +93,10 @@ export function GooglePreferredSourceButton({
             </span>
           </div>
           <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-            Follow AKA Innovations on Google Search
+            Follow AKA Innovations on Google
           </h3>
           <p className="text-xs text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
-            Add <strong className="text-slate-900 dark:text-white font-medium">{domain}</strong> to your Google Source Preferences to get our latest software architecture deep-dives, School ERP updates, and engineering insights highlighted first in your search results and AI Overviews.
+            Select <strong className="text-slate-900 dark:text-white font-medium">{domain}</strong> in your Google Source Preferences if you want to see more of our School ERP updates, product documentation, and engineering notes while searching Google.
           </p>
         </div>
 
@@ -108,20 +109,20 @@ export function GooglePreferredSourceButton({
           className="shrink-0 inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/20 transition-all hover:scale-105 active:scale-95"
         >
           <GoogleIcon />
-          <span>Add Preferred Source</span>
+          <span>Follow on Google</span>
           <ExternalLink className="w-3.5 h-3.5 opacity-80" />
         </a>
       </div>
 
-      {/* Trust pill footer */}
+      {/* Supporting note */}
       <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400">
         <span className="flex items-center gap-1">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Domain-level verified
+          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Official domain preference
         </span>
         <span>•</span>
-        <span>Prioritized in Google Search & AI Overviews</span>
+        <span>Managed inside your Google Search preferences</span>
         <span>•</span>
-        <span>No sign-up required</span>
+        <span>Optional reader shortcut</span>
       </div>
     </div>
   );

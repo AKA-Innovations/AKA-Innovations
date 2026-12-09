@@ -10,10 +10,10 @@ export default function PrivacyPolicyPage() {
         <div key="intro" className="space-y-6">
             <h2 className="text-2xl font-bold uppercase mb-4">1. Introduction</h2>
             <p>
-                Welcome to AKA Innovations ("we," "our," or "us"). We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regards to your personal information, please contact us.
+                Welcome to AKA Innovations (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regards to your personal information, please contact us.
             </p>
             <p>
-                This Privacy Policy applies to all information collected through our website (such as akainnovations.com), and/or any related services, sales, marketing or events (we refer to them collectively in this Privacy Policy as the "Services").
+                This Privacy Policy applies to all information collected through our website (such as akainnovations.com), and/or any related services, sales, marketing or events (we refer to them collectively in this Privacy Policy as the &quot;Services&quot;).
             </p>
             <p>
                 Please read this privacy notice carefully as it will help you better understand what we do with the information that we collect.
@@ -68,9 +68,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <div className="mt-8 p-6 border border-gray-900 bg-gray-50/50 text-sm">
                 <p className="font-bold uppercase tracking-wider mb-2">AKA Innovations</p>
-                <p>08 Triveni Tower 3rd Floor, Central Avenue</p>
-                <p>GandhiPutla, Itwari</p>
-                <p>Nagpur 440002, India</p>
+                <p>Lucknow, Uttar Pradesh, India</p>
+                <p>admin@akainnovations.com</p>
             </div>
         </div>
     ];

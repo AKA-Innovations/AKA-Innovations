@@ -191,7 +191,7 @@ const DISCIPLINES: DisciplineConfig[] = [
     whatWeBuild: [
       'Figma design tokens & systematic component kits',
       'High-fidelity interactive prototypes & user journeys',
-      'WCAG 2.1 AAA accessible web & mobile interfaces',
+      'WCAG 2.1 AA accessible web & mobile interfaces',
       'Micro-animations & gesture-driven interaction physics',
       'Design-to-code component libraries in React',
     ],

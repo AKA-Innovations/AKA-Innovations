@@ -65,7 +65,7 @@ const steps = [
     checklist: [
       "Load & stress testing under concurrency spikes",
       "Security reviews & RBAC penetration testing",
-      "WCAG 2.1 AAA accessibility & cross-device checks",
+      "WCAG 2.1 AA accessibility & cross-device checks",
       "Automated unit, integration, and E2E suites",
     ],
     deliverable: "Validation & Benchmark Sign-Off Report",

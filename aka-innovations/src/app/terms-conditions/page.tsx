@@ -64,9 +64,9 @@ const termsContent = {
     contact: {
         title: "6. Contact Us",
         company: "AKA Innovations",
-        addressLine1: "08 Triveni Tower 3rd Floor, Central Avenue",
-        addressLine2: "GandhiPutla, Itwari",
-        addressLine3: "Nagpur 440002, India"
+        addressLine1: "Lucknow, Uttar Pradesh",
+        addressLine2: "India",
+        addressLine3: "admin@akainnovations.com"
     }
 };
 

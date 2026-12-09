@@ -11,8 +11,8 @@ import { getSetting } from '@/lib/cms';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Healthcare Software Development & Medical Apps | AKA Innovations',
-  description: 'Custom HIPAA-compliant medical app development, AI diagnostics integration, telemedicine solutions, and EHR/EMR platforms designed for healthcare providers.',
+  title: 'Healthcare Software Development & Medical Apps',
+  description: 'Custom healthcare application architecture, telemedicine workflows, wearable vitals pipelines, and HL7/FHIR integration engineering.',
   keywords: [
     'Medical App Development',
     'Healthcare Software Engineering',
@@ -129,9 +129,9 @@ export default async function HealthcareSoftwarePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="pour-item p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 transition-all">
             <ShieldCheck className="w-10 h-10 text-cyan-400 mb-6" />
-            <h3 className="text-xl font-bold text-white mb-3">HIPAA & Regulatory Compliance</h3>
+            <h3 className="text-xl font-bold text-white mb-3">Security &amp; Interoperability Design</h3>
             <p className="text-slate-400 text-sm leading-relaxed">
-              End-to-end data encryption at rest and in transit, strict RBAC controls, and audit trails conforming to HIPAA, HL7, and FHIR interoperability standards.
+              Encryption at rest and in transit, strict RBAC controls, audit trails, and HL7/FHIR data adapters structured to support provider compliance audits.
             </p>
           </div>
 

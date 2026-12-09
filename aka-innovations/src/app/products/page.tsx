@@ -5,9 +5,9 @@ import { ProductsView } from "@/components/products/ProductsView";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Products | School ERP & Health Connect | AKA Innovations",
+  title: "Products | School ERP, Farm Mitra & Health Connect",
   description:
-    "Explore AKA Innovations flagship SaaS platforms: Agentic School ERP and Health-Connect continuous care telemetry.",
+    "Explore AKA Innovations software products: Agentic School ERP, Farm Mitra rural agri-ledger, and Health-Connect telemetry architecture.",
   alternates: { canonical: "/products" },
 };
 

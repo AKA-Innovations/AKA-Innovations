@@ -17,8 +17,8 @@ import { TrustSection } from '@/components/producthealth/TrustSection';
 import { FinalCTA } from '@/components/producthealth/FinalCTA';
 
 export const metadata: Metadata = {
-    title: 'Health-Connect PaaS | Continuous Care & Tele-Triage Platform | AKA Innovations',
-    description: 'A continuous care healthcare platform-as-a-service (PaaS). Connect patients with clinicians, stream wearable telemetry, automate triage alerts, and sync EHR records.',
+    title: 'Health-Connect PaaS | Continuous Care & Tele-Triage Architecture',
+    description: 'A continuous care healthcare PaaS architecture designed to connect patients with clinicians, stream wearable vitals, automate triage alerts, and integrate with HL7/FHIR workflows.',
     keywords: [
         'Healthcare PaaS', 'Health-Connect', 'Continuous Care Platform', 
         'Tele-triage Software', 'EMR EHR Integration', 'HIPAA Compliant Healthcare Platform', 

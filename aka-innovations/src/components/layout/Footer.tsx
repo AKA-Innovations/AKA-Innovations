@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 import Image from "next/image";
-import { FooterMetrics } from "./FooterMetrics";
 import { GooglePreferredSourceButton } from "@/components/ui/GooglePreferredSourceButton";
 
 export function Footer() {
@@ -25,34 +24,24 @@ export function Footer() {
               <span>AKA Innovations</span>
             </Link>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Building intelligent solutions for the modern enterprise. Scale your business with our cutting-edge tech.
+              Software products and custom engineering for schools and growing businesses. Lucknow, Uttar Pradesh, India.
             </p>
 
             {/* Social Icons */}
             <div className="flex space-x-3 pt-1">
               <a
-                href="#"
-                className="p-2 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                className="p-2 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
+                href="https://www.instagram.com/akainnovations"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href="https://www.linkedin.com/company/akainnovations.com"
+                href="https://in.linkedin.com/in/akainnovations"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                 aria-label="LinkedIn"
               >
@@ -80,11 +69,6 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/team" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  About us & Team
-                </Link>
-              </li>
-              <li>
-                <Link href="/team" className="hover:text-slate-900 dark:hover:text-white transition-colors">
                   Engineering Team
                 </Link>
               </li>
@@ -94,8 +78,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Why us
+                <Link href="/industries" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  Industries
                 </Link>
               </li>
               <li>
@@ -189,18 +173,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  AI/ML Solutions
+                <Link href="/services#capabilities-ai" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  AI &amp; Automation
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Web Engineering
+                <Link href="/services#capabilities-cloud" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  Web &amp; Cloud Systems
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-                  Mobile App Development
+                <Link href="/services#capabilities-mobile" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  Mobile App Engineering
+                </Link>
+              </li>
+              <li>
+                <Link href="/services#capabilities-saas" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+                  Custom ERPs &amp; SaaS
                 </Link>
               </li>
               <li>

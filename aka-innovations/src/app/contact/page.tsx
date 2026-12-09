@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { ContactClient } from "./ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact Us | AKA Innovations",
-  description: "Get in touch with AKA Innovations for your software engineering and product health needs. We are ready to build something intelligent with you.",
+  title: "Contact Us",
+  description: "Talk directly with AKA Innovations engineers in Lucknow, Uttar Pradesh about School ERP demos, custom software projects, or product engineering.",
   alternates: { canonical: '/contact' },
 };
 
@@ -13,17 +13,16 @@ export default function ContactPage() {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact AKA Innovations",
-    "description": "Contact page for AKA Innovations, offering digital engineering and product solutions.",
+    "description": "Contact page for AKA Innovations, offering software products and custom digital engineering.",
     "url": "https://www.akainnovations.com/contact",
     "mainEntity": {
       "@type": "Organization",
       "name": "AKA Innovations",
-      "email": "hr@akainnovations.com",
+      "email": "admin@akainnovations.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "08 Triveni Tower 3rd Floor, Central Avenue, GandhiPutla, Itwari",
-        "addressLocality": "Nagpur",
-        "postalCode": "440002",
+        "addressLocality": "Lucknow",
+        "addressRegion": "Uttar Pradesh",
         "addressCountry": "IN"
       }
     }

@@ -18,8 +18,8 @@ import ServicesCTA from "@/components/services/ServicesCTA";
 export const revalidate = 60; // Revalidate dynamic CMS data every 60s
 
 export const metadata: Metadata = {
-  title: "Engineering Services | AKA Innovations",
-  description: "We build the systems your business runs on. From AI-powered workflows and enterprise ERP platforms to mobile applications and scalable cloud infrastructure.",
+  title: "Engineering Services",
+  description: "Custom software engineering, AI workflows, enterprise SaaS, and mobile applications built for real-world operations by AKA Innovations.",
   alternates: { canonical: '/services' },
 };
 

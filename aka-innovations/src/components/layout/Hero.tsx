@@ -190,9 +190,9 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
                 settings.headline
               ) : (
                 <>
-                  We are a product-first engineering team helping businesses
+                  We build software that keeps
                   <span className="bg-gradient-to-r from-[#374af2] via-[#7861b5] to-[#f28686] bg-clip-text text-transparent block mt-2">
-                    design, build, and scale custom digital systems.
+                    essential operations moving.
                   </span>
                 </>
               )}
@@ -207,7 +207,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
               className="relative z-10 text-sm sm:text-base md:text-lg lg:text-xl text-gray-700 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed font-light"
             >
               {settings?.supportingText ||
-                "Early. Focused. Thoughtful. We work directly with founders and decision-makers—no handoffs, no middle layers. Just experienced engineers solving hard problems."}
+                "AKA Innovations designs and engineers digital products for schools and growing businesses—from school management platforms to custom web, mobile, and automation systems. Work directly with the people building your product."}
             </motion.p>
           </motion.div>
 
@@ -220,7 +220,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-10 w-full sm:w-auto"
           >
             <Link
-              href={settings?.primaryCtaUrl || "/contact"}
+              href={settings?.primaryCtaUrl || "/contact?subject=Custom+Software+Project"}
               className="
                 w-full sm:w-auto text-center
                 px-8 py-3.5 rounded-full
@@ -231,11 +231,11 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
                 hover:-translate-y-[1px] active:scale-[0.98]
               "
             >
-              {settings?.primaryCtaText || "Book a Demo"}
+              {settings?.primaryCtaText || "Discuss a project"}
             </Link>
 
             <Link
-              href={settings?.secondaryCtaUrl || "/products"}
+              href={settings?.secondaryCtaUrl || "/school-erp"}
               className="
                 w-full sm:w-auto flex justify-center items-center gap-2
                 px-8 py-3.5 rounded-full
@@ -246,7 +246,7 @@ export function Hero({ settings }: { settings?: HeroSettings }) {
                 hover:-translate-y-[1px] active:scale-[0.98]
               "
             >
-              {settings?.secondaryCtaText || "Explore Our Products"}
+              {settings?.secondaryCtaText || "Explore School ERP"}
               <Play className="w-4 h-4 fill-current" />
             </Link>
           </motion.div>

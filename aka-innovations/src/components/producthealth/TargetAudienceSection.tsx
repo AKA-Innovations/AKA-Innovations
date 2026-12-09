@@ -25,7 +25,7 @@ const stakeholders = [
   {
     role: "Enterprise Health Systems",
     focus: "PaaS Infrastructure & Governance",
-    desc: "Cloud-native healthcare platform supporting HL7 / FHIR data exchange, HIPAA audit logging, and 99.99% system uptime SLAs.",
+    desc: "Cloud-native healthcare architecture supporting HL7 / FHIR data exchange, audit logging, and single-tenant isolation.",
     doctorNote: "Zero data leakage with isolated single-tenant database vaults."
   }
 ];

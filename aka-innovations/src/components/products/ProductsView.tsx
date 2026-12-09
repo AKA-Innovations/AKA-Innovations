@@ -1,20 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   GraduationCap,
   Activity,
   LayoutDashboard,
   CheckCircle2,
-  Zap,
   Sprout,
 } from "lucide-react";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import { PourSection } from "@/components/ui/PourSection";
 import {
   CmsWebArchitectureVector,
@@ -61,7 +60,7 @@ const ecosystemModules = [
   },
   {
     title: "Continuous Patient Care",
-    subtitle: "Wearable Telemetry",
+    subtitle: "Care Telemetry Arch.",
     Vector: ClinicalTelemetryVector,
     href: "/producthealth",
   },
@@ -69,111 +68,91 @@ const ecosystemModules = [
 
 interface ProductCardItem {
   id: string;
+  readiness: string;
+  audience: string;
   name: string;
   tagline: string;
   description: string;
   Vector: React.ComponentType<{ className?: string }>;
   icon: typeof GraduationCap;
-  gradient: string;
   border: string;
   iconBg: string;
   link: string;
+  ctaLabel: string;
   features: string[];
-  backDetails: {
-    title: string;
-    points: string[];
-    metric: string;
-  };
+  architectureHighlight: string;
 }
 
 export function ProductsView({ content }: { content?: ProductsPageContent }) {
   const products: ProductCardItem[] = [
     {
       id: "school-erp",
+      readiness: "Flagship · Live Product",
+      audience: "For K-12 Schools & Principals",
       name: content?.schoolErpTitle || "School ERP",
       tagline: content?.schoolErpTagline || "One System. Every School Day. Zero Friction.",
       description:
         content?.schoolErpDescription ||
-        "Attendance, exams, fees, homework, transport, and parent communication — handled from a single secure platform built for real school operations.",
+        "Attendance, exams, fees, homework, transport, and parent communication handled from a unified platform combining classic dashboards with AI-assisted workflows.",
       Vector: resolveVectorComponent(content?.schoolErpVector, CmsWebArchitectureVector),
       icon: GraduationCap,
-      gradient: "from-blue-100 via-indigo-50 to-blue-50",
-      border: "border-blue-200 dark:border-blue-500/30",
-      iconBg: "bg-blue-600",
+      border: "border-amber-200 dark:border-amber-500/30",
+      iconBg: "bg-amber-600",
       link: "/school-erp",
+      ctaLabel: "Explore School ERP",
       features: [
-        "Role-Based Dashboards",
-        "Live Activity Feed",
-        "Automated Fee Collection",
+        "Role-based Admin, Teacher & Parent portals",
+        "Structured database per school tenant",
+        "Automated fee ledger & digital receipts",
       ],
-      backDetails: {
-        title: "Why it works",
-        points: [
-          "99.9% Uptime for critical exam periods",
-          "End-to-end data encryption for student privacy",
-          "Mobile-first design for busy parents",
-        ],
-        metric: "40% reduction in admin overhead",
-      },
-    },
-    {
-      id: "health-connect",
-      name: content?.healthConnectTitle || "Health Connect",
-      tagline: content?.healthConnectTagline || "Proactive Product Health & Monitoring.",
-      description:
-        content?.healthConnectDescription ||
-        "Monitor, analyze, and optimize your healthcare products with intelligent analytics and real-time alerts. Ensure top-tier performance unconditionally.",
-      Vector: resolveVectorComponent(content?.healthConnectVector, ClinicalTelemetryVector),
-      icon: Activity,
-      gradient: "from-orange-100 via-red-50 to-orange-50",
-      border: "border-orange-200 dark:border-cyan-500/30",
-      iconBg: "bg-orange-500",
-      link: "/producthealth",
-      features: [
-        "Real-time Vitals Monitoring",
-        "Compliance Tracking",
-        "Predictive Analytics",
-      ],
-      backDetails: {
-        title: "Enterprise Grade",
-        points: [
-          "HIPAA & GDPR compliant architecture",
-          "Instant SMS/Email incident alerts",
-          "Deep-link diagnostic reporting",
-        ],
-        metric: "2ms average latency tracking",
-      },
+      architectureHighlight: "Dual mode: traditional dashboard UI + guided AI commands",
     },
     {
       id: "farm-mitra",
+      readiness: "Active App & Android APK",
+      audience: "For Agri-Operators & Farmers",
       name: "Farm Mitra",
-      tagline: "Agri-First Digital Bahi Khata for Farmers & Contractors.",
+      tagline: "Agri-First Digital Bahi Khata for Field Work.",
       description:
-        "Bigha × Rate auto-billing, Hinglish voice entry, FIFO bill settlement, village-wise due reports, and 100% offline sync for rural operations.",
+        "Bigha × Rate auto-billing, Hinglish voice entry, oldest-first FIFO settlement, village-wise due tracking, and offline storage with multi-device sync.",
       Vector: MobileScheduleVector,
       icon: Sprout,
-      gradient: "from-teal-100 via-emerald-50 to-teal-50",
       border: "border-teal-200 dark:border-emerald-500/30",
-      iconBg: "bg-teal-700",
+      iconBg: "bg-[#0f766e]",
       link: "/farm-mitra",
+      ctaLabel: "Explore Farm Mitra",
       features: [
-        "Bigha × Rate Auto-Math",
-        "Hinglish Voice & FIFO Ledger",
-        "Offline-First + WhatsApp Alerts",
+        "Bigha × Rate math for Water, Tractor & Spray",
+        "Hinglish, Hindi & English interface",
+        "Android APK (v1.5.0) + Web PWA sync",
       ],
-      backDetails: {
-        title: "Why It Beats Khatabook",
-        points: [
-          "Understands Sinchai, Tractor, Spray, Seeds & Crops",
-          "Auto-settles oldest farmer dues first via FIFO",
-          "Hindi, Hinglish & English UI + 4-digit PIN security",
-        ],
-        metric: "Works offline in 0-signal fields",
-      },
+      architectureHighlight: "Works offline in 0-signal fields and syncs via 4-digit PIN",
+    },
+    {
+      id: "health-connect",
+      readiness: "Architecture & Pilot Platform",
+      audience: "For Clinics & Digital Health Teams",
+      name: content?.healthConnectTitle || "Health Connect",
+      tagline: content?.healthConnectTagline || "Continuous Care & Telemetry Platform.",
+      description:
+        content?.healthConnectDescription ||
+        "Modular PaaS architecture built to unify wearable vitals streams, structured symptom triage workflows, and HL7 / FHIR integration endpoints.",
+      Vector: resolveVectorComponent(content?.healthConnectVector, ClinicalTelemetryVector),
+      icon: Activity,
+      border: "border-cyan-200 dark:border-cyan-500/30",
+      iconBg: "bg-cyan-600",
+      link: "/producthealth",
+      ctaLabel: "Explore Health Connect",
+      features: [
+        "Encrypted vitals telemetry & care timelines",
+        "Configurable clinical escalation rules",
+        "HL7 / FHIR data-exchange adapters",
+      ],
+      architectureHighlight: "Compliance certification managed jointly with deploying provider",
     },
   ];
 
-  const headingWords = (content?.heroHeading || "Built for Scale and Speed").split(" ");
+  const headingWords = (content?.heroHeading || "Software Built for Real Operations").split(" ");
 
   return (
     <div className="relative min-h-screen bg-[#F8FAFC] dark:bg-[#0a0a0a] overflow-hidden transition-colors duration-500">
@@ -189,43 +168,93 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
           transition={{ duration: 0.6 }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md mb-8 shadow-sm"
         >
-          <LayoutDashboard className="w-4 h-4 text-emerald-600" />
+          <LayoutDashboard className="w-4 h-4 text-emerald-600" aria-hidden="true" />
           <span className="text-slate-600 dark:text-slate-300 text-sm font-medium tracking-wide">
-            {content?.heroBadge || "Our Flagship Products"}
+            {content?.heroBadge || "Product Directory"}
           </span>
         </motion.div>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white mb-6 tracking-tight leading-tight flex flex-wrap justify-center gap-x-4">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-slate-900 dark:text-white mb-5 tracking-tight leading-tight flex flex-wrap justify-center gap-x-3">
           {headingWords.map((word, wIdx) => (
-            <span key={wIdx} className="inline-block overflow-hidden py-1">
-              <motion.span
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                transition={{
-                  duration: 0.8,
-                  delay: wIdx * 0.1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className={`inline-block ${
-                  word === "Scale" || word === "Speed" || word === "and"
-                    ? "bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 bg-clip-text text-transparent"
-                    : ""
-                }`}
-              >
-                {word}
-              </motion.span>
+            <span key={wIdx} className="inline-block py-0.5">
+              {word}
             </span>
           ))}
         </h1>
+        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+          Flagship School ERP leads our suite today, supported by specialized products for rural agri-services and digital care workflows. All specs and capabilities are shown directly below.
+        </p>
       </section>
 
+      {/* Always-Readable Product Cards (No Hover Required) */}
       <PourSection className="relative px-6 sm:px-12 pb-20 max-w-7xl mx-auto z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product) => (
-            <div key={product.id} className="pour-item">
-              <FlipCard product={product} />
-            </div>
-          ))}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {products.map((product) => {
+            const VectorScene = product.Vector;
+            const Icon = product.icon;
+            return (
+              <article
+                key={product.id}
+                className={`pour-item flex flex-col justify-between p-7 sm:p-8 bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl border rounded-3xl ${product.border} shadow-md hover:shadow-xl transition-all duration-300`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-5">
+                    <div>
+                      <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 mb-2">
+                        {product.readiness}
+                      </span>
+                      <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        {product.audience}
+                      </div>
+                    </div>
+                    <div
+                      className={`w-11 h-11 rounded-2xl ${product.iconBg} flex items-center justify-center shadow-sm shrink-0`}
+                    >
+                      <Icon className="w-5 h-5 text-white" aria-hidden="true" />
+                    </div>
+                  </div>
+
+                  <div className="py-2 mb-4 flex justify-center">
+                    <VectorScene className="w-full max-w-[230px]" />
+                  </div>
+
+                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-1.5">
+                    {product.name}
+                  </h2>
+                  <p className="text-emerald-700 dark:text-emerald-400 font-semibold mb-3 text-xs uppercase tracking-wide">
+                    {product.tagline}
+                  </p>
+                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-5">
+                    {product.description}
+                  </p>
+
+                  <ul className="mb-5 space-y-2 border-t border-slate-100 dark:border-slate-800 pt-4">
+                    {product.features.map((f, i) => (
+                      <li
+                        key={i}
+                        className="flex items-start gap-2 text-slate-700 dark:text-slate-300 text-xs font-medium"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                    {product.architectureHighlight}
+                  </p>
+                </div>
+
+                <Link
+                  href={product.link}
+                  className="mt-6 inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold hover:opacity-90 transition-opacity"
+                >
+                  {product.ctaLabel}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </PourSection>
 
@@ -261,137 +290,14 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
                       {mod.title}
                     </h3>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
                 </div>
               </Link>
             );
           })}
         </div>
       </PourSection>
-    </div>
-  );
-}
-
-function FlipCard({ product }: { product: ProductCardItem }) {
-  const [isFlipped, setIsFlipped] = useState(false);
-  const router = useRouter();
-  const VectorScene = product.Vector;
-
-  return (
-    <div
-      className="group h-[640px] [perspective:1500px] cursor-pointer"
-      onMouseEnter={() => setIsFlipped(true)}
-      onMouseLeave={() => setIsFlipped(false)}
-      onClick={() => router.push(product.link)}
-    >
-      <motion.div
-        className="relative w-full h-full transition-all duration-700 [transform-style:preserve-3d]"
-        animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ duration: 0.3, ease: [0.55, 0.055, 0.675, 0.19] }}
-      >
-        {/* --- FRONT SIDE --- */}
-        <div className="absolute inset-0 [backface-visibility:hidden]">
-          <div
-            className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-40 blur-xl z-0`}
-          />
-          <div
-            className={`relative h-full flex flex-col p-7 sm:p-9 bg-white/85 dark:bg-slate-800/85 backdrop-blur-xl border border-white dark:border-slate-700 rounded-3xl ${product.border} shadow-xl z-10 overflow-hidden`}
-          >
-            {/* Clean Un-boxed Vector Stage */}
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <div
-                className={`w-12 h-12 rounded-2xl ${product.iconBg} flex items-center justify-center shadow-md shrink-0`}
-              >
-                <product.icon className="w-6 h-6 text-white" />
-              </div>
-              <div className="w-44 sm:w-52 ml-auto">
-                <VectorScene className="w-full" />
-              </div>
-            </div>
-
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
-              {product.name}
-            </h2>
-            <h3 className="text-emerald-600 dark:text-emerald-400 font-semibold mb-3 text-xs uppercase tracking-wide">
-              {product.tagline}
-            </h3>
-            <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-5 flex-1">
-              {product.description}
-            </p>
-            <ul className="mb-6 space-y-2">
-              {product.features.map((f: string, i: number) => (
-                <li
-                  key={i}
-                  className="flex items-center text-slate-600 dark:text-slate-300 text-xs font-medium"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2.5" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <div className="text-xs text-slate-400 font-medium italic">
-              Hover to see technical specs →
-            </div>
-          </div>
-        </div>
-
-        {/* --- BACK SIDE --- */}
-        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <div
-            className={`relative h-full flex flex-col p-8 sm:p-10 bg-slate-900 rounded-3xl border-2 ${product.border} shadow-2xl z-10`}
-          >
-            <div className="flex items-center gap-4 mb-8">
-              <div
-                className={`w-12 h-12 rounded-xl ${product.iconBg} flex items-center justify-center`}
-              >
-                <product.icon className="w-6 h-6 text-white" />
-              </div>
-              <h2 className="text-2xl font-bold text-white tracking-tight">
-                {product.name} Details
-              </h2>
-            </div>
-
-            <div className="flex-1 space-y-6">
-              <div>
-                <h4 className="text-emerald-400 text-sm font-bold uppercase mb-3">
-                  {product.backDetails.title}
-                </h4>
-                <div className="space-y-4">
-                  {product.backDetails.points.map((point: string, i: number) => (
-                    <div key={i} className="flex gap-3 items-start">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                      <p className="text-slate-300 text-sm leading-snug">
-                        {point}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                <div className="flex items-center gap-2 mb-1">
-                  <Zap className="w-4 h-4 text-orange-400" />
-                  <span className="text-xs text-slate-400 uppercase font-bold">
-                    Key Performance
-                  </span>
-                </div>
-                <div className="text-xl font-semibold text-white">
-                  {product.backDetails.metric}
-                </div>
-              </div>
-            </div>
-
-            <Link
-              href={product.link}
-              onClick={(e) => e.stopPropagation()}
-              className="mt-6 inline-flex items-center justify-center gap-2 w-full py-4 rounded-xl text-white font-semibold transition-all duration-300 bg-white/10 border border-white/20 hover:bg-white hover:text-slate-900"
-            >
-              Get Started with {product.name}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </motion.div>
+      <Footer />
     </div>
   );
 }

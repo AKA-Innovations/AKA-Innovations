@@ -154,11 +154,11 @@ export function ContactClient() {
             <div className="relative z-10 w-full max-w-6xl flex flex-col items-center">
                 {/* Page Header */}
                 <div className="text-center mb-12">
-                    <h2 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-3">
-                        Contact Us
-                    </h2>
-                    <p className="text-gray-600 dark:text-gray-300 text-lg">
-                        Lets build something intelligent
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-3">
+                        Contact AKA Innovations
+                    </h1>
+                    <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mx-auto">
+                        Request a School ERP walkthrough or discuss a custom software project directly with an engineer. Typically responds within 1 business day.
                     </p>
                 </div>
 
@@ -182,9 +182,12 @@ export function ContactClient() {
                                     <div className="mt-1 bg-gray-900 p-1.5 rounded">
                                         <Mail className="w-5 h-5 text-white" />
                                     </div>
-                                    <span className="text-base text-gray-900 dark:text-white font-semibold">
-                                        hr@akainnovations.com
-                                    </span>
+                                    <a
+                                        href="mailto:admin@akainnovations.com"
+                                        className="text-base text-gray-900 dark:text-white font-semibold hover:underline"
+                                    >
+                                        admin@akainnovations.com
+                                    </a>
                                 </div>
 
                                 <div className="flex items-start space-x-4">
@@ -192,8 +195,7 @@ export function ContactClient() {
                                         <MapPin className="w-5 h-5 text-white" />
                                     </div>
                                     <span className="text-gray-800 dark:text-gray-300 leading-relaxed text-sm max-w-[250px]">
-                                        08 Triveni Tower 3rd Floor, Central Avenue, GandhiPutla,
-                                        Itwari, Nagpur 440002, India.
+                                        Lucknow, Uttar Pradesh, India
                                     </span>
                                 </div>
                             </div>
@@ -202,19 +204,10 @@ export function ContactClient() {
                         {/* Social Icons at Bottom */}
                         <div className="relative z-10 justify-center mt-16 flex space-x-4">
                             <a
-                                href="#"
-                                className="p-2.5 bg-[#1DA1F2] text-white rounded-md hover:scale-110 transition-transform"
-                            >
-                                <svg
-                                    className="w-5 h-5"
-                                    fill="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
-                                </svg>
-                            </a>
-                            <a
-                                href="#"
+                                href="https://www.instagram.com/akainnovations"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Instagram"
                                 className="p-2.5 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 text-white rounded-md hover:scale-110 transition-transform"
                             >
                                 <svg
@@ -226,7 +219,10 @@ export function ContactClient() {
                                 </svg>
                             </a>
                             <a
-                                href="https://www.linkedin.com/company/akainnovations.com"
+                                href="https://in.linkedin.com/in/akainnovations"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn"
                                 className="p-2.5 bg-[#0077B5] text-white rounded-md hover:scale-110 transition-transform"
                             >
                                 <svg
@@ -309,11 +305,11 @@ export function ContactClient() {
                                 </label>
                                 <div className="flex flex-wrap gap-6">
                                     {[
-                                        "General Inquiry",
-                                        "School ERP",
+                                        "School ERP Demo",
+                                        "Custom Software Project",
+                                        "Farm Mitra",
                                         "Health Connect",
-                                        "Product Maintenance",
-                                        "Got an Idea",
+                                        "General Inquiry",
                                     ].map((subject) => (
                                         <label
                                             key={subject}

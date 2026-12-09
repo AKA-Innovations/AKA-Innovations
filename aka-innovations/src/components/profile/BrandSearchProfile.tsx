@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Download,
   ExternalLink,
   Github,
   Globe,
@@ -78,6 +77,8 @@ export function BrandSearchProfile({
   const [copied, setCopied] = useState(false);
   const handle = social.handle || "@akainnovations";
   const profileUrl = "https://www.akainnovations.com/profile";
+  const email = contact.email || "admin@akainnovations.com";
+  const location = contact.location || "Lucknow, Uttar Pradesh, India";
 
   const copyShareUrl = async () => {
     try {
@@ -85,7 +86,7 @@ export function BrandSearchProfile({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback ignored when clipboard unavailable
+      // Clipboard API unavailable
     }
   };
 
@@ -100,17 +101,20 @@ export function BrandSearchProfile({
       : null,
     {
       label: "LinkedIn",
-      href: social.linkedin || "https://www.linkedin.com/company/akainnovations.com",
+      href: social.linkedin || "https://in.linkedin.com/in/akainnovations",
       icon: Linkedin,
+      highlight: false,
+    },
+    {
+      label: "Instagram",
+      href: social.instagram || "https://www.instagram.com/akainnovations",
+      icon: Instagram,
       highlight: false,
     },
     social.github
       ? { label: "GitHub", href: social.github, icon: Github, highlight: false }
       : null,
     social.x ? { label: "X / Twitter", href: social.x, icon: Twitter, highlight: false } : null,
-    social.instagram
-      ? { label: "Instagram", href: social.instagram, icon: Instagram, highlight: false }
-      : null,
     social.youtube
       ? { label: "YouTube", href: social.youtube, icon: Youtube, highlight: false }
       : null,
@@ -125,41 +129,41 @@ export function BrandSearchProfile({
   const products = [
     {
       name: "Agentic School ERP",
-      tagline: "Dual-engine traditional dashboards + autonomous AI school agents",
+      tagline: "Flagship platform for schools: attendance, exams, fees, parent app & AI-assisted workflows.",
       href: "/school-erp",
       icon: GraduationCap,
-      badge: "Education OS",
+      badge: "Flagship · Live",
     },
     {
       name: "Farm Mitra",
-      tagline: "Offline-first farmer khata, Bigha math, Hinglish voice & Android APK",
+      tagline: "Agri-ledger for rural irrigation & tractor operators with Bigha billing, offline sync & APK.",
       href: "/farm-mitra",
       icon: Sprout,
-      badge: "Agri-Tech · APK",
+      badge: "Agri App · v1.5",
     },
     {
-      name: "Health Connect PaaS",
-      tagline: "Continuous clinical vitals telemetry, tele-triage & HL7/FHIR sync",
+      name: "Health Connect",
+      tagline: "Continuous care telemetry & clinical integration architecture for pilot deployments.",
       href: "/producthealth",
       icon: HeartPulse,
-      badge: "Healthcare PaaS",
+      badge: "Healthcare Arch.",
     },
   ];
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#070d18] text-slate-900 dark:text-slate-100 font-geist pt-28 pb-24 transition-colors duration-300">
       <div className="container mx-auto px-4 lg:px-8 max-w-4xl space-y-8">
-        {/* Official Identity Card (Search Profile Hub Header) */}
+        {/* 1. Primary Identity & Offer Card */}
         <PourSection
           aria-labelledby="brand-profile-heading"
           className="rounded-3xl bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm relative overflow-hidden"
         >
-          <div className="pour-head flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="pour-head flex flex-col sm:flex-row sm:items-start justify-between gap-6">
             <div className="flex items-start gap-4 sm:gap-5">
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#040533] border border-slate-700/60 p-3 flex items-center justify-center shrink-0 shadow-md">
                 <Image
                   src="/logo.svg"
-                  alt="AKA Innovations Official Brand Emblem"
+                  alt="AKA Innovations Logo"
                   width={56}
                   height={56}
                   className="w-full h-full object-contain"
@@ -171,8 +175,7 @@ export function BrandSearchProfile({
                     {handle}
                   </span>
                   <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <MapPin className="w-3 h-3" aria-hidden="true" />{" "}
-                    {contact.location || "India · Global"}
+                    <MapPin className="w-3 h-3" aria-hidden="true" /> {location}
                   </span>
                 </div>
                 <h1
@@ -181,9 +184,11 @@ export function BrandSearchProfile({
                 >
                   {general.agencyName || "AKA Innovations"}
                 </h1>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-xl leading-relaxed">
-                  {general.description ||
-                    "Product-first software engineering team building Agentic School ERP, Farm Mitra Agri Ledger, Health-Connect PaaS, and custom AI/cloud platforms."}
+                <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-1">
+                  {general.tagline || "Software products and engineering for real-world operations."}
+                </p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-xl leading-relaxed">
+                  We build and support software for schools and businesses, from school operations platforms to custom product engineering. Meet the team, explore our products, or talk with us about a project.
                 </p>
               </div>
             </div>
@@ -192,32 +197,49 @@ export function BrandSearchProfile({
               <button
                 type="button"
                 onClick={copyShareUrl}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" aria-hidden="true" />
-                    Copied Profile URL
+                    <Check className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
+                    Copied Link
                   </>
                 ) : (
                   <>
                     <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    Share Profile Link
+                    Share Profile
                     <Copy className="w-3 h-3 opacity-70" aria-hidden="true" />
                   </>
                 )}
               </button>
-              <Link
-                href={`mailto:${contact.email || "hr@akainnovations.com"}`}
+              <a
+                href={`mailto:${email}`}
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-400"
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                {contact.email || "hr@akainnovations.com"}
-              </Link>
+                {email}
+              </a>
             </div>
           </div>
 
-          {/* Verified Social & Search Channels */}
+          {/* Primary Actions */}
+          <div className="pour-item mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              href="/school-erp"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity"
+            >
+              Explore School ERP
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/contact?subject=Custom+Software+Project"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+            >
+              Talk to the team
+            </Link>
+          </div>
+
+          {/* Verified Social Channels */}
           <div className="pour-item mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2.5">
             {socialLinks.map((soc) => {
               const Icon = soc.icon;
@@ -242,14 +264,7 @@ export function BrandSearchProfile({
           </div>
         </PourSection>
 
-        {/* Google Preferred Source Card */}
-        <PourSection aria-label="Follow on Google Search">
-          <div className="pour-item">
-            <GooglePreferredSourceButton variant="card" />
-          </div>
-        </PourSection>
-
-        {/* Flagship Platforms & Direct APK */}
+        {/* 2. Software Products */}
         <PourSection
           aria-labelledby="profile-products-heading"
           className="rounded-3xl bg-white dark:bg-[#0c1424] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm"
@@ -259,14 +274,13 @@ export function BrandSearchProfile({
               id="profile-products-heading"
               className="text-xl font-extrabold text-slate-900 dark:text-white"
             >
-              Featured Products
+              Software Products
             </h2>
             <Link
-              href="/downloads/FarmMitra-v1.5.0.apk"
-              download="FarmMitra-v1.5.0.apk"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-emerald-400 hover:underline"
+              href="/products"
+              className="text-xs font-bold text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1"
             >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" /> Farm Mitra APK (v1.5.0)
+              View Product Directory <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
 
@@ -289,12 +303,12 @@ export function BrandSearchProfile({
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                       {prod.name}
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
                       {prod.tagline}
                     </p>
                   </div>
                   <div className="mt-4 text-xs font-semibold text-cyan-700 dark:text-cyan-400 inline-flex items-center gap-1">
-                    Explore <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                    View details <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </div>
                 </Link>
               );
@@ -302,7 +316,7 @@ export function BrandSearchProfile({
           </div>
         </PourSection>
 
-        {/* Core Services + Founders */}
+        {/* 3. Custom Engineering Services & Founders */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <PourSection
             aria-labelledby="profile-services-heading"
@@ -363,6 +377,13 @@ export function BrandSearchProfile({
             </div>
           </PourSection>
         </div>
+
+        {/* 4. Supporting Action: Follow on Google */}
+        <PourSection aria-label="Follow on Google">
+          <div className="pour-item">
+            <GooglePreferredSourceButton variant="card" />
+          </div>
+        </PourSection>
       </div>
     </div>
   );

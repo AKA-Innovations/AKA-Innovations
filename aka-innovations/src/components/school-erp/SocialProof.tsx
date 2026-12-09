@@ -9,10 +9,10 @@ import { ScrollMetric } from '@/components/ui/ScrollMetric';
 const emptySubscribe = () => () => {};
 
 const stats = [
-  { value: '30s', label: 'Average Task Execution Speed', sub: 'vs 15 mins traditional' },
-  { value: '99.9%', label: 'Platform Uptime SLA', sub: 'Isolated Enterprise Cloud DB' },
-  { value: '40%', label: 'Time Saved for Teachers', sub: 'Daily administrative logging' },
-  { value: '100%', label: 'RBAC Access Security', sub: 'Zero unauthorized record updates' }
+  { value: 'Dual-Mode', label: 'Traditional UI + AI Agents', sub: 'Switch cleanly at any time' },
+  { value: 'Isolated', label: 'Per-School Tenant Schema', sub: 'Dedicated cloud DB separation' },
+  { value: '< 1 min', label: 'Daily Roll Call & Notices', sub: 'Guided workflows for staff' },
+  { value: 'RBAC', label: 'Role-Based Access Control', sub: 'Approval gates on record writes' }
 ];
 
 export default function SocialProof() {

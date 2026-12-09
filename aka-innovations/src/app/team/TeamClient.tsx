@@ -11,7 +11,6 @@ import {
   Award, 
   ArrowRight, 
   Users, 
-  CheckCircle2,
   Sparkles
 } from "lucide-react";
 
@@ -180,9 +179,12 @@ export default function TeamClient({ team }: TeamClientProps) {
 
             {/* Links Footer */}
             <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between mt-auto">
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3 text-emerald-500" /> VERIFIED
-              </span>
+              <Link
+                href={`/team/${member.slug}`}
+                className="text-[11px] font-mono text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              >
+                View profile →
+              </Link>
 
               <div className="flex items-center gap-2">
                 {member.linkedinUrl && (

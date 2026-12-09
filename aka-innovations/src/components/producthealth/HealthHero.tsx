@@ -122,11 +122,11 @@ export const HealthHero = ({ content }: { content?: ProductHealthHeroContent }) 
               {/* Clinical Trust Bar */}
               <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-6 text-xs text-slate-500 dark:text-slate-400">
                 <span className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-                  <ShieldCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /> HIPAA & GDPR Compliant
+                  <ShieldCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /> RBAC &amp; Encrypted Telemetry Architecture
                 </span>
                 <span>•</span>
                 <span className="font-doctor text-xl text-emerald-600 dark:text-emerald-400 font-bold">
-                  🩺 250k+ Active Care Consults
+                  🩺 Pilot-Ready Clinical PaaS
                 </span>
               </div>
             </motion.div>

@@ -18,8 +18,8 @@ import FAQ from '@/components/school-erp/FAQ';
 import FinalCTA from '@/components/school-erp/FinalCTA';
 
 export const metadata: Metadata = {
-    title: 'Modern School ERP Software with Agentic AI | AKA Innovations',
-    description: 'The School ERP that works both ways. Combine traditional school management software (dashboards, forms, reports) with actionable Agentic AI for teachers, parents, and principals.',
+    title: 'Modern School ERP Software with Agentic AI',
+    description: 'School management software combining structured administrative dashboards with AI-assisted workflows for attendance, exams, fees, and parent communication.',
     keywords: [
         'School ERP', 'School ERP Software', 'School Management Software', 
         'School ERP India', 'Best School ERP', 'Online School ERP', 

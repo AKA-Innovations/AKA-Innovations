@@ -4,8 +4,9 @@ import { Footer } from "@/components/layout/Footer";
 import { IndustryDetailGrid } from "@/components/industries/IndustryDetailGrid";
 
 export const metadata: Metadata = {
-    title: "Industries We Serve | AKA Innovations",
-    description: "Explore the diverse industries we transform with digital engineering. From Finance to Healthcare, we build solutions that scale.",
+    title: "Industries We Serve",
+    description: "Explore how AKA Innovations builds digital systems for education, healthcare, agriculture, and growing businesses.",
+    alternates: { canonical: '/industries' },
 };
 
 export default function IndustriesPage() {

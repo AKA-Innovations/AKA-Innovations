@@ -107,6 +107,8 @@ export default function RootLayout({
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
+          "addressLocality": "Lucknow",
+          "addressRegion": "Uttar Pradesh",
           "addressCountry": "IN"
         },
         "areaServed": ["IN", "US", "Global"],
@@ -117,11 +119,12 @@ export default function RootLayout({
         ],
         "sameAs": [
           "https://www.akainnovations.com/profile",
-          "https://www.linkedin.com/company/akainnovations.com"
+          "https://in.linkedin.com/in/akainnovations",
+          "https://www.instagram.com/akainnovations"
         ],
         "contactPoint": {
           "@type": "ContactPoint",
-          "email": "hr@akainnovations.com",
+          "email": "admin@akainnovations.com",
           "contactType": "customer service",
           "availableLanguage": ["English", "Hindi"]
         }

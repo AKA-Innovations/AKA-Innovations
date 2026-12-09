@@ -33,24 +33,24 @@ const features: ClinicalFeature[] = [
     category: '24/7 Vitals Monitoring',
     desc: 'Streams wearable ECG, pulse, blood pressure, and SpO2 readings directly to attending physician dashboards.',
     colSpan: 'md:col-span-2 lg:col-span-2',
-    stat: '99.99% Live Sync',
+    stat: 'Streaming Sync Design',
     icon: HeartPulse,
     vector: 'telemetry'
   },
   {
     title: 'AI Clinical Triage',
     category: 'Risk Prioritization',
-    desc: 'Automatically evaluates incoming patient symptoms and flags critical vital drops for immediate physician intervention.',
+    desc: 'Automatically evaluates incoming patient symptoms and flags threshold vitals changes for clinician review.',
     colSpan: 'md:col-span-1 lg:col-span-1',
-    stat: '< 2s Alert Speed',
+    stat: 'Automated Threshold Rules',
     icon: Cpu
   },
   {
     title: 'Direct EMR & EHR Integration',
     category: 'Interoperability',
-    desc: 'Seamlessly syncs clinical encounter notes, diagnostic imaging, and lab test results across HL7 / FHIR standards.',
+    desc: 'Structured adapters designed to sync clinical encounter notes, diagnostic reports, and lab results via HL7 / FHIR standards.',
     colSpan: 'md:col-span-1 lg:col-span-1',
-    stat: 'HL7 & FHIR Compliant',
+    stat: 'HL7 & FHIR Adapters',
     icon: FileText
   },
   {

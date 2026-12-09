@@ -51,9 +51,9 @@ export const FinalCTA = ({ content }: { content?: ProductHealthCtaContent }) => 
             <ShieldCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-400" /> Isolated Tenant Database Vault
           </span>
           <span>•</span>
-          <span>Zero Operational Downtime Migration</span>
+          <span>Architecture &amp; Pilot Deployment</span>
           <span>•</span>
-          <span>HIPAA & GDPR Compliant</span>
+          <span>RBAC &amp; Audit-Log Ready</span>
         </div>
       </div>
     </PourSection>

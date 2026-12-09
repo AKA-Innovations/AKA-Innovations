@@ -34,10 +34,10 @@ export default async function BrandProfilePage() {
 
   const sameAsUrls = [
     settings.social.googleSearchProfile,
-    settings.social.linkedin || "https://www.linkedin.com/company/akainnovations.com",
+    settings.social.linkedin || "https://in.linkedin.com/in/akainnovations",
+    settings.social.instagram || "https://www.instagram.com/akainnovations",
     settings.social.github,
     settings.social.x,
-    settings.social.instagram,
     settings.social.youtube,
     settings.social.other,
   ].filter(Boolean);
