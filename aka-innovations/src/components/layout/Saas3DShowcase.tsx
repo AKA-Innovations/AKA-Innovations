@@ -109,7 +109,8 @@ const WORKSPACE_TABS: WorkspaceTab[] = [
 export function Saas3DShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
   const pourCurtainRef = useRef<HTMLDivElement>(null);
-  const pourWaveRef = useRef<SVGSVGElement>(null);
+  const pourWaveBackRef = useRef<SVGSVGElement>(null);
+  const pourWaveFrontRef = useRef<SVGSVGElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const floatLeftRef = useRef<HTMLDivElement>(null);
   const floatRightRef = useRef<HTMLDivElement>(null);
@@ -120,24 +121,43 @@ export function Saas3DShowcase() {
     WORKSPACE_TABS.find((t) => t.id === activeId) ?? WORKSPACE_TABS[0];
   const ActiveIcon = activeTab.icon;
 
-  // GSAP 3D perspective stage scrub + subtle liquid wave crest motion as section slides over sticky Hero
+  // GSAP 3D perspective stage scrub + dynamic dual-layer liquid slosh as section fills over sticky Hero
   useGsapContext(
     ({ gsap, reduced }) => {
       if (reduced || !sectionRef.current) return;
 
-      // Liquid meniscus wave ripples gently along the top edge as the screen slides up
-      if (pourWaveRef.current) {
+      // Dual counter-moving liquid waves + vertical swell so the pour edge visibly sloshes like water filling up
+      if (pourWaveBackRef.current) {
         gsap.fromTo(
-          pourWaveRef.current,
-          { xPercent: -4 },
+          pourWaveBackRef.current,
+          { xPercent: -12, scaleY: 1.45 },
           {
-            xPercent: 4,
+            xPercent: 8,
+            scaleY: 0.4,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top bottom",
-              end: "top top",
-              scrub: 0.4,
+              end: "top 15%",
+              scrub: 0.35,
+            },
+          }
+        );
+      }
+
+      if (pourWaveFrontRef.current) {
+        gsap.fromTo(
+          pourWaveFrontRef.current,
+          { xPercent: 8, scaleY: 1.6 },
+          {
+            xPercent: -10,
+            scaleY: 0.25,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top bottom",
+              end: "top 15%",
+              scrub: 0.35,
             },
           }
         );
@@ -226,41 +246,56 @@ export function Saas3DShowcase() {
     <section
       ref={sectionRef}
       aria-labelledby="saas-3d-heading"
-      className="relative -mt-14 pt-14 overflow-visible font-geist"
+      className="relative -mt-20 pt-20 overflow-visible font-geist"
     >
-      {/* Rising Liquid Wave Crest attached to the top edge sliding over the sticky Hero */}
-      <div className="pointer-events-none absolute top-0 inset-x-0 h-14 overflow-hidden z-20">
+      {/* Dual-layer animated liquid meniscus wave sloshing as it fills up */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-20 overflow-hidden z-20">
+        {/* Back translucent wave */}
         <svg
-          ref={pourWaveRef}
+          ref={pourWaveBackRef}
           aria-hidden="true"
-          viewBox="0 0 1440 80"
+          viewBox="0 0 1440 100"
           preserveAspectRatio="none"
-          className="w-[110%] -ml-[5%] h-full block"
+          className="absolute bottom-0 left-0 w-[130%] -ml-[15%] h-full block origin-bottom"
         >
           <path
-            d="M0,45 C240,5 480,75 720,38 C960,0 1200,70 1440,32 L1440,80 L0,80 Z"
-            className="fill-white dark:fill-[#080c17]"
+            d="M0,55 C180,5 360,95 540,45 C720,-5 900,90 1080,40 C1260,-5 1350,70 1440,35 L1440,100 L0,100 Z"
+            className="fill-cyan-500/20 dark:fill-cyan-400/15"
+          />
+        </svg>
+
+        {/* Front frosted liquid wave */}
+        <svg
+          ref={pourWaveFrontRef}
+          aria-hidden="true"
+          viewBox="0 0 1440 100"
+          preserveAspectRatio="none"
+          className="absolute bottom-0 left-0 w-[130%] -ml-[15%] h-full block origin-bottom"
+        >
+          <path
+            d="M0,62 C220,10 440,95 720,48 C1000,0 1220,88 1440,42 L1440,100 L0,100 Z"
+            className="fill-white/65 dark:fill-[#080c17]/65"
           />
           <path
-            d="M0,45 C240,5 480,75 720,38 C960,0 1200,70 1440,32"
+            d="M0,62 C220,10 440,95 720,48 C1000,0 1220,88 1440,42"
             fill="none"
             stroke="url(#bucket-pour-wave)"
-            strokeWidth="3"
+            strokeWidth="2.5"
           />
           <defs>
             <linearGradient id="bucket-pour-wave" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#374af2" stopOpacity="0.65" />
+              <stop offset="0%" stopColor="#374af2" stopOpacity="0.6" />
               <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#7861b5" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#7861b5" stopOpacity="0.6" />
             </linearGradient>
           </defs>
         </svg>
       </div>
 
-      {/* Solid Rising Screen Container sliding over the sticky Hero */}
+      {/* Translucent frosted-glass screen rising over the fading Hero */}
       <div
         ref={pourCurtainRef}
-        className="relative py-20 sm:py-24 px-4 lg:px-8 bg-white dark:bg-[#080c17] shadow-[0_-24px_70px_rgba(15,23,42,0.18)] dark:shadow-[0_-24px_80px_rgba(0,0,0,0.75)]"
+        className="relative py-20 sm:py-24 px-4 lg:px-8 bg-white/65 dark:bg-[#080c17]/65 backdrop-blur-md shadow-[0_-24px_70px_rgba(15,23,42,0.14)] dark:shadow-[0_-24px_80px_rgba(0,0,0,0.65)]"
       >
       <div className="container mx-auto max-w-6xl">
         {/* Section Header */}
