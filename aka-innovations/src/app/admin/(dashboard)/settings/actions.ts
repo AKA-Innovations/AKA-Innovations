@@ -26,6 +26,7 @@ export async function saveSettings(
     revalidatePath("/products");
     revalidatePath("/school-erp");
     revalidatePath("/producthealth");
+    revalidatePath("/farm-mitra");
     revalidatePath("/admin/settings");
     revalidatePath("/admin/pages");
     return ok();

@@ -164,6 +164,13 @@ export function Footer() {
                 </Link>
               </li>
 
+              {/* Product 3: Farm Mitra */}
+              <li className="pt-1">
+                <Link href="/farm-mitra" className="font-bold text-teal-700 dark:text-emerald-400 hover:underline transition-colors block">
+                  🌾 Farm Mitra Ledger
+                </Link>
+              </li>
+
             </ul>
           </div>
 

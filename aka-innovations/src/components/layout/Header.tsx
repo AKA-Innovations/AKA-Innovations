@@ -25,6 +25,7 @@ export function Header() {
   const { scrollY } = useScroll();
   const pathname = usePathname();
   const isHealthPage = pathname === "/producthealth";
+  const isFarmMitraPage = pathname === "/farm-mitra";
   const schoolErpPaths = [
     "/school-erp",
     "/school-management-system-india",
@@ -40,7 +41,7 @@ export function Header() {
     schoolErpPaths.includes(pathname) ||
     pathname.startsWith("/compare/") ||
     pathname.startsWith("/guides/");
-  const isProductPage = isHealthPage || isSchoolErpPage;
+  const isProductPage = isHealthPage || isSchoolErpPage || isFarmMitraPage;
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
@@ -107,6 +108,12 @@ export function Header() {
       href: "/producthealth",
       desc: "AI-powered health monitoring and management system.",
       icon: "🏥"
+    },
+    {
+      title: "Farm Mitra",
+      href: "/farm-mitra",
+      desc: "Offline-first agricultural bahi khata with Bigha math & Hinglish voice.",
+      icon: "🌾"
     }
   ];
 
@@ -146,6 +153,12 @@ export function Header() {
               <span className="text-md lg:text-xl text-blue-600">School ERP</span>
             </>
           )}
+          {isFarmMitraPage && (
+            <>
+              <span className="text-md lg:text-xl ml-1 text-slate-400">/</span>
+              <span className="text-md lg:text-xl text-teal-700 dark:text-emerald-400">Farm Mitra</span>
+            </>
+          )}
         </Link>
 
         {/* Desktop Nav - Responsive Flex Center */}
@@ -163,7 +176,7 @@ export function Header() {
                     href="/products"
                     className={cn(
                       "text-[15px] font-medium transition-colors flex items-center gap-1",
-                      (pathname === "/products" || pathname === "/school-erp" || pathname === "/producthealth") || hoveredProduct
+                      (pathname === "/products" || pathname === "/school-erp" || pathname === "/producthealth" || pathname === "/farm-mitra") || hoveredProduct
                         ? "text-[#634c9f] dark:text-[#A78BFA] font-semibold"
                         : "text-[#1a1a1a] dark:text-slate-200 hover:text-[#634c9f] dark:hover:text-[#A78BFA]"
                     )}
@@ -228,7 +241,7 @@ export function Header() {
                             <div className="space-y-3">
                               <div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block mb-1.5 px-2">
-                                  Healthcare Platform
+                                  Vertical Platforms
                                 </span>
                                 <Link
                                   href="/producthealth"
@@ -243,6 +256,22 @@ export function Header() {
                                     </div>
                                     <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
                                       AI-powered health monitoring and management system.
+                                    </div>
+                                  </div>
+                                </Link>
+                                <Link
+                                  href="/farm-mitra"
+                                  className="group flex items-start gap-3 p-3 rounded-xl hover:bg-teal-50/70 dark:hover:bg-emerald-950/30 border border-transparent hover:border-teal-200 dark:hover:border-emerald-800/60 transition-colors mt-1"
+                                >
+                                  <div className="w-8 h-8 rounded-lg bg-teal-50 dark:bg-emerald-900/30 flex items-center justify-center text-lg shrink-0">
+                                    🌾
+                                  </div>
+                                  <div>
+                                    <div className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-emerald-400">
+                                      Farm Mitra
+                                    </div>
+                                    <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                                      Bigha math, Hinglish voice &amp; FIFO agri-ledger.
                                     </div>
                                   </div>
                                 </Link>

@@ -157,6 +157,27 @@ const HEALTHCARE_SERVICES_PAGE_FIELDS: SettingsField[] = [
   { name: "ctaSubtitle", label: "Bottom CTA subtitle", type: "textarea" },
 ];
 
+const FARM_MITRA_PAGE_FIELDS: SettingsField[] = [
+  { name: "heroBadge", label: "Hero badge" },
+  { name: "heroTitle", label: "Hero headline" },
+  { name: "heroSubtitle", label: "Hero subtitle", type: "textarea" },
+  { name: "primaryCtaText", label: "Primary CTA label" },
+  { name: "primaryCtaUrl", label: "Primary CTA URL" },
+  { name: "secondaryCtaText", label: "Secondary CTA label" },
+  { name: "screensBadge", label: "Screenshots section badge" },
+  { name: "screensTitle", label: "Screenshots section title" },
+  { name: "screensSubtitle", label: "Screenshots section subtitle", type: "textarea" },
+  { name: "featuresTitle", label: "Features section title" },
+  { name: "featuresSubtitle", label: "Features section subtitle", type: "textarea" },
+  { name: "comparisonBadge", label: "Comparison badge" },
+  { name: "comparisonTitle", label: "Comparison headline" },
+  { name: "comparisonSubtitle", label: "Comparison subtitle", type: "textarea" },
+  { name: "ctaTitle", label: "Bottom CTA headline" },
+  { name: "ctaSubtitle", label: "Bottom CTA subtitle", type: "textarea" },
+  { name: "ctaPrimaryText", label: "CTA primary button" },
+  { name: "ctaPrimaryUrl", label: "CTA primary URL" },
+];
+
 export default async function AdminPagesEditorPage() {
   const settings = await getAllSettings();
 
@@ -223,6 +244,14 @@ export default async function AdminPagesEditorPage() {
           description="Edit healthcare services copy and hero interactive vector graphic."
           fields={HEALTHCARE_SERVICES_PAGE_FIELDS}
           values={settings.healthcareServicesPage as unknown as Record<string, string>}
+        />
+
+        <SettingsSectionForm
+          section="farmMitraPage"
+          title="Farm Mitra Page (/farm-mitra)"
+          description="Edit hero, app screenshot section headers, Khatabook comparison heading, and CTA on /farm-mitra."
+          fields={FARM_MITRA_PAGE_FIELDS}
+          values={settings.farmMitraPage as unknown as Record<string, string>}
         />
       </div>
     </>

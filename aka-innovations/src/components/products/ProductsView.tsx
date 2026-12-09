@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   CheckCircle2,
   Zap,
+  Sprout,
 } from "lucide-react";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { Header } from "@/components/layout/Header";
@@ -143,6 +144,33 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
         metric: "2ms average latency tracking",
       },
     },
+    {
+      id: "farm-mitra",
+      name: "Farm Mitra",
+      tagline: "Agri-First Digital Bahi Khata for Farmers & Contractors.",
+      description:
+        "Bigha × Rate auto-billing, Hinglish voice entry, FIFO bill settlement, village-wise due reports, and 100% offline sync for rural operations.",
+      Vector: MobileScheduleVector,
+      icon: Sprout,
+      gradient: "from-teal-100 via-emerald-50 to-teal-50",
+      border: "border-teal-200 dark:border-emerald-500/30",
+      iconBg: "bg-teal-700",
+      link: "/farm-mitra",
+      features: [
+        "Bigha × Rate Auto-Math",
+        "Hinglish Voice & FIFO Ledger",
+        "Offline-First + WhatsApp Alerts",
+      ],
+      backDetails: {
+        title: "Why It Beats Khatabook",
+        points: [
+          "Understands Sinchai, Tractor, Spray, Seeds & Crops",
+          "Auto-settles oldest farmer dues first via FIFO",
+          "Hindi, Hinglish & English UI + 4-digit PIN security",
+        ],
+        metric: "Works offline in 0-signal fields",
+      },
+    },
   ];
 
   const headingWords = (content?.heroHeading || "Built for Scale and Speed").split(" ");
@@ -192,7 +220,7 @@ export function ProductsView({ content }: { content?: ProductsPageContent }) {
       </section>
 
       <PourSection className="relative px-6 sm:px-12 pb-20 max-w-7xl mx-auto z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product) => (
             <div key={product.id} className="pour-item">
               <FlipCard product={product} />

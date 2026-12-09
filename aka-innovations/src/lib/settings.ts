@@ -201,6 +201,36 @@ export const settingsSchemas = {
       "Partner with engineers who understand HL7/FHIR interoperability, secure vitals streaming, and clinical UX.",
     ),
   }),
+  farmMitraPage: z.object({
+    heroBadge: text.default("Agri-Services & Farmer Ledger · Offline + Sync"),
+    heroTitle: text.default("The Smart Bahi Khata Built for Farming Operations."),
+    heroSubtitle: longText.default(
+      "Built for irrigation suppliers, tractor contractors, spray teams, seed dealers, and farmers—track Bigha rates, speak Hinglish voice entries, and auto-settle pending bills with FIFO logic.",
+    ),
+    primaryCtaText: text.default("Book Farm Mitra Demo"),
+    primaryCtaUrl: url.default("/contact?subject=Farm+Mitra"),
+    secondaryCtaText: text.default("Try Live Simulator"),
+    screensBadge: text.default("Real Mobile & PWA Views"),
+    screensTitle: text.default("Designed for Sunny Fields & Zero-Typing Speed"),
+    screensSubtitle: longText.default(
+      "High-contrast surfaces, one-tap Hinglish controls, and offline IndexedDB/SQLite reliability across Web and Android/iOS.",
+    ),
+    featuresTitle: text.default("Everything Khatabook Misses for Agriculture"),
+    featuresSubtitle: longText.default(
+      "Farm Mitra understands crops, bighas, villages, seasonal billing cycles, and regional voice commands out of the box.",
+    ),
+    comparisonBadge: text.default("Farm Mitra vs. Generic Khatabook"),
+    comparisonTitle: text.default("Built for Agri-Services, Not Generic Kirana Shops"),
+    comparisonSubtitle: longText.default(
+      "Stop doing Bigha × Rate math on a separate calculator or losing track of which wheat or paddy job was settled first.",
+    ),
+    ctaTitle: text.default("Ready to Launch or Customize Farm Mitra?"),
+    ctaSubtitle: longText.default(
+      "Deploy Farm Mitra for your agri-service network, rural co-op, or farmer community with web PWA, mobile apps, and cloud backup.",
+    ),
+    ctaPrimaryText: text.default("Request Farm Mitra Demo"),
+    ctaPrimaryUrl: url.default("/contact?subject=Farm+Mitra+Demo"),
+  }),
 } as const;
 
 export type SettingsKey = keyof typeof settingsSchemas;

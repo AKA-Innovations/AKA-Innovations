@@ -22,6 +22,9 @@ function getProgressGradient(pathname: string | null): string {
   if (pathname.startsWith('/producthealth')) {
     return 'from-cyan-400 via-sky-500 to-emerald-400';
   }
+  if (pathname.startsWith('/farm-mitra')) {
+    return 'from-teal-500 via-emerald-500 to-lime-500';
+  }
   if (pathname.startsWith('/services')) {
     return 'from-cyan-400 via-indigo-500 to-emerald-400';
   }
