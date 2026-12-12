@@ -11,10 +11,10 @@ import { HowWeWork } from "@/components/layout/HowWeWork";
 import { ConceptBuilds } from "@/components/layout/ConceptBuilds";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 
-import { 
-  getPublishedServices, 
-  getPublishedProjects, 
-  getPublishedTeam, 
+import {
+  getPublishedServices,
+  getPublishedProjects,
+  getPublishedTeam,
   getPublishedProcessSteps,
   getSetting,
 } from "@/lib/cms";
@@ -73,7 +73,7 @@ export default async function Home() {
             <Contact />
           </div>
           <ConceptBuilds projects={projects} />
-          <Services services={services} />
+          {/* <Services services={services} /> */}
           <Footer />
         </div>
       </div>

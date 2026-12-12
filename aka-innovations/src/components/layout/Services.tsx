@@ -126,11 +126,11 @@ export function Services({ services }: ServicesProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const displayServices: DisplayService[] = (services && services.length > 0)
     ? services.map((s, idx) => ({
-        id: s.id || idx,
-        name: s.name,
-        description: s.shortDescription || "",
-        icon: (s.icon ? ICON_MAP[s.icon] : undefined) || DEFAULT_ICONS[idx % DEFAULT_ICONS.length],
-      }))
+      id: s.id || idx,
+      name: s.name,
+      description: s.shortDescription || "",
+      icon: (s.icon ? ICON_MAP[s.icon] : undefined) || DEFAULT_ICONS[idx % DEFAULT_ICONS.length],
+    }))
     : [];
 
   useGsapContext(
